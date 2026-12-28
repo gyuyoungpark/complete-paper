@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 ### Added
 - Ground rule 17, "Say what each result means": the authors decide three to five claims before drafting, each results paragraph goes from the result to its cause or meaning and to our judgement, the verb fits the evidence (show, attribute, imply or indicate, suggest), and no later edit deletes or weakens a claim.
 - `brief.md` has a table "Author claims" (claim, the result that carries it, strength), asked for in the intake form and checked by `brief_check.py`. A claim the agent proposes is marked `[proposed]` until the authors confirm it.
