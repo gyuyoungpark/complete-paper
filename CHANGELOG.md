@@ -13,7 +13,7 @@
 ### Fixed
 Contradictions between the documents, found by reading every part, evidence file, script and example against the ground rules.
 - **Openings.** The results, prose and outline parts now say the same as ground rule 13: the purpose first, the finding by the second sentence. The outline no longer plans a Discussion that opens with a summary, or a letter whose first paragraph tells the whole story.
-- **Verbs.** Ground rule 17 no longer offers "demonstrate" for calculated results, which the abstract part forbids.
+- **Verbs.** Ground rule 17 offered "demonstrate" for calculated results, and four parts forbade it. An experiment now includes a computational one: a simulation or numerical calculation may demonstrate, observe and measure, and the text names it as a simulation or calculation where the result is first stated. The abstract, introduction, discussion, brief and title parts say the same.
 - **Limitations.** When a rival explanation is not excluded, the Results say so once and the Discussion names what would decide between the two.
 - **Supplement.** A result outside the claim chain is cut or stays in the data package, as `parts/supplement.md` says. The results and outline parts used to send it to the supplement.
 - **AI disclosure.** The brief records this skill among the AI tools. It used to copy the intake, which lists only the other tools, so a paper drafted with this skill could have declared none.

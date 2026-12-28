@@ -62,13 +62,14 @@ A skimming reader or a triage agent should be able to find the gap and the answe
 
 | Evidence | Use | Do not use |
 |---|---|---|
-| Experiment | show, demonstrate, observe, measure, report | predict |
-| Simulation | show by [micromagnetic / atomistic / first-principles] simulation, find, predict | observe, measure, or a bare "demonstrate" |
-| Theory | predict, derive, show theoretically; "prove" only for a proof | observe, demonstrate |
+| Laboratory experiment | show, demonstrate, observe, measure, report | predict |
+| Computational experiment (simulation, numerical calculation) | show, demonstrate, observe, measure, find, predict, with the method named in the same sentence: "we demonstrate by [micromagnetic / atomistic / first-principles] simulation" | any of these verbs where nothing says that the result is computed |
+| Analytical theory | predict, derive, show theoretically; "prove" only for a proof | observe, measure, demonstrate |
 | Method or software | present, introduce, followed by what it computes and how well | |
 | Dataset or benchmark | present, release, followed by scope and size | |
 | Review | review, survey | |
 
+- A calculation is an experiment as well (ground rule 2 in `SKILL.md`). A theory that is evaluated numerically, for example by Monte Carlo sampling, counts as a computational experiment for the results of that evaluation.
 - After the Resolution, make the finding the subject ("Reversal completes within ..."). Three sentences in a row that start with "We" read as a list of activities.
 - No other signal phrases. Additive openers ("Moreover,", "Furthermore,", "Additionally,", "Importantly,") usually announce padding and are a recognised sign of machine-written text; join the clauses or delete the sentence.
 - No marketing words: "surprising(ly)", "remarkable", "overturning", "reversing the conventional view", "two additional surprises", "novel", "unprecedented". They assess the work instead of stating it, and that judgment belongs to the reader.

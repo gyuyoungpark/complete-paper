@@ -36,7 +36,7 @@ List what was read at the top of the report. If only a spoken description exists
 | RESULT | What the paper shows | One sentence of at most 30 words, with the finding as its subject and the headline number if the claim is quantitative. No second finding joined by "and". No words of praise |
 | SYSTEM | The material, device, model or data set, with its regime | Composition and geometry; the ranges of temperature, field, size or time in which the result was obtained |
 | METHOD | How the result was obtained | Only as far as a reader needs it to place the result: "atomistic spin-dynamics simulation at zero temperature", not the solver settings |
-| EVIDENCE | The kind of evidence, and the items that carry it | The kind is one of: experiment, simulation, theory, method, dataset, review. The kind sets the verbs the paper may use (table in `parts/abstract.md`) |
+| EVIDENCE | The kind of evidence, and the items that carry it | The kind is one of: experiment, simulation, theory, method, dataset, review. The kind sets the verbs the paper may use (table in `parts/abstract.md`). A simulation is a computational experiment and takes the verbs of an experiment |
 | NOT SHOWN | What the paper does not show | Untested regimes, idealizations of the model, missing controls, alternative explanations not excluded. At least two entries. Write each as a fact: "thermal fluctuations were not included" |
 
 - **RESULT is the answer to a question.** Write the question first (Step 2); a result with no question is a list of observations.
@@ -228,7 +228,7 @@ Propose only. The brief is the authors' statement of their own result: the user 
 > EVIDENCE: simulation; Fig. 2 (reversal at four tilt angles), Fig. 3 (threshold against the model).
 > NOT SHOWN: domain walls and multidomain states were not simulated; no experiment; the threshold was not tested below 5 degrees; temperature enters only as a check at 300 K.
 
-A first draft of RESULT read "We demonstrate ultrafast, robust and field-free switching and establish a universal scaling law." It failed four checks: two findings joined by "and"; "demonstrate" for a simulation; "ultrafast", "robust" and "universal" without a row of evidence; no system.
+A first draft of RESULT read "We demonstrate ultrafast, robust and field-free switching and establish a universal scaling law." It failed three checks: two findings joined by "and"; "ultrafast", "robust" and "universal" without a row of evidence; no system.
 
 ## Relation to other parts
 

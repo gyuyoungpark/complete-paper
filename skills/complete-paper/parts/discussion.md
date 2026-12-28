@@ -68,7 +68,7 @@ Order: Answer first. Outlook before Consequence, so that the section ends on wha
 
 - Mark the grade of each sentence while drafting; the marks come out before the text is returned, and the wording stays.
 - At most one speculative idea per paper, in a sentence of its own. Speculation mixed into a sentence that also states a result borrows the result's authority.
-- The verbs match the kind of EVIDENCE in `brief.md`. A simulation predicts and finds; it does not observe.
+- The verbs match the kind of EVIDENCE in `brief.md`. A simulation is a computational experiment, so it may demonstrate, observe and measure as well as predict, and the sentence that answers the question names it.
 - Nothing in the discussion is stronger than its counterpart in the Results. If a sentence here needs "demonstrates" where the Results say "is consistent with", one of the two is wrong.
 
 ### Step 4. Keep out
@@ -133,7 +133,7 @@ Before:
 
 > As shown in Fig. 2, the octupole moment was reversed for all tilted films, and Fig. 3 shows that the threshold agrees with the model. These results clearly demonstrate that tilted Mn3Sn is a promising candidate for future memory applications. However, this study has some limitations, and further studies are needed.
 
-Fails: results again; "clearly demonstrate" for a simulation; a consequence anyone could have written; a limitation restated as a caveat; a vague future; no alternative and no comparison.
+Fails: results again; "clearly demonstrate" for a promise ("a promising candidate") that no result carries; a consequence anyone could have written; a limitation restated as a caveat; a vague future; no alternative and no comparison.
 
 After:
 

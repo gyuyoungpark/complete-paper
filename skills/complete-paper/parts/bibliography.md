@@ -103,7 +103,7 @@ Errors to look for:
 - The source reports the claim as someone else's result. Cite the original, and read it.
 - A review is cited for a finding. Cite the original; keep the review for orientation.
 - The right group, the wrong paper.
-- The verb does not match the cited work's evidence: a prediction cited as an observation, a simulation as a measurement.
+- The verb does not match the cited work's evidence: a prediction cited as an observation, a simulation as a laboratory measurement.
 - A value was copied with a different definition, unit or sign convention (see `parts/notation.md`).
 - The source says the opposite, or adds a qualification that the sentence drops.
 - A paper is cited for a method it used but did not introduce.

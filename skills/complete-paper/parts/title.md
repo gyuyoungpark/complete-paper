@@ -59,7 +59,7 @@ Use the field's standard term for each concept. When two terms compete and you c
 
 **Scope: claim only what was shown**
 - Every content word must map to a line of the claim sheet in `brief.md`.
-- Match the evidence word to the evidence. "Observation of", "Measurement of" and "Demonstration of" are for experiments. For simulation or theory use "Prediction of", "Theory of", "Model of", "Micromagnetic simulation of", or name the phenomenon and let the abstract's first sentence state the method.
+- Match the evidence word to the evidence. "Observation of", "Measurement of" and "Demonstration of" are for experiments, computational ones included. A title is read alone, so with these words a simulation is named in the title itself ("Demonstration of field-free switching in atomistic simulations"). Otherwise use "Prediction of", "Model of" or "Micromagnetic simulation of", or name the phenomenon and let the abstract's first sentence state the method. For analytical theory use "Theory of" or "Prediction of".
 - Name the specific material when the claim is specific to it. Name the class ("antiferromagnets") only when the evidence covers the class.
 - Magnitude words ("giant", "ultrafast", "robust", "universal", "efficient") need a number in the abstract that the field would describe that way. Prefer the measurable class: "sub-nanosecond", "room-temperature", "field-free". Do not claim "first".
 
@@ -136,7 +136,7 @@ Propose only. Edit `\title{}` or metadata when the user asks, and then search th
 | A study of anomalous dynamics in antiferromagnets | topic only; empty opener; class not shown | Sub-nanosecond field-free switching of a noncollinear antiferromagnet by spin-orbit torque |
 | Strain enhances the anomalous Hall effect in `Mn$_3$Sn` films | full sentence; TeX in the title | Strain-enhanced anomalous Hall effect in Mn3Sn thin films |
 | Can interfacial DMI stabilize skyrmions without a field? | question; answer withheld; acronym | Zero-field skyrmion stabilization by interfacial Dzyaloshinskii-Moriya interaction in Pt/Co/Ir multilayers |
-| Observation of magnon Bose-Einstein condensation in a YIG disk (simulation-only paper) | evidence word claims an experiment | Micromagnetic prediction of magnon Bose-Einstein condensation in a YIG disk |
+| Observation of magnon Bose-Einstein condensation in a YIG disk (simulation-only paper) | reads as a laboratory observation, because nothing names the simulation | Micromagnetic demonstration of magnon Bose-Einstein condensation in a YIG disk |
 | SPINNET | a name alone cannot be searched | SpinNet: a neural-network surrogate for micromagnetic simulation |
 
 ## Sources
