@@ -44,6 +44,19 @@ List what was read at the top of the report. If only a spoken description exists
 - **NOT SHOWN is not a weakness list to hide.** It is the boundary that keeps the title, the abstract and the conclusion from saying more than the figures do. Ask: what will the first referee say is missing? A brief with an empty NOT SHOWN is not finished. The brief records each entry plainly. The manuscript states each one once, in the Results where the evidence it bounds is presented, and the other parts look forward from it (ground rule 10 in `SKILL.md`).
 - **Every content word of RESULT needs evidence.** "Field-free", "deterministic", "universal", "robust": each one names something that must have been tested (Step 4).
 
+**Author claims.** RESULT says what was found. The authors also say what they conclude from it, in three to five sentences, each carried by a result (ground rule 17 in `SKILL.md`).
+
+```
+| # | Claim, in the authors' words | Carried by | Strength |
+|---|---|---|---|
+| 1 | The threshold is set by the geometry of the torque and not by the damping | Fig. 3; Sec. S2 | supported |
+```
+
+- **The authors write them**, in any language and in rough words. Ask for them before any section is drafted. When they have none ready, propose candidates marked `[proposed]`, and let the authors choose, change or drop each one.
+- **Strength** is `shown`, `supported` or `suggested`, as in Step 3 of `parts/discussion.md`. It sets the verb in the manuscript.
+- **A claim is not a result.** "The threshold falls with tilt" is a result. What the reader should believe, do or give up because of it is a claim.
+- A claim that no result carries goes to `## Open` as a question.
+
 ### Step 2. Place the result
 
 | Field | Content |
@@ -105,7 +118,7 @@ Ask for what the intake leaves blank once, at the start. An item that is asked f
 
 Collect every open point and ask in one message, in the user's language, shortest question first. Typical questions:
 
-1. In one sentence, what does the paper show?
+1. In one sentence, what does the paper show? And what do you conclude from it, in three to five sentences?
 2. What was not known before it?
 3. Which paper is closest, and what did it not do?
 4. What will a referee say is missing?
@@ -130,6 +143,9 @@ EVIDENCE: <kind>; <the items that carry the result>
 NOT SHOWN:
 - <fact>
 - <fact>
+
+## Author claims
+| # | Claim, in the authors' words | Carried by | Strength |
 
 ## Question
 QUESTION: <one sentence>
@@ -159,7 +175,7 @@ History: <preprint, earlier submission>
 - <question for the user>
 ```
 
-Check it: `python scripts/brief_check.py brief.md` reports missing or unfilled fields, a RESULT that is too long or carries words of praise, an evidence kind outside the list, key numbers without unit or source, one quantity with two values, numbers in RESULT that are not in the table, and evidence rows that are not ready. With `--tex main.tex` it also lists the key numbers whose value does not occur in the manuscript.
+Check it: `python scripts/brief_check.py brief.md` reports missing or unfilled fields, a missing table of author claims or a claim that names no result, a RESULT that is too long or carries words of praise, an evidence kind outside the list, key numbers without unit or source, one quantity with two values, numbers in RESULT that are not in the table, and evidence rows that are not ready. With `--tex main.tex` it also lists the key numbers whose value does not occur in the manuscript.
 
 ### Step 8. Update
 
@@ -185,6 +201,7 @@ What the evidence supports comes first, then the user's statement of the result,
 8. **Holes**: every evidence row that is not `ready` is listed for the outline.
 9. **Record**: contributors, funding, data, competing interests and AI tools are filled or marked "none".
 10. **No praise**: no "novel", "first", "unprecedented", "remarkable" in any field.
+11. **Author claims**: three to five, in the authors' words or confirmed by them, each with the result that carries it and its strength.
 
 In Audit mode add: every claim sentence of the title, the abstract, the last paragraph of the introduction and the conclusion says what RESULT says and stays inside NOT SHOWN; every key number is quoted as in the table.
 
@@ -192,7 +209,7 @@ In Audit mode add: every claim sentence of the title, the abstract, the last par
 
 Reply in the user's language. Keep it short:
 
-1. **The five claim fields**, as they now stand.
+1. **The five claim fields and the author claims**, as they now stand.
 2. **Questions**, each with a draft answer.
 3. **Holes**: evidence that is partial or missing, and what would close each.
 4. **Flags**: fields marked unconfirmed; numbers without a source; a second result that was set aside.

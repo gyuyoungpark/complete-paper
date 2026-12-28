@@ -208,7 +208,7 @@ After, the opening of Sec. S2:
 
 > The main text states that the threshold of Fig. 3 moves by less than 5% when numerical and material parameters are varied. This section gives the evidence. The largest change is 4.6%.
 
-Allocation: the derivation of Eq. (1), the robustness test and the effect of temperature stay as three sections with two figures and one table. The time traces, the plots against five further parameters, the table of all 212 runs and the input file go to the data package; each parameter keeps one row of Table S1. Snapshots and a side result on pulse shape are cut. Result of `supp_check.py`: 613 words against 366 (0.60), three display items against three (1.00), three callouts against a budget of three, all six items reached, no error and no warning.
+Allocation: the derivation of Eq. (1), the robustness test and the effect of temperature stay as three sections with two figures and one table. The time traces, the plots against five further parameters, the table of all 212 runs and the input file go to the data package; each parameter keeps one row of Table S1. Snapshots and a side result on pulse shape are cut. Result of `supp_check.py`: 626 words against 366 (0.58), three display items against three (1.00), three callouts against a budget of three, all six items reached, no error and no warning.
 
 ## Relation to other parts
 

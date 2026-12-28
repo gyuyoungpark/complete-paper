@@ -86,6 +86,14 @@ The work is split into 20 parts. **Read only the part you are working on**: open
    - When they disagree, the data decide. Correct the text to match the data, or ask the user which is right. Never edit the data to match the text (first principle 2).
    - `python scripts/audit_tex.py main.tex --checks numbers` lists numbers in the abstract or the conclusion that appear nowhere else in the paper.
    - The prose and audit parts repeat this for the whole manuscript, together with the check that each figure and table supports its statement.
+17. **Say what each result means.** A paper argues. When a paragraph stops at the number, the reader has to do the authors' work, and a referee sees a report without a claim.
+   - **The authors decide the claims.** Before drafting, ask for three to five sentences that say what they conclude, in any language, and keep them under "Author claims" in `brief.md`. The agent may propose candidates, each marked `[proposed]` with the result that carries it. It never writes one into the manuscript as settled before the authors agree.
+   - **From the result to our judgement.** Each paragraph that reports a result goes on to its cause or its meaning, and to what we conclude from it, with "we" or the result as the subject ("We attribute the delay to ...", "This agreement implies that ...").
+   - **The verb fits the evidence.** Show and demonstrate for what was calculated or measured directly. Attribute for a cause, once the other causes are excluded. Imply and indicate for what follows from the result by logic. Suggest for what rests on an assumption or on indirect evidence. The full table is in Step 4 of `parts/results.md`. Adding these verbs to sentences that claim nothing repairs nothing.
+   - Where another explanation is possible, one sentence says why ours fits better.
+   - An empty statement of importance ("has important implications") is not a claim. Where the basis is missing, leave `[TODO: claim needed: <question for the authors>]`.
+   - **Keep the claims through every edit.** Removing machine tone, shortening and avoiding overclaim never delete or weaken a sentence that says what a result means. Work in this order: claims, draft, check of the claims, tone.
+   - `python scripts/audit_tex.py main.tex --checks claims` lists the paragraphs that report a result and never say what it means. `python scripts/prose_lint.py --compare before.tex after.tex` lists the claims that an edit lost.
 
 ## Parts
 
@@ -93,7 +101,7 @@ The order is the order of writing, not the order in the printed paper. Summary p
 
 | # | Stage | Part | File | Produces |
 |---|---|---|---|---|
-| 0 | A Foundation | brief | `parts/brief.md` | `paper-state/brief.md`: the claim in five fields, its place among earlier work, key numbers with their sources, the evidence map, what was not shown |
+| 0 | A Foundation | brief | `parts/brief.md` | `paper-state/brief.md`: the claim in five fields, what the authors conclude, its place among earlier work, key numbers with their sources, the evidence map, what was not shown |
 | 1 | A | venue | `parts/venue.md` | `paper-state/venue.md`: limits, section order, styles, required statements |
 | 2 | A | outline | `parts/outline.md` | `paper-state/outline.md`: central claim, claim chain, display-item specifications, budget, holes |
 | 3 | A | notation | `parts/notation.md` | `paper-state/notation.md`: symbols, typefaces, units |
@@ -102,7 +110,7 @@ The order is the order of writing, not the order in the printed paper. Summary p
 | 6 | B | tables | `parts/tables.md` | Lean tables of exact values in SI units, laid out for the comparison, explanation in the caption; small sets of values go to the text |
 | 7 | B | captions | `parts/captions.md` | Self-contained captions that say what is shown and leave its meaning to the text |
 | 8 | B | methods | `parts/methods.md` | Methods a specialist can repeat, every value from its source, checked against a list for the kind of work; `repro.md` |
-| 9 | B | results | `parts/results.md` | Results in the order of the claim chain, each paragraph from its purpose to its finding, numbers with uncertainty and a reference; the one place where each limitation is stated |
+| 9 | B | results | `parts/results.md` | Results in the order of the claim chain, each paragraph from its purpose to its finding and what the finding means, numbers with uncertainty and a reference; the one place where each limitation is stated |
 | 10 | B | discussion | `parts/discussion.md` | The answer, its interpretation against the leading alternative, comparison with earlier work by how it differs, and an outlook on what the work opens next |
 | 11 | B | conclusion | `parts/conclusion.md` | Conclusion in four moves (answer with its scope words, basis, consequence, next step), sharing no sentence with the abstract or introduction |
 | 12 | B | intro | `parts/intro.md` | Introduction in five moves, from broad interest to this work, with a citation table and a gap check |

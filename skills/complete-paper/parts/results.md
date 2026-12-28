@@ -11,6 +11,8 @@ They have two jobs:
 
 The common failure is the tour: "Figure 2 shows ... Figure 3 shows ...", a description of the figures in order, with the findings left for the reader to extract. The remedy is fixed by the outline: the paragraphs follow the statements, not the figures, and each opens with its finding.
 
+Close to it is the report: the paragraph gives the finding and its number and stops there. The remedy is move 5 of Step 2, written from the author claims of `brief.md` (ground rule 17 in `SKILL.md`).
+
 ## Modes
 
 - **Write**: no results section yet.
@@ -20,7 +22,7 @@ The common failure is the tour: "Figure 2 shows ... Figure 3 shows ...", a descr
 ## Inputs
 
 1. `outline.md`: the claim chain, the display items with their roles, and the paragraph plan. This part executes that plan; it does not make a new one.
-2. `brief.md`: RESULT, EVIDENCE, NOT SHOWN, and the table of key numbers.
+2. `brief.md`: RESULT, EVIDENCE, NOT SHOWN, the author claims, and the table of key numbers.
 3. The figures, tables and their captions as they now stand.
 4. The methods draft: its definitions of the plotted quantities.
 5. `venue.md`: whether Results and Discussion are separate, whether subheadings are allowed and how long they may be, the citation forms.
@@ -45,12 +47,13 @@ Write the Results after the figures exist and before the Discussion, the Conclus
 | 2 | Basis | What we did to obtain it, as far as needed to read the figure | the rest of the first sentence, or one sentence |
 | 3 | Finding | The statement this paragraph establishes, as a fact | the next sentence, at the latest the second of the paragraph |
 | 4 | Evidence | What the figure or table shows: the observation, with numbers | one to three sentences |
-| 5 | Meaning | What follows for the claim, or what it rules out; the link to the next statement | one sentence |
+| 5 | Meaning | Our claim: the cause of the finding, what follows from it, or what it rules out; the link to the next statement | one or two sentences |
 
 - **Purpose, then the finding at once.** "To test the torque balance, we compare it with the simulated threshold (Fig. 3). The two agree within 4% ..." The reader learns why the step was taken and what we did (ground rule 13 in `SKILL.md`), and then the finding, with the figure cited in parentheses or as support. Where the paragraph before has already given the purpose, open with the finding: "The threshold falls as the inverse sine of the tilt angle (Fig. 3)."
 - **No tour.** A paragraph that opens "Figure 3 shows the threshold as a function of tilt angle" has spent its first sentence on what the caption already says.
 - A paragraph may open by pointing at a figure in two cases: a schematic or set-up that orients the reader ("Figure 1 shows the geometry"), and a sentence that goes on to say what the figure establishes.
 - **An open point may stand in for the finding** where the logic needs it, as an indirect question ("Whether the reversal survives at room temperature decides ..."), at most once or twice in a paper. The answer then closes the paragraph. No direct question (ground rule 7).
+- **Meaning is never left to the reader.** Say it as our judgement, with "we" or the finding as the subject and a verb from Step 4. "The two agree within 4%" stops at the finding. "This agreement implies that the torque balance alone sets the threshold" says what we make of it. Where the finding could have another cause, say in one sentence why ours fits better. Where the basis is missing, leave `[TODO: claim needed: <question>]` and tell the user.
 - **Meaning is local.** It ties the observation to this statement. Mechanism and comparison with earlier work belong to the Discussion, unless the venue merges the two sections. Limits do not move there. Each limitation is stated here, once (Step 4).
 
 ### Step 3. Report numbers so that they can be judged
@@ -69,9 +72,12 @@ Write the Results after the figures exist and before the Discussion, the Conclus
 |---|---|
 | Seen directly in the data | is, falls, reverses, crosses, we observe / find / measure (by kind of evidence, table in `parts/abstract.md`) |
 | Derived by a stated analysis | we obtain, the fit gives, we extract |
-| Inferred | indicates, is consistent with, implies, we attribute ... to |
+| The cause, identified here, with the other causes excluded | we attribute ... to |
+| What follows from the result by logic or by an equation | implies, indicates, means that, therefore |
+| What rests on an assumption or on indirect evidence | suggests, is consistent with; the sentence names the assumption |
 | Not established | may, could; and then say what would decide it |
 
+- **The verb does not make the claim.** "Fig. 2 indicates the switching time" claims nothing. First decide what the result means, then choose the verb that its evidence allows.
 - One hedge per inference. "May possibly suggest" hides whether anything was shown.
 - "Consistent with" is weaker than "shows": use it when other explanations remain, and name the main one in the Discussion.
 - An observation that limits the claim is reported with the same weight as one that supports it. A null result that bounds the effect is a result.
@@ -112,7 +118,9 @@ It prints, for every figure and table, where it is first cited, how often, and w
 
 Then `python scripts/audit_tex.py main.tex --checks limits,voice,punct,xrefs` lists limitation sentences outside the Results, passive voice and activity verbs for our own work, colons and semicolons in running text, and items cited out of order.
 
-Then map the draft back: write, for each paragraph, the number of the statement it establishes. A paragraph with two numbers is split; one with none is moved or cut.
+`python scripts/audit_tex.py main.tex --checks claims` lists the paragraphs that report a result and hold no word that says what it means. It reads words only: a listed paragraph may state its meaning plainly, and one that is not listed may still say little.
+
+Then map the draft back: write, for each paragraph, the number of the statement it establishes, and beside it the result, our claim and the evidence for the claim. A paragraph with nothing under "claim" goes back to Step 2. A paragraph with two numbers is split; one with none is moved or cut.
 
 ### When rules pull in different directions
 
@@ -122,7 +130,7 @@ Accuracy first (the verb and the number the evidence supports), then the chain's
 
 1. **Chain**: every statement of the claim chain has its paragraphs, in order; no paragraph is outside the chain.
 2. **Purpose, then finding**: each paragraph opens with its purpose and states its finding by its second sentence, or opens with the finding where the purpose is already given (or one of the two exceptions of Step 2).
-3. **Five moves**: purpose, basis, finding, evidence, meaning are present; the basis is at most one sentence.
+3. **Five moves**: purpose, basis, finding, evidence, meaning are present; the basis is at most one sentence; no paragraph that reports a result ends without our claim about it.
 4. **Numbers**: unit, uncertainty and repeats; a reference to compare with; key numbers as in `brief.md`.
 5. **Trends quantified**: no trend or agreement word without its number and range.
 6. **Observation and inference**: told apart by the verbs; one hedge per inference; no evaluation words.
@@ -138,9 +146,9 @@ Accuracy first (the verb and the number the evidence supports), then the chain's
 Reply in the user's language; write the results in the manuscript's language. Keep it short:
 
 1. **Results**, with their word count against the outline's budget.
-2. **Paragraph map**: one line per paragraph with the statement it establishes and its first words.
+2. **Paragraph map**: one line per paragraph with the statement it establishes, its first words and our claim, or "none".
 3. **`cite_order.py`**: what it reports.
-4. **Flags**: a statement whose evidence turned out weaker than the outline assumed; a number that differs from `brief.md`; a panel that no sentence needs; a result that belongs in the supplement.
+4. **Flags**: a paragraph without a claim, with a claim its result would carry, marked `[proposed]`; an author claim that no paragraph states; a statement whose evidence turned out weaker than the outline assumed; a number that differs from `brief.md`; a panel that no sentence needs; a result that belongs in the supplement.
 
 In Audit mode, replace items 1 and 2 with the table of the twelve checks and the smallest fix for each failure.
 

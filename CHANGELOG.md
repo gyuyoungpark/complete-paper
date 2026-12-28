@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 ### Added
+- Ground rule 17, "Say what each result means": the authors decide three to five claims before drafting, each results paragraph goes from the result to its cause or meaning and to our judgement, the verb fits the evidence (show, attribute, imply or indicate, suggest), and no later edit deletes or weakens a claim.
+- `brief.md` has a table "Author claims" (claim, the result that carries it, strength), asked for in the intake form and checked by `brief_check.py`. A claim the agent proposes is marked `[proposed]` until the authors confirm it.
+- `audit_tex.py --checks claims` lists results paragraphs that report a figure, a table or a number and hold no word that says what it means, a Discussion or Conclusion in which no sentence is worded as our claim, and empty statements of importance ("has important implications"). `audit.py` runs it with the house rules, which never block.
+- `prose_lint.py --compare` lists the sentences whose claim an edit lost.
+- The results part divides its verbs for inference by evidence, the discussion part has a fourth grade ("suggested"), and pass B of the audit part reads each results paragraph for its result, claim and evidence.
 - `scripts/docx_to_tex.py` makes a LaTeX reading copy of a Word manuscript, so that the other scripts can check it. Superscript citation numbers become `\cite` (ranges expanded, exponents such as 10^5 kept), the numbered reference list becomes `thebibliography`, Heading styles and short bold lines become sections, numbered equation tables become labeled equations, "Fig. N |" legends become figure floats, and Extended Data legends are kept apart from the main figures. It prints what it read and what it could not, and will not overwrite a `.tex` file it did not write. Standard library only; the tests build an invented `.docx` with `zipfile` (`tests/fixtures/word/make_docx.py`).
 - The route for a Word manuscript in `parts/audit.md` ("A Word manuscript") and in "How to start" of `SKILL.md`: convert, run the scripts on the copy, check each finding against the Word text.
 

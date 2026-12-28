@@ -12,12 +12,12 @@ Statements of the claim chain (from `outline.md`):
 
 | | Main text | Supplement | Ratio |
 |---|---|---|---|
-| Words | 613 | 366 | 0.60 |
+| Words | 626 | 366 | 0.58 |
 | Figures and tables | 3 | 3 | 1.00 |
 | Numbered equations | 1 | 4 | 4.00 |
 | Pages | 2 | 3 | 1.50 |
 
-Callouts: 3 sentences in 613 words (4.9 per 1000); most in one paragraph: 1. Budget: 3 (one per section).
+Callouts: 3 sentences in 626 words (4.8 per 1000); most in one paragraph: 1. Budget: 3 (one per section).
 Pages are not compared: the main text is set in two columns and the supplement in one.
 
 ## Items

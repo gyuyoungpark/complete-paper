@@ -130,7 +130,7 @@ case("more display items than the main text",
      expect=["the supplement has 6 figures and tables against 3 in the main text"])
 case("more words than the main text",
      supp=[(END_SUPP, "\n" + ("The run was repeated with a different seed and gave the same threshold within the stated error. " * 60 + "\n\n") * 2 + END_SUPP)],
-     expect=["words against 613 in the main text"])
+     expect=["words against 626 in the main text"])
 case("a ratio set by the venue", args=["--ratio", "2"],
      supp=[(END_SUPP, "\nFigures~\\ref{fig:more0}, \\ref{fig:more1} and \\ref{fig:more2} show further checks.\n" + MORE + END_SUPP)],
      absent=["figures and tables against"])
@@ -192,7 +192,7 @@ case("data on request only", main=[(DAS, "The data that support the findings of 
      expect=["the data are offered on request only"])
 
 # ----- layouts met in real manuscripts
-case("the main file inputs the supplement", inputs=True, expect=["supp_check: main.tex, shared.tex + si.tex", "words                  613",
+case("the main file inputs the supplement", inputs=True, expect=["supp_check: main.tex, shared.tex + si.tex", "words                  626",
                                                                "3 sections, 1 table, 2 figures"], absent=["ERRORS", "WARNINGS"])
 case("a cover page does not cite",
      supp=[("\\noindent Contents:", "\\subsection*{This PDF file includes:}\nFigs.~S1 to S3\\\\ Table~S1\n\n\\noindent Contents:"),

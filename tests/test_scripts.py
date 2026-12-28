@@ -326,6 +326,30 @@ class AuditLimits(unittest.TestCase):
         self.assertTrue(has(f, "limits", "NICE", "no section headings"))
 
 
+class AuditClaims(unittest.TestCase):
+    """Ground rule 17: a paragraph that reports a result also says what the result means."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.code, cls.f = audit(os.path.join(FIX, "claims.tex"), "--checks", "claims")
+        cls.silent = [x["message"] for x in cls.f if "no word says what it means" in x["message"]]
+
+    def test_paragraphs_without_meaning(self):
+        self.assertEqual(self.code, 0, "claims findings are never CRITICAL")
+        self.assertEqual(len(self.silent), 2, self.silent)
+        self.assertIn("The switching time falls", self.silent[0])
+        self.assertIn("The width of the transition", self.silent[1], "a claim of earlier work is not ours")
+        self.assertTrue(has(self.f, "claims", "INFO", "2 of 4 paragraph(s)"))
+
+    def test_empty_importance(self):
+        self.assertTrue(has(self.f, "claims", "SHOULD", "abstract", "'has important implications'"))
+        self.assertTrue(has(self.f, "claims", "NICE", "body", "'provide important insights'"))
+
+    def test_discussion_and_conclusion(self):
+        self.assertTrue(has(self.f, "claims", "NICE", "'Discussion'", "worded as our claim"))
+        self.assertFalse(any("'Conclusion'" in x["message"] for x in self.f))
+
+
 class AuditVoice(unittest.TestCase):
     """Ground rule 11: what we did is written with "we" and an active verb."""
 

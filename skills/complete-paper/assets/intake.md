@@ -96,11 +96,14 @@ Reference library (.bib file or DOI list):
 
 Existing draft:
 
+What you conclude from the results, in three to five sentences (any language, rough words are fine; the skill can propose candidates in `brief.md`, you decide):
+
 ## 7. Author decisions (the skill drafts, you confirm)
 
 | Decision | Where the draft is | Confirmed (date) |
 |----------|--------------------|------------------|
 | Headline claim | `brief.md` | |
+| Author claims: what you conclude | `brief.md` | |
 | "Not shown" list | `brief.md` | |
 | Figure order | `outline.md` | |
 | Closest prior work | `brief.md` | |

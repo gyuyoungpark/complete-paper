@@ -33,7 +33,9 @@ praise. Mathematics, citations and references are masked before the text is read
 
 Compare. Reports every number, citation key, reference label and formula that is in one file and
 not in the other, and the change in the count of hedges. An edit for style must change none of
-them. Exit status is 1 if any did.
+them. Exit status is 1 if any did. It also lists the sentences that said what a result means
+("implies", "we attribute", "therefore") and that have no counterpart after the edit, for the
+author to read; that list does not change the exit status.
 
 Standard library only. Exit status of the lint is 0, or 1 with --strict when a warning is found.
 """
@@ -44,6 +46,9 @@ import re
 import statistics
 import sys
 from collections import Counter, OrderedDict, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audit_tex import CLAIM_RE  # noqa: E402
 
 W = r"[A-Za-z][A-Za-z'\-]*"
 HEDGE = r"may|might|could|possibly|perhaps|presumably|potentially|likely|apparently|appears?\s+to|seems?\s+to|suggests?|suggesting|tentatively"
@@ -297,6 +302,29 @@ def numbers_of(text):
     return Counter(re.findall(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?(?![\d]*[A-Za-z_])", text))
 
 
+STOP = set("the and that this these those with from into than then for are was were has have its our not but".split())
+
+
+def claim_sentences(text):
+    """(sentence, its content words) for every sentence that says what a result means."""
+    body = re.sub(r"@@HEAD .*?@@", "\n\n", detex(re.sub(r"(?<!\\)%.*", "", text)))
+    out = []
+    for par in re.split(r"\n\s*\n", body):
+        par = " ".join(par.split())
+        for a, b in sentences(par):
+            s = par[a:b].strip()
+            if CLAIM_RE.search(s):
+                out.append((s, {w.lower() for w in words(CLAIM_RE.sub(" ", s)) if len(w) > 2} - STOP))
+    return out
+
+
+def claims_lost(old, new):
+    """(sentences of old that state a claim, those of new, the old ones with no counterpart in new)."""
+    before, after = claim_sentences(old), claim_sentences(new)
+    lost = [s for s, w in before if not any(len(w & v) >= 0.5 * min(len(w), len(v)) and w & v for _, v in after)]
+    return len(before), len(after), lost
+
+
 def compare(old, new):
     out = []
     strip = lambda t: re.sub(r"(?<!\\)%.*", "", t)
@@ -347,6 +375,10 @@ def main():
             if came:
                 print("  only after:  " + ", ".join(came[:20]) + (" ..." if len(came) > 20 else ""))
         print(f"\nhedges: {h_old} before, {h_new} after" + (": fewer hedges; check that no claim became stronger" if h_new < h_old else ""))
+        n_old, n_new, lost = claims_lost(old, new)
+        print(f"claim sentences: {n_old} before, {n_new} after")
+        for s in lost:
+            print("  claim gone or weakened: " + (s if len(s) <= 160 else s[:157] + "..."))
         print("\n" + ("the edit changed protected content: restore it, or have the author confirm each change" if changes
                       else "numbers, citations, references and formulas are unchanged"))
         sys.exit(1 if changes else 0)

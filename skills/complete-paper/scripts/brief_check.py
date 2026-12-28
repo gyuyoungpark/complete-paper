@@ -12,9 +12,10 @@ Reports:
             one quantity with two values in the table of key numbers
   warnings  a RESULT of more than 30 words or with words of praise; a single entry under NOT SHOWN;
             a key number without unit or source; a number in RESULT that is not in the table;
-            a field of the Question or Record section that is not filled in
+            a field of the Question or Record section that is not filled in; no table of author
+            claims, or a claim without the result that carries it or without its strength
   notes     "and" in RESULT (check that it does not join two findings); fields marked [unconfirmed];
-            evidence rows that are not ready; with --tex, key numbers whose value does not occur in
+            evidence rows that are not ready; author claims marked [proposed]; with --tex, key numbers whose value does not occur in
             the manuscript
 
 The script checks the form of the brief. Whether the result is true, and whether NOT SHOWN names
@@ -30,6 +31,7 @@ RECORD = ["Contributors", "Funding", "Thanks", "Data and code", "Competing inter
 KINDS = {"experiment", "simulation", "theory", "method", "dataset", "review"}
 PRAISE = re.compile(r"\b(novel|unprecedented|remarkabl\w*|groundbreaking|breakthrough|outstanding|excellent|striking\w*|"
                     r"state-of-the-art|for the first time|the first|paves? the way|superior)\b", re.I)
+STRENGTH = ("shown", "supported", "suggested")
 EMPTY = re.compile(r"^\s*(<[^>]*>|tbd|todo|\?+|not yet|-+|\.\.\.)?\s*$", re.I)
 
 
@@ -137,6 +139,23 @@ def check(text, minimal=False, tex=None):
         for name in RECORD:
             if name not in record or EMPTY.match(record[name]):
                 add("W", f"Record: \"{name}\" is not filled in (write \"none\" if there is none)")
+        claims = table(text, "Author claims")
+        if not claims:
+            add("W", "the table of author claims is missing or empty: ask the authors what they conclude, in three to five sentences")
+        else:
+            if len(claims) > 5:
+                add("N", f"{len(claims)} author claims: more than five are hard to remember; merge or cut")
+            for k, row in enumerate(claims, 1):
+                said = column(row, "claim")
+                if EMPTY.match(said):
+                    add("W", f"author claim {k} is not filled in")
+                    continue
+                if EMPTY.match(column(row, "carried")):
+                    add("W", f"author claim {k} ({said[:60]}) names no result that carries it")
+                if column(row, "strength").lower() not in STRENGTH:
+                    add("W", f"author claim {k} ({said[:60]}): strength must be one of " + ", ".join(STRENGTH))
+                if "[proposed]" in said.lower():
+                    add("N", f"author claim {k} is marked [proposed]: the authors have not confirmed it")
         numbers = table(text, "Key numbers")
         if numbers is None or not numbers:
             add("W", "the table of key numbers is missing or empty")

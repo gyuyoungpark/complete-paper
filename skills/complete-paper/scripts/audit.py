@@ -22,7 +22,8 @@ Part checks (each is the script of one part, run on the final files):
   figures        fig_lint.py       all figure scripts in one run (with --figures)
   brief          brief_check.py    the claim sheet, and its key numbers against the text (with --brief)
   methods        methods_check.py  the reproducibility checklist (with --repro)
-  house rules    audit_tex.py      limitations outside the Results, voice, punctuation, gap, tone, roadmap, earlier work
+  house rules    audit_tex.py      limitations outside the Results, voice, punctuation, gap, tone, roadmap, earlier work,
+                                    results without their meaning
                                    (ground rules 7 and 10 to 15 of SKILL.md; a finding to review, never a failure)
 
 Cross-checks made here:
@@ -85,6 +86,7 @@ READER_TESTS = [
     "Notation: every symbol defined at first use, one symbol per quantity, the same in text, figures, tables and supplement",
     "Supplement: the main text stands alone; each callout states its result and names a place",
     "Limits: every entry of NOT SHOWN is stated once, in the Results beside the evidence it bounds, and nowhere else as a limitation (ground rule 10)",
+    "Claims: each results paragraph gives a result, our claim and the evidence for it; no claim is stronger than its evidence (ground rule 17)",
     "Flow: the first sentences that reverse_outline.py lists tell the argument, each following from the last (ground rule 15)",
     "Statements: every declaration is true today (identifiers resolve, interests confirmed by the authors)",
 ]
@@ -357,7 +359,7 @@ def main():
         plan.append(("references", "ref_check.py", tex + refargs))
     plan.append(("prose", "prose_lint.py", [opts.main, "--show", "3"]))
     plan.append(("house rules", "audit_tex.py", [opts.main] + (["--supp", opts.supp[0]] if opts.supp else [])
-                 + ["--checks", "limits,voice,punct,gap,tone,prior,questions,xrefs"]))
+                 + ["--checks", "limits,voice,punct,gap,tone,prior,claims,questions,xrefs"]))
     tmp = tempfile.mkdtemp(prefix="audit_")
     clean = lambda t: re.sub(r"\s+", " ", t.replace("MATH", "X").replace("CITE", "").replace("REF", "N")).strip()
     names = {"abstract": "Abstract", "introduction": next((n for n in parts if re.search(r"introduction", n, re.I)), None),

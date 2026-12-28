@@ -92,6 +92,7 @@ Work from large to small: paragraphs, then sentences, then words.
 | Praise | "novel", "remarkable", "unprecedented" | a missing number | give the number |
 
 - **Repair the cause.** A text from which the listed words were removed, and nothing else changed, has the same empty sentences in other words.
+- **An interpretation with its basis is not machine tone.** "We attribute the delay to the damping" stays, and so does the "implies" or "suggests" that carries a claim. Only the empty form goes (", highlighting the potential of ..."). When a hung-on tail holds a real interpretation, it becomes a sentence of its own and is not cut (ground rule 17).
 - **These patterns are not proof of anything.** People wrote all of them before language models did. They are removed because they cost the reader attention and carry no content.
 - **Formatting habits** go with them: bold lead-ins and bullet lists inside running text, headings in title case where the venue uses sentence case, a dash where a comma or a full stop is meant. Use the venue's style.
 
@@ -111,7 +112,8 @@ Correct these; do not rewrite the sentence around them.
 ### Step 7. What an edit must not touch
 
 - Numbers, units, symbols, equations, citations, labels.
-- The strength of a claim: no hedge removed, no verb raised, no limit dropped from the Results. A limitation restated in another section is reported to the author under ground rule 10, not cut silently.
+- The sentences that say what a result means. A shorter paragraph without its claim is a worse one.
+- The strength of a claim: no hedge removed, no verb raised or lowered, no limit dropped from the Results. A limitation restated in another section is reported to the author under ground rule 10, not cut silently.
 - Technical terms and the names of methods, even when a plainer word exists.
 - Statements with fixed wording: the declarations, the venue's prescribed sentences, quotations.
 - A correct sentence in the author's own manner. The aim is a paper that reads like its authors at their clearest, not like every other paper.
@@ -123,7 +125,7 @@ python scripts/prose_lint.py --compare before/main.tex main.tex
 python scripts/prose_lint.py main.tex
 ```
 
-- `--compare` lists every number, citation key, reference label and formula that is in one version and not in the other, and the count of hedges before and after. Anything listed is restored, or shown to the user as a change of content. Exit status 1 means the edit changed protected content.
+- `--compare` lists every number, citation key, reference label and formula that is in one version and not in the other, and the count of hedges before and after. It also lists each sentence that said what a result means and has no counterpart after the edit. Anything listed is restored, or shown to the user as a change of content. Exit status 1 means the edit changed protected content.
 - The second run shows the new profile. Hits that remain are either wanted (a "novel" in a quotation) or still to do.
 - `python scripts/audit_tex.py main.tex --checks tone,punct,voice,limits` lists the marks of machine tone, colons and semicolons, passive voice for our own work, and limitation sentences outside the Results.
 - Numbers must also agree across the text, the captions and the tables (ground rule 16). The audit traces each one to its source (`parts/audit.md`, pass C). Report a disagreement found while polishing, and never fix it by editing a value.
@@ -135,7 +137,7 @@ Meaning first, then the venue's style, then clarity, then brevity, then the auth
 
 ## Checks
 
-1. **Meaning kept**: `--compare` reports no changed number, citation, label or formula; no hedge was removed without the author's decision.
+1. **Meaning kept**: `--compare` reports no changed number, citation, label or formula, and no lost claim; no hedge was removed without the author's decision.
 2. **Paragraphs**: one point each, stated first; no recap closer; no paragraph about the text.
 3. **Flow**: sentences begin with what is known and end with what is new; connectors only where the logic needs them.
 4. **Sentences**: actor as subject, action as verb; none over 40 words in the body; lengths vary.

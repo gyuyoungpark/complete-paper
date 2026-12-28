@@ -34,6 +34,11 @@ Checks
              introduction ("The rest of this paper is organized as follows")
   prior      earlier work described as a fault ("fails to", "suffers
              from") instead of by how this work differs from it
+  claims     paragraphs of the Results that report a figure, a table or a
+             number and never say what it means (no "implies",
+             "indicates", "we attribute", "therefore" ...), a Discussion
+             or Conclusion without a claim of ours, and empty statements
+             of importance ("has important implications")
   length approximate word counts of abstract, body and captions,
              compared with the limits you pass
   figcode    titles, annotations and arrows in plotting code (needs --code)
@@ -62,7 +67,7 @@ import re
 import sys
 
 ALL_CHECKS = ["refs", "xrefs", "abbrev", "numbers", "questions", "todo", "limits", "voice", "punct", "gap",
-              "tone", "prior", "length", "figcode"]
+              "tone", "prior", "claims", "length", "figcode"]
 SEV_ORDER = {"CRITICAL": 0, "SHOULD": 1, "NICE": 2, "INFO": 3}
 
 
@@ -1243,6 +1248,113 @@ def check_prior(doc):
 
 
 # --------------------------------------------------------------------------
+# claims
+# --------------------------------------------------------------------------
+
+# Words that say what a result means, as opposed to what was done or seen. "We find" and "Fig. 2 shows"
+# report the result itself and are not in the list.
+CLAIM_RE = re.compile(
+    r"\b(?:suggest(?:s|ing)?|suggested\s+that|impl(?:y|ies|ying)|implied\s+that|indicat(?:e|es|ing)|indicated\s+that"
+    r"|demonstrat(?:e|es|ing)|reveal(?:s|ing)?|conclude[sd]?|attribut(?:ed|able)\s+to"
+    r"|we\s+(?:(?:therefore|thus|also|hence)\s+)?(?:attribute|infer|argue|propose|interpret|predict|expect)"
+    r"|means?\s+that|rules?\s+out|excludes?|confirms?|establish(?:es)?|points?\s+to|explains?|accounts?\s+for"
+    r"|consistent\s+with|therefore|thus|hence|consequently)\b", re.I)
+# "important" with nothing said about what follows
+EMPTY_CLAIM_RE = re.compile(
+    r"\b(?:(?:has|have|carr(?:y|ies))\s+(?:\w+\s+)?(?:important|significant|profound|broad|far-reaching|major)\s+"
+    r"(?:implications?|consequences|significance|meaning)"
+    r"|(?:is|are)\s+(?:\w+\s+)?of\s+(?:great|considerable|fundamental|particular|significant|major)\s+"
+    r"(?:importance|significance|interest)"
+    r"|(?:provid|offer|yield)(?:es|e|s|ing)?\s+(?:valuable|important|new|deep(?:er)?|key|useful)\s+insights?)\b", re.I)
+EVIDENCE_RE = re.compile(r"\\(?:ref|autoref|cref|Cref)\*?\s*\{\s*(?:fig|tab)|\b(?:Figs?\.|Figures?|Tables?)[\s~]*(?:\d|\\)"
+                         r"|(?<![\w.{^\\-])(?:\d+\.\d+|\d{2,}|\d+\s*\\?%)", re.I)   # not the 1 and 2 of a derivation
+CLOSING_RE = re.compile(r"discuss|conclu|summary", re.I)
+CLOSING_CLAIM_RE = re.compile(CLAIM_RE.pattern + r"|\bwe\s+(?:have\s+)?(?:show|shown|find|found)\b", re.I)
+
+
+def body_paragraphs(doc, R):
+    """(start, end) of the paragraphs of running text; a displayed equation stays inside its paragraph."""
+    text = doc.text
+    display, _ = math_spans(text)
+    chars = list(prose(text))
+    for a, b in display:
+        for i in range(a, b):
+            if chars[i] != "\n":
+                chars[i] = "M"
+    p = "".join(chars)
+    p = blank_spans(p, command_arg_spans(text, ["part", "chapter", "section", "subsection", "subsubsection",
+                                                "paragraph"], inner=False))
+    p = blank_spans(p, subtract([(0, len(p))], subtract(R.body(), R.floats)))
+    return [(m.start(), m.end()) for m in re.finditer(r"\S(?:.*?)(?=\n[ \t]*\n|\Z)", p, re.S)
+            if len(re.findall(r"[A-Za-z]{2,}", m.group())) >= 3]
+
+
+def states_claim(rx, text, p, a, b):
+    """True if p[a:b] holds a claim word of rx in a sentence that is not about earlier work."""
+    for m in rx.finditer(p, a, b):
+        s, e = sentence_at(p, m.start())
+        if not about_earlier_work(text, p, max(s, a), min(e, b)):
+            return True
+    return False
+
+
+def check_claims(doc):
+    """Ground rule 17: a paragraph that reports a result also says what the result means."""
+    out = []
+    text = doc.text
+    R = Regions(text)
+    p = prose(text)
+    secs = sections(text)
+    for m in EMPTY_CLAIM_RE.finditer(p):
+        kind = R.kind_at(m.start())
+        if kind in ("bibliography", "preamble"):
+            continue
+        out.append(Finding("claims", "SHOULD" if kind in ("title", "abstract") else "NICE", doc.where(m.start()),
+                           "%s: '%s' says that the result matters and not what it means; name what follows from it"
+                           % (kind, " ".join(m.group().split()))))
+    if not secs:
+        out.append(Finding("claims", "INFO", doc.where(0),
+                           "no section headings, so the paragraphs were not read; check by hand that each result "
+                           "is followed by what it means"))
+        return out
+    with_result = with_claim = 0
+    closing = {}
+    for a, b in body_paragraphs(doc, R):
+        before = [(s, h) for s, h in secs if s <= a]
+        if not before:
+            continue
+        start, heading = before[-1]
+        if CLOSING_RE.search(heading) and not HOME_RE.search(heading):
+            closing.setdefault((start, heading), False)
+            if states_claim(CLOSING_CLAIM_RE, text, p, a, b):
+                closing[(start, heading)] = True
+            continue
+        if not results_like(heading):
+            continue
+        source = CITE_RE.sub(lambda m: " " * len(m.group()), text[a:b])
+        if not EVIDENCE_RE.search(source):
+            continue                                     # reports no figure, table or number
+        with_result += 1
+        if states_claim(CLAIM_RE, text, p, a, b):
+            with_claim += 1
+            continue
+        first = " ".join(re.sub(r"[{}~]", " ", p[a:b]).split()[:8])
+        out.append(Finding("claims", "NICE", doc.where(a),
+                           "'%s ...' reports a result and no word says what it means" % first))
+    for (start, heading), found in sorted(closing.items()):
+        if not found:
+            out.append(Finding("claims", "NICE", doc.where(start),
+                               "no sentence of the section '%s' is worded as our claim ('we show', 'we conclude', "
+                               "'implies', 'therefore'); check that it says what we conclude from the results"
+                               % heading))
+    out.append(Finding("claims", "INFO", doc.where(0),
+                       "%d of %d paragraph(s) that report a result also say what it means; to the others add the "
+                       "cause, what follows or our judgement, with the verb the evidence allows, or leave "
+                       "[TODO: claim needed: ...]" % (with_claim, with_result)))
+    return out
+
+
+# --------------------------------------------------------------------------
 # length
 # --------------------------------------------------------------------------
 
@@ -1413,6 +1525,8 @@ def run(args):
             f += check_tone(doc)
         if "prior" in checks:
             f += check_prior(doc)
+        if "claims" in checks and not is_supp:
+            f += check_claims(doc)
         if "length" in checks and not is_supp:
             f += check_length(doc, args.max_words, args.max_abstract_words, args.captions_count)
         results.append((os.path.basename(doc.path), f))

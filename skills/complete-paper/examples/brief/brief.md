@@ -14,6 +14,13 @@ NOT SHOWN:
 - The threshold was not tested below a tilt of 5 degrees.
 - Temperature enters only as a check at 300 K (supplement), not in the main results.
 
+## Author claims
+| # | Claim, in the authors' words | Carried by | Strength |
+|---|---|---|---|
+| 1 | The tilt does the work of the in-plane field, so a memory cell can do without the field | Fig. 2, traces with and without tilt | shown |
+| 2 | The threshold is set by the geometry of the torque and not by the damping or the pulse | Fig. 3; Sec. S2 | supported |
+| 3 | The tilt chosen during growth is a design quantity: 30 degrees keeps the current within a factor of two of the best case | Eq. (1); Fig. 3 | supported |
+
 ## Question
 QUESTION: Can a symmetry broken in the crystal replace the in-plane field that deterministic switching of Mn3Sn has needed so far?
 PRIOR: A: switching with an in-plane field, no tilt; B: mechanism of octupole reversal, field assumed; C: growth of tilted films, switching not examined.

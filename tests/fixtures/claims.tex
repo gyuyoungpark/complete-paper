@@ -1,0 +1,46 @@
+% Test fixture for the claims check of audit_tex.py (ground rule 17). Invented.
+% Planted: a results paragraph that stops at the number; one whose only claim
+% word belongs to earlier work; an empty statement of importance in the
+% abstract and one in the body; a Discussion without a claim of ours.
+% Not flagged: paragraphs that say what the result means, a paragraph that
+% reports no result, the Methods, a Conclusion with "we have shown".
+\documentclass{article}
+\begin{document}
+\begin{abstract}
+We simulate the reversal of a tilted film. The result has important implications for memory.
+\end{abstract}
+
+\section{Introduction}
+Films of this kind have been grown on three substrates.
+
+\section{Results}
+To test the torque balance, we compare it with the simulated threshold in Fig.~\ref{fig:a}. The two agree
+within 4\%. This agreement implies that the torque balance alone sets the threshold.
+
+The switching time falls from 0.60 ns to 0.22 ns when the tilt rises from 15 to 45 degrees.
+
+We attribute the delay of 0.05 ns at small tilt to the damping, because it vanishes without damping.
+
+The width of the transition is 8\% of the threshold. Smith et al. suggested that such a width comes from
+thermal fluctuations~\cite{a}.
+
+The next step uses the same film and the same pulse.
+
+\begin{figure}
+\caption{Threshold against tilt angle.}
+\label{fig:a}
+\end{figure}
+
+\section{Methods}
+We integrate the equations of motion with a time step of 0.05 fs.
+
+\section{Discussion}
+The threshold and the switching time both depend on the tilt. These relations provide important insights.
+
+\section{Conclusion}
+We have shown that a tilt of the film replaces the field.
+
+\begin{thebibliography}{1}
+\bibitem{a} A. Smith, J. Phys. 1, 1 (2020).
+\end{thebibliography}
+\end{document}

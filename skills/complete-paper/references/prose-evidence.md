@@ -22,8 +22,8 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 
 ## What was measured here (2026-11-23)
 
-- `scripts/prose_lint.py`: 9 planted-fault cases pass (`evals/text/cases.py`), among them a paragraph on which every category fires and two comparisons of an edit.
-- The example manuscript of `examples/supplement/`: 43 sentences, mean 14.9 words, none over 30, no hit in any category (remeasured 2026-11-24, after its colons and semicolons were removed).
+- `scripts/prose_lint.py`: 10 planted-fault cases pass (`evals/text/cases.py`), among them a paragraph on which every category fires and three comparisons of an edit.
+- The example manuscript of `examples/supplement/`: 44 sentences, mean 14.9 words, none over 30, no hit in any category (remeasured 2026-12-28, after a sentence that says what the agreement means was added).
 - Two manuscripts from arXiv (cond-mat.mes-hall, 2026):
 
 | | Sentences | Mean words | Over 30 words | Most frequent categories |

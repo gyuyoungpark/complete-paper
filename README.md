@@ -96,7 +96,7 @@ Three principles come before every rule (`skills/complete-paper/SKILL.md`):
 2. **The data are final, and nothing is filled in.** No value is changed to fit the message, and a blank stays a visible TODO marker until you fill it.
 3. **No invented terms.** The field's own words, and a new name only when a new thing needs one, with your agreement.
 
-The rules that hold in every part follow from them. The paper argues for its result, and each limitation is stated once, in the Results. What we did is written as "we" with an active verb. Paragraphs open with their purpose, figures, tables and equations are numbered in the order of the argument, and the running text has no colons or semicolons. Every number traces to its source.
+The rules that hold in every part follow from them. The paper argues for its result, and each limitation is stated once, in the Results. Every result is followed by what it means, in claims that you decide and with a verb its evidence allows. What we did is written as "we" with an active verb. Paragraphs open with their purpose, figures, tables and equations are numbered in the order of the argument, and the running text has no colons or semicolons. Every number traces to its source.
 
 ## Parts
 
@@ -125,7 +125,7 @@ All live in `skills/complete-paper/scripts/`, listed in its `README.md`. The sev
 | `methods_check.py` | a reproducibility checklist filled against the manuscript |
 | `abstract_stats.py`, `overlap_check.py` | the abstract against its caps; the conclusion against the abstract and introduction |
 | `prose_lint.py` | sentence profile, machine-tone patterns, and the edit guard |
-| `audit_tex.py`, `reverse_outline.py` | the house rules (limitations outside the Results, voice, punctuation, the gap as a need, earlier work as a contrast, numbering order) and the first sentence of every paragraph |
+| `audit_tex.py`, `reverse_outline.py` | the house rules (limitations outside the Results, voice, punctuation, the gap as a need, earlier work as a contrast, results without their meaning, numbering order) and the first sentence of every paragraph |
 | `audit.py` | everything above on the final files, plus cross-checks, in one report |
 | `submit_check.py` | missing and unused files, comments, line numbers, anonymity, arXiv rules; makes a clean copy |
 

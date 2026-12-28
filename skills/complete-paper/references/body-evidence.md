@@ -40,8 +40,9 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 
 - **The reproducibility checklist** (`repro.md`) and its items for four kinds of work. They are a compilation of what papers in these fields are commonly asked for; they are not a reporting standard of any journal, and the lists for simulation and device experiments reflect the practice of magnetism and spintronics more than other fields.
 - **"Take every value from its source"** and the rule that a row without a place is closed in the text.
-- **The four moves of a results paragraph**, finding first, and the two exceptions for a paragraph that opens with a figure.
-- **The table of verbs for observation, analysis and inference**, and "one hedge per inference".
+- **The five moves of a results paragraph**, purpose and finding first, and the two exceptions for a paragraph that opens with a figure.
+- **The table of verbs for observation, analysis and inference**, and "one hedge per inference". The division of the inferences (attribute, imply or indicate, suggest) is this skill's choice as well; journals do not define these verbs.
+- **"Say what each result means"** (ground rule 17), the author claims in `brief.md` and the `claims` check. They came from use: drafts whose results paragraphs stopped at the number, and edits against machine tone that cut the interpretation together with the empty phrases. The check looks for words, so it finds paragraphs to read and does not measure how well a paper argues.
 - **Subheadings that state findings.** Venues allow or limit headings; that a heading should be a finding is this skill's rule, shared with `parts/outline.md`.
-- **The five moves of a discussion**: adapted from Docherty and Smith, with the answer to the introduction's question first and the consequence last; **the three grades** (shown, supported, speculative) and the limit of one speculation.
+- **The five moves of a discussion**: adapted from Docherty and Smith, with the answer to the introduction's question first and the consequence last; **the four grades** (shown, supported, suggested, speculative) and the limit of one speculation.
 - **The guides for length**: 15 to 25% of the main text for a discussion; the basis of a results paragraph in at most one sentence.

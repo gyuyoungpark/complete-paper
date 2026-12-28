@@ -9,7 +9,7 @@ It has two jobs:
 - **Interpret, with the evidence in view.** Every interpretive sentence can be traced to a result, and says how firmly it follows.
 - **Look forward.** The Results have stated each limit once, beside the evidence it bounds. The discussion builds on that: what the same model, method or device can do next, and what it would add (ground rule 10 in `SKILL.md`).
 
-It is the section where a paper most often says more than it showed. The results are fixed by the figures; the discussion is free text, and the pull is to repeat the results at greater length, to select the comparisons that flatter, and to let "suggests" drift into "demonstrates". So the discussion is built from named moves, each with a test, and every sentence of interpretation carries one of three grades.
+It is the section where a paper most often says more than it showed. The results are fixed by the figures; the discussion is free text, and the pull is to repeat the results at greater length, to select the comparisons that flatter, and to let "suggests" drift into "demonstrates". So the discussion is built from named moves, each with a test, and every sentence of interpretation carries one of four grades.
 
 ## Modes
 
@@ -19,7 +19,7 @@ It is the section where a paper most often says more than it showed. The results
 
 ## Inputs
 
-1. `brief.md`: QUESTION, RESULT, PRIOR, DIFFERENCE, NOT SHOWN.
+1. `brief.md`: QUESTION, RESULT, the author claims, PRIOR, DIFFERENCE, NOT SHOWN.
 2. `outline.md`: the claim chain and the plan for this section.
 3. The Results as written, and the gap sentence of the introduction or of the outline's plan for it.
 4. `refcheck.md` and the reference list: what the closest works reported, with numbers.
@@ -50,6 +50,7 @@ Write it after the Results and before the Conclusion.
 
 - **Answer.** Start with the answer, in the terms of the gap sentence. Not a summary of the results: one finding, as the reply to one question. If the introduction asked "whether such a tilt makes the reversal deterministic, and at what cost in current", the first sentences say: it does, and the cost is this.
 - **Interpretation.** Give the mechanism or the reason, and tie each step to a result or an equation. Then name the explanation a sceptical reader would reach for first, and say which observation excludes it, or that none does. An interpretation with no rival considered has not been tested.
+- **The author claims are stated here.** Every claim in `brief.md` appears in the Answer, the Interpretation or the Consequence, in a sentence that says it is ours ("We conclude that ...", "We attribute ...", "This implies ..."). A discussion that describes what the relations do, and never says what we conclude from them, has left out its point (ground rule 17). A claim that is missing from `brief.md` is proposed to the authors and not written in silently.
 - **Comparison.** With the works named in PRIOR and any that a specialist would expect: what they found, what this work finds, in the same quantity and units. Agreement is stated with numbers. A disagreement is explained (different regime, sample, definition) or stated as open; it is not left out. Compare the approaches as well as the outcomes, by how they differ and never as a fault: "Unlike the field-assisted switching of Ref. [5], the reversal here needs no field" (ground rule 10).
 - **Outlook.** Start from NOT SHOWN, whose entries the Results have already stated once. Turn each one that matters into what can be done next and what it would add: "The same model can include domain walls, which would give the threshold of films that reverse by domain-wall motion." Never restate an entry as a shortcoming here ("domain walls were not simulated"). Scope words that belong to the claim ("in single-domain films") stay with the claim.
 - **Consequence.** A prediction with a measurable signature, a design rule, a decision that can now be made. It must not be understandable in full without the paper's result. Where a Conclusion follows, leave the consequence to it and end the Discussion on the outlook.
@@ -61,7 +62,8 @@ Order: Answer first. Outlook before Consequence, so that the section ends on wha
 | Grade | Meaning | Wording |
 |---|---|---|
 | Shown | Follows from a result of this paper | plain statement, with the figure or equation |
-| Supported | The results agree with it and exclude the main alternative; other explanations are possible | "indicates", "is consistent with ... and not with ..." |
+| Supported | It follows from the results, or they agree with it and exclude the main alternative | "we attribute", "implies", "indicates", "is consistent with ... and not with ..." |
+| Suggested | It rests on an assumption, which the sentence names, or on indirect evidence | "suggests" |
 | Speculative | Not tested here | "we speculate that", once, followed by what would test it |
 
 - Mark the grade of each sentence while drafting; the marks come out before the text is returned, and the wording stays.
@@ -89,7 +91,7 @@ Order: Answer first. Outlook before Consequence, so that the section ends on wha
 ### Step 6. Check
 
 - `python scripts/overlap_check.py discussion.txt results.txt introduction.txt` lists sentences of the discussion that share a run of six or more words, or most of their content words, with the other sections: candidates for "results again" and "introduction again".
-- Go through NOT SHOWN line by line: each entry is stated once in the Results, and appears here at most as a next step under Outlook, never as a limitation. `python scripts/audit_tex.py main.tex --checks limits,prior` lists limitation sentences outside the Results and earlier work described as a fault.
+- Go through NOT SHOWN line by line: each entry is stated once in the Results, and appears here at most as a next step under Outlook, never as a limitation. `python scripts/audit_tex.py main.tex --checks limits,prior` lists limitation sentences outside the Results and earlier work described as a fault. With `--checks claims` it also reports a discussion in which no sentence is worded as our claim.
 - Go through PRIOR: each work appears under Comparison.
 - Count the sentences with two hedges ("may possibly", "might suggest") and with none where the grade is "supported".
 
@@ -100,11 +102,11 @@ Accuracy first (the grade the evidence supports), then the venue's form, then th
 ## Checks
 
 1. **Answer first**: the opening sentences answer the introduction's question, in its terms, and are not a summary of the results.
-2. **Interpretation traced**: each step points to a result or an equation.
+2. **Interpretation traced**: each step points to a result or an equation, and each author claim of `brief.md` is stated.
 3. **Alternative considered**: the leading rival explanation is named, with what excludes it or the statement that it remains.
 4. **Comparison**: every work in PRIOR appears, with numbers in the same quantity, described by how it differs and never as a fault; a disagreement is explained or stated as open.
 5. **Outlook, not limits**: no limitation is restated; entries of NOT SHOWN appear only as next steps, each with what it would add.
-6. **Grades**: each interpretive sentence is shown, supported or speculative, and worded accordingly; at most one speculation.
+6. **Grades**: each interpretive sentence is shown, supported, suggested or speculative, and worded accordingly; at most one speculation.
 7. **Not stronger than the Results**: no verb here exceeds its counterpart there.
 8. **Nothing repeated**: no walk through the figures; no background again; no shared sentences.
 9. **Nothing new as evidence**: no data that the Results do not contain.

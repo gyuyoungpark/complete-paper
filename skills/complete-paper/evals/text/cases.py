@@ -56,6 +56,13 @@ case("brief: a key number without unit and source", "brief_check.py", ["brief.md
      expect=["has no unit", "has no source"])
 case("brief: a number in RESULT that is not in the table", "brief_check.py", ["brief.md"],
      {"brief.md": edit(BRIEF, ("reverse the octupole moment,", "reverse the octupole moment within 0.3 ns,"))}, expect=["RESULT quotes 0.3"])
+case("brief: no author claims", "brief_check.py", ["brief.md"],
+     {"brief.md": BRIEF.replace("## Author claims", "## Something else")},
+     expect=["the table of author claims is missing or empty"], status=0)
+case("brief: an author claim without its result, one only proposed", "brief_check.py", ["brief.md"],
+     {"brief.md": BRIEF.replace("| Fig. 2, traces with and without tilt | shown |", "| | certain |")
+      .replace("| 2 | The threshold is set by", "| 2 | [proposed] The threshold is set by")},
+     expect=["names no result that carries it", "strength must be one of", "author claim 2 is marked [proposed]"], status=0)
 case("brief: an evidence row that is not ready", "brief_check.py", ["brief.md"],
      {"brief.md": edit(BRIEF, ("Fig. 3; Eq. (1); derivation in Sec. S1 | ready |", "Fig. 3; Eq. (1); derivation in Sec. S1 | partial: three angles missing |"))},
      expect=["hole: evidence row 3"])
@@ -147,7 +154,7 @@ BAD_PROSE = ("# Results\n\nIt is worth noting that noncollinear antiferromagnets
              "We find that the moment reverses. We observe that the time is short. We note that this may possibly suggest a new mechanism, which could "
              "potentially be very important. There are many researches on it. This shows that the the effect is clearly robust, and it doesn't depend on "
              "colour or color. The spin Hall effect (SHE) is used. The SHE is large.\n")
-case("prose: the example manuscript is clean", "prose_lint.py", ["main.tex"], PAPER, expect=["43 sentences", "0 warning(s), 0 note(s)"], status=0)
+case("prose: the example manuscript is clean", "prose_lint.py", ["main.tex"], PAPER, expect=["44 sentences", "0 warning(s), 0 note(s)"], status=0)
 case("prose: every category fires", "prose_lint.py", ["bad.txt"], {"bad.txt": BAD_PROSE},
      expect=["STACKED (2", "\"may possibly\"", "HYPE (3", "\"pave the way\"", "USAGE (1", "\"researches\"", "contraction \"doesn't\"", "doubled word \"the the\"",
              "British and American spelling are mixed", "\"Studies have shown\" without a citation", "SHE is defined and then used 1 time(s)",
@@ -170,6 +177,12 @@ case("prose: compare finds changed content", "prose_lint.py", ["--compare", "a.t
      {"a.tex": BEFORE, "b.tex": "The time is $0.25\\,\\mathrm{ns}$ at 310 K~\\cite{A}, see Fig.~\\ref{fig:b}. This shows a mechanism.\n"},
      expect=["CHANGED numbers", "300", "310", "CHANGED citation keys", "only before: B", "CHANGED reference labels", "CHANGED formulas",
              "hedges: 2 before, 0 after", "the edit changed protected content"], status=1)
+case("prose: compare lists a lost claim", "prose_lint.py", ["--compare", "a.tex", "b.tex"],
+     {"a.tex": "The two agree within 4\\%. This agreement implies that the torque balance sets the threshold. "
+               "We attribute the delay at small tilt to the damping.\n",
+      "b.tex": "The two agree within 4\\%. We attribute the delay found at small tilt to the damping.\n"},
+     expect=["claim sentences: 2 before, 1 after", "claim gone or weakened: This agreement implies"],
+     absent=["weakened: We attribute"], status=0)
 case("prose: compare passes an edit of style", "prose_lint.py", ["--compare", "a.tex", "b.tex"],
      {"a.tex": BEFORE, "b.tex": "At 300 K the time is $0.22\\,\\mathrm{ns}$~\\cite{A,B}, as Fig.~\\ref{fig:a} shows. This may suggest a mechanism.\n"},
      expect=["numbers, citations, references and formulas are unchanged"], status=0)

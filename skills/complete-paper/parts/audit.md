@@ -77,7 +77,7 @@ Take the limits and the required statements from `venue.md`. The script runs the
 | figures | `fig_lint.py` | faults in any figure, and colours that change meaning between figures |
 | brief | `brief_check.py` | an unfinished claim sheet; key numbers that the text does not quote |
 | methods | `methods_check.py` | an item a repeater needs that the manuscript does not state |
-| house rules | `audit_tex.py` | limitation sentences outside the Results, passive voice and activity verbs for our own work, colons and semicolons in running text, the gap as an absence, machine tone, a roadmap, earlier work described as a fault, equations cited before they are displayed (first principle 1, ground rules 7 and 10 to 15); reported for review, it does not fail the audit |
+| house rules | `audit_tex.py` | limitation sentences outside the Results, passive voice and activity verbs for our own work, colons and semicolons in running text, the gap as an absence, machine tone, a roadmap, earlier work described as a fault, results without their meaning, equations cited before they are displayed (first principle 1, ground rules 7, 10 to 15 and 17); reported for review, it does not fail the audit |
 
 Cross-checks made by `audit.py` itself:
 
@@ -99,7 +99,7 @@ Eleven passes, each with one question. Do them in this order; write one line per
 | Pass | Question | How |
 |---|---|---|
 | A. Claim | Do all parts state the same result? | Copy out the claim sentence of the title, the abstract, the end of the introduction, the start of the discussion and the conclusion. Set them beside RESULT. Same finding, same system, a verb no stronger than the evidence, nothing beyond NOT SHOWN |
-| B. Chain | Does the text establish what the outline planned? | Write one sentence per paragraph of the Results. Compare with the claim chain: every statement established, in order, no paragraph outside it (outline checks 5 to 8 and 11) |
+| B. Chain | Does the text establish what the outline planned? | Write one sentence per paragraph of the Results. Compare with the claim chain: every statement established, in order, no paragraph outside it (outline checks 5 to 8 and 11). Beside each sentence write the paragraph's result, our claim and the evidence for it. A paragraph with no claim is a finding, and its smallest fix is a claim that the result would carry, marked `[proposed]`. A claim stronger than its evidence is a finding too (ground rule 17) |
 | C. Numbers | Is every number the same everywhere? | Trace each number of the abstract and the conclusion to a sentence of the Results, a figure or table, and the key numbers of `brief.md`: value, rounding, unit. Trace each value in a table, a caption or the text to its data file or plotting script (ground rule 16). Where they differ, the data decide; report it, never edit a value (first principle 2) |
 | D. Display items | Does each figure and table do its work? | For each: it supports the statement it is cited for (first principle 2); the takeaway stated where it is first cited; the caption explains every element and symbol; units and terms agree with the text (caption checks 2, 3, 11, 12); colour, typeface, panel labels and order (figure checks 7, 9, 11, 13) |
 | E. Notation | One symbol, one meaning? | Notation checks 1, 5, 6 and 7: one to one, defined at first use, the same in text, figures, tables and supplement, one unit system |
