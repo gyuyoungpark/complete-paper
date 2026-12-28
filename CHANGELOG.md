@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
 ### Added
 - First principle 1 is now "Human readability, in the usual form of a paper". Sections, headings and words follow recent articles of the venue and the field, and where a rule of this skill would make a paper look unusual there, the convention wins.
 - `references/vocabulary.md`: the verbs with which papers report, by function, and the words they seldom use, each with the usual word. The shares were counted in 3747 abstracts and 93 full texts from arXiv, 2014 to 2021.
