@@ -175,6 +175,14 @@ case("prose: mathematics and citations are masked", "prose_lint.py", ["m.tex"],
 case("prose: a vague attribution with its citation passes", "prose_lint.py", ["m.tex"],
      {"m.tex": "\\begin{document}\nSeveral studies have shown that the moment reverses under a field~\\cite{A,B}. The reversal takes less than a nanosecond in thin films.\n\\end{document}\n"},
      absent=["VAGUE"])
+case("prose: rare and figurative words", "prose_lint.py", ["u.txt", "--only", "uncommon"],
+     {"u.txt": "# Results\n\nThe threshold falls with the tilt angle, and the field must be applied. The price of a small tilt is a larger current. "
+               "The tilt is a knob for the threshold. The result falls within the range of the model, and the increase gives rise to a torque.\n"},
+     expect=["UNCOMMON (4", "\"falls\" (papers: decreases)", "\"must\"", "\"price\"", "\"knob\"", "0 warning(s), 4 note(s)"], status=0)
+case("prose: an abstract without a reporting verb", "prose_lint.py", ["v.tex", "--only", "verbs"],
+     {"v.tex": "\\begin{document}\n\\begin{abstract}\nTilted films combine a fast reversal with a low threshold. The tilt angle is a design parameter for memory.\n"
+               "\\end{abstract}\nWe show that the moment reverses in the tilted film.\n\\end{document}\n"},
+     expect=["VERBS (1", "the abstract has none of the usual reporting verbs", "reporting verbs: show 1"], status=0)
 BEFORE = "The time is $0.22\\,\\mathrm{ns}$ at 300 K~\\cite{A,B}, see Fig.~\\ref{fig:a}. This may suggest a mechanism of some kind.\n"
 case("prose: compare finds changed content", "prose_lint.py", ["--compare", "a.tex", "b.tex"],
      {"a.tex": BEFORE, "b.tex": "The time is $0.25\\,\\mathrm{ns}$ at 310 K~\\cite{A}, see Fig.~\\ref{fig:b}. This shows a mechanism.\n"},

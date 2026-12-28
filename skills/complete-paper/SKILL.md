@@ -15,13 +15,15 @@ This skill turns results into a complete manuscript, title to supplement, in whi
 
 Three principles come before every rule in this skill. Principles 2 and 3 are never traded away. Principle 1 wins over every ground rule below, except accuracy (ground rules 1 and 2) and the venue's hard requirements.
 
-### 1. A paper written for people
+### 1. Human readability, in the usual form of a paper
 
-The purpose of this skill is a paper that people find easy and pleasant to read. Every rule below serves that purpose.
+The purpose of this skill is a paper that people find easy and pleasant to read. Readers read easily what has the form and the words they know from other papers, so readability and convention go together. Every rule below serves that purpose.
 
+- **Keep the usual form of a paper.** The sections, their names and order, the headings and the way figures and references are cited follow recent articles of the venue and the field. Headings are short noun phrases, unless the venue's own articles state findings in them. No slogans, no questions as headings, no bold lead-ins, boxes or bullet lists in the running text. Where a rule of this skill would make the paper look unusual in its venue, the convention wins.
+- **Use the words that papers use.** Report with the verbs that readers expect: show, demonstrate, find, observe, report, obtain, indicate, suggest, attribute. A trend "increases" or "decreases". Rare, figurative and spoken words give way to the usual one ("price" and "cost" for a drawback, "knob", "recipe", "falls", "must" where no condition is meant). [references/vocabulary.md](references/vocabulary.md) lists the verbs by function and the rare words with their replacement, counted in published papers.
 - **Write like a careful human author, not like a language model.** Keep machine tone to a minimum. Its marks are stock intensifiers and buzzwords ("crucial", "pivotal", "notably", "delve", "intricate", "leverage", "showcase", "underscore", "seamless", "comprehensive", "a testament to", "in the realm of"). Others are chains of "Furthermore", "Moreover" and "Additionally", triple lists by reflex, "not only ... but also" templates, a summary sentence closing every paragraph ("Overall, ..."), sentences all of one length and shape, and true facts set side by side with no word on how one leads to the next.
 - **Prefer the concrete.** The plain word, the sentence no longer than its thought, the specific number with its meaning, the named system instead of a category.
-- **Check.** `python scripts/audit_tex.py main.tex --checks tone` lists the common marks. `parts/prose.md` does the full pass.
+- **Check.** `python scripts/audit_tex.py main.tex --checks tone` lists the common marks of machine tone, and `python scripts/prose_lint.py main.tex --only uncommon verbs` the rare words and missing reporting verbs. `parts/prose.md` does the full pass.
 
 ### 2. The data are final, and nothing is filled in
 
@@ -220,6 +222,7 @@ Open one only when its part says so.
 | [references/tables-evidence.md](references/tables-evidence.md) | tables |
 | [references/body-evidence.md](references/body-evidence.md) | methods, results, discussion |
 | [references/prose-evidence.md](references/prose-evidence.md) | prose |
+| [references/vocabulary.md](references/vocabulary.md) | every part that writes text, prose |
 | [references/audit-submit-evidence.md](references/audit-submit-evidence.md) | audit, submit |
 | [references/figures-evidence.md](references/figures-evidence.md) | figures |
 | [references/references-evidence.md](references/references-evidence.md) | bibliography |

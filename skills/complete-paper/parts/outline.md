@@ -37,7 +37,7 @@ One sentence that a reader could repeat a year later. It must match RESULT in `b
 
 Write the three to six statements that, taken together, establish the central claim.
 
-- **Declarative.** Each is a full statement of a finding ("Reversal time falls with tilt angle"), not a topic ("Dependence on tilt angle") and not an activity ("Measurement of reversal time").
+- **Declarative.** Each is a full statement of a finding ("Reversal time decreases with tilt angle"), not a topic ("Dependence on tilt angle") and not an activity ("Measurement of reversal time").
 - **Necessary.** Remove the statement; if the central claim still stands, the statement is not part of the paper. Its result goes to the supplement only if it supports another statement (`parts/supplement.md`).
 - **Ordered by logic, not by history.** The order in which the work was done is almost never the order in which it convinces. Put first what the reader needs first.
 - **One place per subject.** A subject treated in two separate places forces the reader to carry it across the gap.
@@ -106,7 +106,8 @@ Evidence: dataset or file; status (exists / partial / missing)
 Follow the structure the venue requires. Within it:
 
 - **Same order everywhere.** The preview at the end of the introduction, the Results, the Discussion and the Methods take up the statements in the order of the claim chain.
-- **Headings that state findings.** Where the venue allows subsection headings in Results, use the chain's statements in short form: "Reversal time falls with tilt angle", not "Tilt-angle dependence".
+- **The usual sections.** Where the venue leaves the structure open, use the one that readers know: Introduction, Model or Methods, Results, Discussion (or Results and Discussion), Conclusion, then the statements, the appendices and the references. No section with a name of its own invention.
+- **Headings as short noun phrases.** "Tilt-angle dependence of the reversal time", "Effect of temperature". The statements of the chain are for the plan. They open the paragraphs below the heading and are not printed as headings, unless recent articles of the venue state findings there.
 - **One informal sentence per planned paragraph**, each with its role in the story:
   - Introduction: the field-level context; the need that has arisen; this work and the finding that meets it (`parts/intro.md`). In a letter these take three or four short paragraphs.
   - Results: an opening paragraph on the overall approach; then, per statement, paragraphs that go from the purpose to the finding, its evidence and what it means (`parts/results.md`). Each limitation is stated here once, where the evidence it qualifies is presented.

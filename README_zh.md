@@ -92,7 +92,7 @@ npx skills add gyuyoungpark/complete-paper
 
 三条原则优先于所有规则（`skills/complete-paper/SKILL.md`）：
 
-1. **为人而写的论文。** 易读，尽量减少机器腔调。
+1. **便于人阅读，遵循论文的通常形式。** 写得易读，章节、标题和用词沿用读者在其他论文中熟悉的形式，并尽量减少机器腔调。
 2. **数据是最终的，空白绝不填补。** 不为迎合论点而改动任何数值。空白处保留醒目的 TODO 标记，直到作者亲自补上。
 3. **不自创术语。** 使用领域内已有的词语。只有当新事物确实需要新名称时才命名，并须经作者同意。
 
@@ -124,7 +124,7 @@ skill 由一个入口文件和 20 个部分组成，每次只读取其中一个�
 | `cite_order.py`, `eq_refs.py`, `table_check.py`, `caption_check.py` | 图、表、子图、公式和图注 |
 | `methods_check.py` | 对照稿件填写的可重复性清单 |
 | `abstract_stats.py`, `overlap_check.py` | 摘要是否超出限制；结论是否与摘要、引言重复 |
-| `prose_lint.py` | 句子概况、机器腔调模式，以及编辑守卫 |
+| `prose_lint.py` | 句子概况、机器腔调模式、罕用词与缺失的报告动词，以及编辑守卫 |
 | `audit_tex.py`, `reverse_outline.py` | 写作规则（Results 以外的局限陈述、语态、标点、作为需求的 gap、以差异描述的前人工作、没有说明含义的结果、编号顺序），以及每段的第一句 |
 | `audit.py` | 在最终文件上运行以上全部检查，外加交叉核对，汇成一份报告 |
 | `submit_check.py` | 缺失与多余的文件、注释、行号、匿名性、arXiv 规则；生成干净的副本 |
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # 以下全部,在 skill 的副本上运行
 python skills/complete-paper/evals/figures/lint_cases.py      # 82 个用例(需要 matplotlib)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52 个用例
-python skills/complete-paper/evals/text/cases.py              # 45 个用例
+python skills/complete-paper/evals/text/cases.py              # 47 个用例
 python skills/complete-paper/evals/finish/cases.py            # 25 个用例
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # evals/ 中的 agent 级用例(见 evals/README.md)
 ```

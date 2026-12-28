@@ -92,7 +92,7 @@ Audit 모드에서는 보고만 하고 원고를 고치지 않으며, 어떤 항
 
 모든 규칙보다 세 원칙이 앞섭니다(`skills/complete-paper/SKILL.md`).
 
-1. **사람을 위해 쓴 논문.** 읽기 쉽고, 기계 문체는 최소로 둡니다.
+1. **사람이 읽기 쉬운 논문, 논문의 일반적인 형식.** 읽기 쉽게 쓰고, 절 구성과 제목과 단어는 독자가 다른 논문에서 익힌 것을 따릅니다. 기계 문체는 최소로 둡니다.
 2. **데이터는 최종이며, 빈 값은 채우지 않습니다.** 메시지를 위해 값을 바꾸지 않습니다. 빈칸은 저자가 채울 때까지 눈에 보이는 TODO 표시로 남깁니다.
 3. **용어를 지어내지 않습니다.** 학계가 이미 쓰는 말을 씁니다. 새 이름은 새로운 대상에 꼭 필요할 때만, 저자의 동의를 받아 씁니다.
 
@@ -124,7 +124,7 @@ Skill은 진입 파일 하나와 부분 20개로 되어 있고, 한 번에 한 �
 | `cite_order.py`, `eq_refs.py`, `table_check.py`, `caption_check.py` | 그림, 표, 패널, 수식, caption |
 | `methods_check.py` | 원고와 대조해 채우는 재현성 점검표 |
 | `abstract_stats.py`, `overlap_check.py` | 초록의 분량 한도, 결론과 초록·서론의 중복 |
-| `prose_lint.py` | 문장 분포, 기계 문체 유형, 편집 감시 |
+| `prose_lint.py` | 문장 분포, 기계 문체 유형, 드문 단어와 빠진 보고 동사, 편집 감시 |
 | `audit_tex.py`, `reverse_outline.py` | 글쓰기 규칙(Results 밖의 한계 문장, 태, 문장 부호, 필요로 쓴 gap, 차이로 쓴 선행 연구, 의미를 말하지 않은 결과, 번호 순서)과 모든 문단의 첫 문장 |
 | `audit.py` | 최종 파일에 위의 모든 점검과 교차 점검을 돌려 보고서 하나로 묶음 |
 | `submit_check.py` | 빠진 파일과 남는 파일, 주석, 줄 번호, 익명성, arXiv 규칙. 깨끗한 사본을 만듦 |
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # 아래 전부를 skill의 사본에서
 python skills/complete-paper/evals/figures/lint_cases.py      # 82개 (matplotlib 필요)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52개
-python skills/complete-paper/evals/text/cases.py              # 45개
+python skills/complete-paper/evals/text/cases.py              # 47개
 python skills/complete-paper/evals/finish/cases.py            # 25개
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # evals/의 agent 수준 사례 (evals/README.md 참고)
 ```

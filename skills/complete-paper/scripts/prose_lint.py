@@ -24,6 +24,10 @@ Lint. Prints the length of sentences and paragraphs per section, and lists by ca
   hidden-verb "perform an analysis of" for "analyse"
   opener      sentences that begin "There is", "It is ... that", or "This" + verb; three sentences
               in a row that begin with "We"; a sentence that begins with a symbol or a numeral
+  uncommon    figurative, spoken or rare words that papers seldom use ("price", "knob", "falls" for a
+              trend), each with the usual word; "must" is listed so that it is kept for conditions
+  verbs       an abstract without any of the usual reporting verbs (show, demonstrate, find, report,
+              observe, ...), or a long text that uses very few of them
   usage       errors common in writing by non-native speakers ("researches", "discuss about")
   form        contractions, a doubled word, mixed British and American spelling
   abbrev      an abbreviation defined twice, used before its definition, or defined and then used
@@ -84,6 +88,42 @@ LISTS = OrderedDict([
                     r"nowadays|a\s+lot\s+of|and\s+so\s+on|the\s+both|different\s+with|same\s+with|superior\s+than|according\s+to\s+(?:Fig|Eq|Table)|"
                     r"composed\s+by|in\s+case\s+of|researches?\s+on\s+it)\b")),
 ])
+# Words that published papers seldom use, with what they usually say instead. The counts behind this list
+# (3747 abstracts and 93 full texts, arXiv 2014 to 2021) are in references/vocabulary.md.
+UNCOMMON = [(re.compile(r"\b(?:" + p + r")\b", re.I), use) for p, use in (
+    (r"must", "keep it for a condition that has to hold; otherwise \"requires\", \"is required\", \"needs to\""),
+    (r"(?:falls|fell)(?!\s+(?:with)?in(?:to|side)?\b|\s+(?:on|onto|under|below|between|outside|out|off|short)\b)", "decreases"),
+    (r"(?:rises|rose|climbs|climbed|soars|soared)", "increases"),
+    (r"(?:shrinks|shrank|plummets|plummeted)", "decreases"),
+    (r"prices?|costly|at\s+(?:the|what|no)\s+cost|comes?\s+at\s+a\s+(?:\w+\s+)?cost|costs?\s+in|"
+     r"costs\s+(?:twice|half|about|only|more|less|\w+\s+times)|pays?\s+(?:for|off|the)|buys|bought",
+     "name the quantity: \"requires a larger current\", \"increases the threshold\""),
+    (r"tricks?|recipes?|levers?|knobs?|sweet\s+spots?|ingredients?|fingerprints?|hallmarks?|playgrounds?|"
+     r"at\s+the\s+heart\s+of|the\s+(?:full\s+|whole\s+)?story", "name the thing itself: method, parameter, condition, signature"),
+    (r"big(?:ger|gest)?|huge|tiny|really|hardly|barely", "large, small, or the number"),
+    (r"tells?\s+us|says?\s+that|asks?\s+(?:whether|how|what|if)", "shows, states, or the question as a statement"),
+    (r"(?:lives?|sits?)\s+(?:in|on|at|above|below|near|between|within)", "is, lies, is located"),
+    (r"settles?|settled|decides?|decided", "determines, is determined by"),
+    (r"blurs?|blurred|kills?|killed|hides|dies|wash(?:es|ed)?\s+out", "say what happens to the quantity: broadened, suppressed, masked"),
+    (r"(?:it\s+)?turns\s+out|boils\s+down\s+to|comes\s+down\s+to", "state the finding: \"we find that\""),
+    (r"ought\s+to|shall", "should, will, or the present tense"),
+)]
+# The verbs with which papers report. 95% of the abstracts counted have at least one of the first sixteen.
+REPORTING = OrderedDict([
+    ("show", r"show(?:s|n|ed|ing)?"), ("demonstrate", r"demonstrat(?:e|es|ed|ing|ion)"), ("find", r"finds?|found|findings?"),
+    ("observe", r"observ(?:e|es|ed|ing|ation|ations)"), ("report", r"report(?:s|ed|ing)?"), ("obtain", r"obtain(?:s|ed|ing)?"),
+    ("reveal", r"reveal(?:s|ed|ing)?"), ("present", r"present(?:s|ed|ing)"), ("propose", r"propos(?:e|es|ed|ing)"),
+    ("introduce", r"introduc(?:e|es|ed|ing)"), ("develop", r"develop(?:s|ed|ing)?"), ("predict", r"predict(?:s|ed|ing|ion|ions)?"),
+    ("derive", r"deriv(?:e|es|ed|ing|ation)"), ("determine", r"determin(?:e|es|ed|ing)"), ("identify", r"identif(?:y|ies|ied|ying)"),
+    ("establish", r"establish(?:es|ed|ing)?"), ("exhibit", r"exhibit(?:s|ed|ing)?"), ("confirm", r"confirm(?:s|ed|ing)?"),
+    ("indicate", r"indicat(?:e|es|ed|ing)"), ("suggest", r"suggest(?:s|ed|ing)?"), ("imply", r"impl(?:y|ies|ied|ying)"),
+    ("attribute", r"attribut(?:e|es|ed|ing)"), ("conclude", r"conclud(?:e|es|ed|ing)"),
+])
+REPORTING = OrderedDict((k, re.compile(r"\b(?:%s)\b" % v, re.I)) for k, v in REPORTING.items())
+# "We present" and "at present" share a form, so the bare word counts only after "we".
+REPORTING["present"] = re.compile(r"\bpresent(?:s|ed|ing)\b|\bwe\s+(?:\w+\s+)?present\b", re.I)
+IN_ABSTRACT = list(REPORTING)[:16]
+VERB_WORDS, VERB_KINDS = 1500, 6
 STACKED = re.compile(rf"\b(?:{HEDGE})\b(?:\s+\w+){{0,4}}?\s+(?:{HEDGE})\b", re.I)
 VAGUE = re.compile(r"\b((?:many|several|some|numerous|previous|recent|earlier|prior)\s+(?:studies|works|reports|researchers|authors|groups|papers)|"
                    r"studies\s+have\s+(?:shown|reported|demonstrated|suggested|found)|it\s+(?:has|was)\s+been\s+(?:shown|reported|demonstrated|suggested|"
@@ -196,6 +236,7 @@ def lint(lines, is_tex, opts):
     hits, stats, section = defaultdict(list), OrderedDict(), "(front)"
     skip = is_tex and "@@HEAD" in text                    # title block and affiliations come before the first heading
     all_sent, abbr_def, abbr_use = [], OrderedDict(), defaultdict(list)
+    verbs, abstract, abstract_at, body_words = Counter(), [], None, 0
 
     def blocks():
         """(offset, text) of each paragraph, with every heading mark as a block of its own."""
@@ -235,6 +276,16 @@ def lint(lines, is_tex, opts):
             for name, (_, pattern) in LISTS.items():
                 for h in re.finditer(pattern, sent, re.I):
                     hits[name].append((at, f"\"{h.group(0).strip(', ')}\" in: {sent[max(0, h.start() - 40):h.end() + 40].strip()}"))
+            for pattern, use in UNCOMMON:
+                for h in pattern.finditer(sent):
+                    hits["uncommon"].append((at, f"\"{h.group(0)}\" (papers: {use}) in: {sent[max(0, h.start() - 40):h.end() + 40].strip()}"))
+            for name, pattern in REPORTING.items():
+                verbs[name] += len(pattern.findall(sent))
+            if re.match(r"abstract$", section, re.I):
+                abstract.append(sent)
+                abstract_at = abstract_at or at
+            else:
+                body_words += n
             for h in STACKED.finditer(sent):
                 hits["stacked"].append((at, f"\"{h.group(0)}\" in: {sent[max(0, h.start() - 30):h.end() + 30].strip()}"))
             v = VAGUE.search(sent)
@@ -263,6 +314,12 @@ def lint(lines, is_tex, opts):
             for h in re.finditer(r"(?<![A-Za-z(])([A-Z]{2,6})s?(?![A-Za-z])", sent):
                 if h.group(1) not in ("MATH", "CITE", "REF"):
                     abbr_use[h.group(1)].append(at)
+    # ----- reporting verbs
+    if abstract and not any(REPORTING[v].search(" ".join(abstract)) for v in IN_ABSTRACT):
+        hits["verbs"].append((abstract_at, "the abstract has none of the usual reporting verbs (%s, ...)" % ", ".join(IN_ABSTRACT[:6])))
+    used = [v for v in REPORTING if verbs[v]]
+    if body_words >= VERB_WORDS and len(used) < VERB_KINDS:
+        hits["verbs"].append(("text", f"{body_words} words with only {len(used)} of the {len(REPORTING)} usual reporting verbs ({', '.join(used) or 'none'})"))
     # ----- abbreviations
     # The abstract and the main text each define an abbreviation once (ground rule 5 of SKILL.md), so a definition
     # in the abstract does not count against the one in the text.
@@ -284,16 +341,17 @@ def lint(lines, is_tex, opts):
     if british and american:
         hits["form"].append(("text", f"British and American spelling are mixed: {', '.join(british[:4])} / {', '.join(american[:4])}"))
     dashes = text.count("\u2014")
-    return hits, stats, all_sent, dashes
+    return hits, stats, all_sent, dashes, verbs
 
 
 LEVEL = {"long": "W", "stacked": "W", "hype": "W", "usage": "W", "form": "W", "vague": "W", "abbrev": "N", "inflated": "N", "filler": "N",
-         "intensifier": "N", "tail": "N", "signpost": "N", "closer": "N", "hidden-verb": "N", "opener": "N"}
+         "intensifier": "N", "tail": "N", "signpost": "N", "closer": "N", "hidden-verb": "N", "opener": "N", "uncommon": "N", "verbs": "N"}
 ADVICE = {"long": "split it, or cut a clause", "stacked": "one hedge per inference", "hype": "state the number and let the reader judge",
           "inflated": "use the plain word, or cut the sentence if nothing is left", "filler": "delete the phrase; the sentence stands without it",
           "intensifier": "delete, or replace with the number", "tail": "make it a sentence of its own that says what follows, or cut it",
           "signpost": "say the thing itself", "closer": "end on what the finding means or on the link to the next point, not on a summary of the paragraph",
           "vague": "cite the work, or say who", "hidden-verb": "use the verb", "opener": "start with the subject that acts",
+          "uncommon": "use the word that papers use", "verbs": "report with show, demonstrate, find, observe, obtain, indicate, ...",
           "usage": "correct the usage", "form": "fix the form", "abbrev": "see the rule for abbreviations"}
 
 
@@ -386,7 +444,7 @@ def main():
         ap.error("give the files to read, or --compare BEFORE AFTER")
     lines = [line for p in opts.files for line in read_tex(p)]
     is_tex = any(p.endswith((".tex", ".ltx")) for p in opts.files)
-    hits, stats, all_sent, dashes = lint(lines, is_tex, opts)
+    hits, stats, all_sent, dashes, verbs = lint(lines, is_tex, opts)
     total = sum(all_sent)
     print("prose_lint: " + ", ".join(opts.files))
     if not all_sent:
@@ -400,6 +458,7 @@ def main():
         if st["sent"]:
             print(f"  {name[:32]:<32} {len(st['sent']):>9}   {statistics.mean(st['sent']):>4.1f}   {max(st['sent']):>7}   {len(st['pars']):>10}   "
                   f"{statistics.mean(st['pars']):>4.1f}")
+    print("  reporting verbs: " + (", ".join(f"{v} {n}" for v, n in verbs.most_common() if n) or "none"))
     if total and dashes * 1000 / total > 3:
         print(f"  em dashes: {dashes} ({dashes * 1000 / total:.1f} per 1000 words)")
     print("\nCATEGORY      HITS   PER 1000 WORDS")

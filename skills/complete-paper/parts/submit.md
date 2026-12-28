@@ -161,7 +161,7 @@ Propose only. Do not submit, post or send anything. The authors do that.
 >
 > Dense memory built from the noncollinear antiferromagnet Mn3Sn calls for electrical switching without the in-plane magnetic field that experiments have used so far. We show by simulation that a tilt of the kagome plane, of the kind that films on miscut substrates already have, replaces the field. The current alone sets the final state, above a threshold that follows a one-line torque balance with no adjustable parameter.
 >
-> The result gives groups that grow these films a quantity to design, the tilt angle, and a formula for its cost in current. It should interest readers working on antiferromagnetic spintronics and on spin-orbit-torque memory.
+> The result gives groups that grow these films a quantity to design, the tilt angle, and a formula for the threshold current it gives. It should interest readers working on antiferromagnetic spintronics and on spin-orbit-torque memory.
 >
 > The work has not been published or submitted elsewhere. It is not yet posted as a preprint. All authors have approved the manuscript.
 >

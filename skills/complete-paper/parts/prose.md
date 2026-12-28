@@ -6,7 +6,7 @@ Prose is the last pass over the sentences of a finished draft. It changes how th
 
 It has two jobs:
 
-- **Readable.** A reader in the field takes in each sentence at the first reading and always knows what a paragraph is for.
+- **Readable.** A reader in the field takes in each sentence at the first reading and always knows what a paragraph is for. The words and the form are those of other papers in the field (first principle 1 in `SKILL.md`).
 - **No machine tone.** Nothing reads as generated: no inflated words, no stock frames, no sentence that says nothing.
 
 The second job is not cosmetic. Machine tone is a symptom. An inflated word marks a sentence that had nothing specific to say; a stock opener marks a claim that nobody checked; a tail of "highlighting the potential of" marks an interpretation attached without evidence. Swapping "pivotal" for "important" repairs nothing. For every hit the question is: **what does this sentence claim?** If it claims something, say it with the specific noun, number or citation. If it claims nothing, delete it.
@@ -57,7 +57,7 @@ Work from large to small: paragraphs, then sentences, then words.
 
 ### Step 3. Sentences
 
-- **The actor is the subject and the action is the verb**, close together and early. "We measured the threshold", "The threshold falls with tilt"; not "A measurement of the threshold was performed", not "There is a decrease of the threshold".
+- **The actor is the subject and the action is the verb**, close together and early. "We measured the threshold", "The threshold decreases with tilt"; not "A measurement of the threshold was performed", not "There is a decrease of the threshold".
 - **One idea per sentence.** A result and its reason, or two results set against each other, are one idea and share a sentence. In the body: none over 40 words, most under 25. Vary the length; a run of sentences of equal length reads as mechanical. The abstract and the conclusion keep their own limit of 30.
 - **Plain punctuation.** No colons, semicolons or dashes that join clauses in running text, captions included (ground rule 14). Join with "because", "so", "whereas", "which" or "and", and split only between separate points.
 - **Reference words point to one thing.** "This" takes a noun ("this dependence"). "It" and "they" have their antecedent in the same sentence or the one before.
@@ -69,6 +69,8 @@ Work from large to small: paragraphs, then sentences, then words.
 ### Step 4. Words
 
 - **One term for one thing.** "Film", "layer" and "sample" for the same object are three objects to the reader. The term is the one in `notation.md`.
+- **The usual verbs of a paper.** Published papers report with a small set of verbs, and readers take them in without effort: show, demonstrate, find, observe, report and obtain for what was found; increase, decrease, depend on and remain for a trend; indicate, suggest, imply and attribute to for what it means. Use them, and repeat one before looking for a synonym. `references/vocabulary.md` lists them by function. A verb does not repair a sentence that reports nothing.
+- **No rare or figurative word where a usual one exists.** "The threshold decreases", not "falls". "A small tilt requires a larger current", not "The price of a small tilt is a larger current". "Parameter", not "knob". "Must" states a condition that has to hold, which happens about once in a paper; elsewhere write "requires" or "is required". `python scripts/prose_lint.py main.tex --only uncommon verbs` lists these words, and the profile counts the reporting verbs.
 - **The plain word**: use, show, help, about, enough; not utilize, showcase, facilitate, approximately (unless a number follows), sufficient.
 - **Verbs, not nouns made from them**: "analyse", not "perform an analysis of".
 - **Numbers for quantities**: "three films", "since 2019", "by 12%"; not "several", "recently", "significantly". "Significant" is kept for statistics.
@@ -90,7 +92,8 @@ Work from large to small: paragraphs, then sentences, then words.
 | Vague attribution | "studies have shown" | no source | cite, or cut |
 | Stacked hedges | "may potentially suggest" | no decision on what was shown | decide the grade; one hedge |
 | Connector at every start, even rhythm | "Moreover, ... Furthermore, ..." | a list presented as an argument | order by logic; vary the sentences |
-| Loose sentences | "The threshold falls by 40%. Damping delays the reversal. The substrate is sapphire." | the judgement that joins the facts was never made | name the relation of each pair, then join, reorder or cut |
+| Figurative or spoken word | "The price is a larger current", "a knob for the threshold" | an image in place of the quantity | name the quantity, with the verb that papers use |
+| Loose sentences | "The threshold decreases by 40%. Damping delays the reversal. The substrate is sapphire." | the judgement that joins the facts was never made | name the relation of each pair, then join, reorder or cut |
 | Signposting | "In this section, we will discuss" | nothing | delete; headings do this |
 | Praise | "novel", "remarkable", "unprecedented" | a missing number | give the number |
 
@@ -98,8 +101,8 @@ Work from large to small: paragraphs, then sentences, then words.
 - **An interpretation with its basis is not machine tone.** "We attribute the delay to the damping" stays, and so does the "implies" or "suggests" that carries a claim. Only the empty form goes (", highlighting the potential of ..."). When a hung-on tail holds a real interpretation, it becomes a sentence of its own and is not cut (ground rule 17).
 - **These patterns are not proof of anything.** People wrote all of them before language models did. They are removed because they cost the reader attention and carry no content.
 - **Removing a connector is half the repair.** When "Furthermore" or a dash goes, the relation it covered has to be said, or the sentences are left side by side. An invented example, in which the reasons come from the paper's own model:
-  - Before: "The threshold falls by 40% at a tilt of 45°. Damping delays the reversal by 0.05 ns. Miscut sapphire gives films with such a tilt [7]. Our generator delivers pulses of 0.3 ns."
-  - After: "The threshold falls by 40% at a tilt of 45°, because the tilt adds a torque along the easy axis. This torque also shortens the reversal, whereas damping delays it by 0.05 ns. The shorter reversal fits into the 0.3 ns pulses of our generator, so it can be tested on films grown on miscut sapphire, which have such a tilt [7]."
+  - Before: "The threshold decreases by 40% at a tilt of 45°. Damping delays the reversal by 0.05 ns. Miscut sapphire gives films with such a tilt [7]. Our generator delivers pulses of 0.3 ns."
+  - After: "The threshold decreases by 40% at a tilt of 45°, because the tilt adds a torque along the easy axis. This torque also shortens the reversal, whereas damping delays it by 0.05 ns. The shorter reversal fits into the 0.3 ns pulses of our generator, so it can be tested on films grown on miscut sapphire, which have such a tilt [7]."
 - **Formatting habits** go with them: bold lead-ins and bullet lists inside running text, headings in title case where the venue uses sentence case, a dash where a comma or a full stop is meant. Use the venue's style.
 
 ### Step 6. Drafts by writers of English as a second language
@@ -149,10 +152,10 @@ Meaning first, then the venue's style, then clarity, then brevity, then the auth
 4. **Sentences**: actor as subject, action as verb; none over 40 words in the body; lengths vary.
 5. **Reference words**: every "this", "it" and "they" has one obvious antecedent.
 6. **Terms**: one term per thing, as in `notation.md`.
-7. **Words**: plain; verbs not nominalized; quantities as numbers; no intensifiers or evaluation.
+7. **Words**: plain, and the ones that papers use; the usual reporting verbs are there; no rare or figurative word where a usual one exists; verbs not nominalized; quantities as numbers; no intensifiers or evaluation.
 8. **Machine tone**: no pattern of Step 5 remains, and each was repaired at its cause.
 9. **Abbreviations**: defined once in the abstract and once in the text; each used at least three times in the text (in the abstract, as `parts/abstract.md` allows).
-10. **Form**: one spelling variety; no contractions; venue's style for dashes, lists and headings.
+10. **Form**: one spelling variety; no contractions; venue's style for dashes, lists and headings; sections and headings as in recent articles of the venue.
 11. **Untouched**: fixed wordings, technical terms and correct sentences in the author's manner were left alone.
 12. **Read through**: no sentence needs a second reading.
 13. **Punctuation and context**: no colon, semicolon or joining dash in running text; every paragraph follows from the one before (ground rules 14 and 15).

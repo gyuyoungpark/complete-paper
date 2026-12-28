@@ -4,7 +4,7 @@ Updated: 2026-11-23   Version: 3   Read: fig2/, fig3/, sweep/, notes of 2026-10,
 Invented example for `parts/brief.md`. The physics, the numbers and the references are placeholders.
 
 ## Claim
-RESULT: Tilting the kagome plane of Mn3Sn lets a current alone reverse the octupole moment, above a threshold that falls as the inverse sine of the tilt angle.
+RESULT: Tilting the kagome plane of Mn3Sn lets a current alone reverse the octupole moment, above a threshold that decreases as the inverse sine of the tilt angle.
 SYSTEM: Mn3Sn (20 nm)/W bilayer, single domain, tilt angles from 5 to 45 degrees.
 METHOD: Simulation of the three sublattice moments under spin-orbit torque, with an analytical balance of torque and anisotropy.
 EVIDENCE: simulation; Fig. 2 (reversal at four tilt angles), Fig. 3 (threshold against the model, no adjustable parameter).
@@ -24,7 +24,7 @@ NOT SHOWN:
 ## Question
 QUESTION: Can a symmetry broken in the crystal replace the in-plane field that deterministic switching of Mn3Sn has needed so far?
 PRIOR: A: switching with an in-plane field, no tilt; B: mechanism of octupole reversal, field assumed; C: growth of tilted films, switching not examined.
-DIFFERENCE: the tilt of the kagome plane is treated as the symmetry-breaking element, and its cost in current is quantified.
+DIFFERENCE: the tilt of the kagome plane is treated as the symmetry-breaking element, and the threshold current is given as a function of the tilt.
 MATTERS: groups that grow Mn3Sn films for memory: the tilt set during growth becomes a quantity to design.
 
 ## Key numbers

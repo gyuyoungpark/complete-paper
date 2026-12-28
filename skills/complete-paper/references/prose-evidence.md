@@ -34,6 +34,7 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
   - A true finding on the first: a doubled word ("are are"). A false one, since removed: "10 10" from a product of numbers counted as a doubled word. Author and affiliation lines were counted as sentences until the text before the first heading was left out.
   - Few hits of "inflated" or "hype" (two and three in 7777 words): for these two papers the lint was mostly a check of sentence length.
 - The `links` check of `audit_tex.py` (2026-12-28), tried on one draft. It flagged six paragraphs, and all six were among the nine places that a reading marked. It missed three, where a word such as "same" or "its" counted as a link although the thought jumped. After the edit one paragraph was still flagged. The word lists were written while working on that draft, so this is no independent test.
+- The categories `uncommon` and `verbs` (2026-12-28) come from a count of 3747 abstracts and 93 articles, described in `references/vocabulary.md`. On these articles `uncommon` gives 0.7 hits per 1000 words and a median of two per article, half of them "must". The threshold of `verbs`, fewer than 6 of the 23 reporting verbs in a text of 1500 words or more, flags one of the 93; their median is 14.
 - The lint has not been run on text known to be drafted by a language model, so nothing is measured about how well the lists catch it.
 
 ## Cautions
@@ -50,5 +51,6 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 - Naming the relation of each sentence to the one before, and rewriting the neighbours of an inserted sentence. "Old before new" comes from Gopen and Swan; the pair-by-pair reading is this skill's own. The `links` check calls a pair linked when the later sentence opens, within ten words, with a word of relation or reference, a content word or symbol of the sentence before, or a purpose ("To test ..."), and it lists a paragraph when at least two pairs and a third of them are loose.
 - Abbreviations kept only when used at least three times. APS asks only that an acronym used once be spelled out; three is this skill's threshold.
 - The list of usages common in drafts by writers of English as a second language. It is a list of this skill's author's experience, not the result of a corpus study.
+- The list of figurative and spoken words, and the usual word given for each. The counts show that papers seldom use them. The selection is this skill's own.
 - "Change the fewest words that fix the problem", and leaving a correct sentence in the author's manner alone.
 - That editing the tone of a text does not change the duty to disclose the use of an AI tool.

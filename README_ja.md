@@ -92,7 +92,7 @@ audit モードでは報告だけを行って原稿は直さず、どの指摘�
 
 三つの原則がすべての規則に優先します(`skills/complete-paper/SKILL.md`)。
 
-1. **人のために書かれた論文。** 読みやすく、機械的な文体は最小限にします。
+1. **人が読みやすい論文、論文の一般的な形式。** 読みやすく書き、節の構成、見出し、言葉は読者がほかの論文で慣れているものに従います。機械的な文体は最小限にします。
 2. **データは最終的なもので、空欄は埋めません。** 主張に合わせて値を変えることはしません。空欄は著者が埋めるまで、目に見える TODO 印として残します。
 3. **用語を作りません。** 分野ですでに使われている言葉を使います。新しい名前は、新しい対象にどうしても必要なときだけ、著者の同意を得て使います。
 
@@ -124,7 +124,7 @@ skill は入口のファイル一つと 20 のパートからなり、一度に�
 | `cite_order.py`, `eq_refs.py`, `table_check.py`, `caption_check.py` | 図、表、パネル、数式、キャプション |
 | `methods_check.py` | 原稿と照らし合わせて埋める再現性のチェックリスト |
 | `abstract_stats.py`, `overlap_check.py` | 要旨の分量の上限、結論と要旨・序論の重複 |
-| `prose_lint.py` | 文の分布、機械的な文体のパターン、編集の見張り |
+| `prose_lint.py` | 文の分布、機械的な文体のパターン、まれな語と欠けている報告動詞、編集の見張り |
 | `audit_tex.py`, `reverse_outline.py` | 執筆規則(Results 以外での限界の記述、態、句読点、ニーズとして書いた gap、違いとして書いた先行研究、意味を述べていない結果、番号の順序)と、すべての段落の最初の文 |
 | `audit.py` | 最終ファイルに上記すべてと相互の照合をかけ、一つの報告にまとめる |
 | `submit_check.py` | 足りないファイルと余分なファイル、コメント、行番号、匿名性、arXiv の規則。きれいな複製を作る |
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # 以下すべてを skill の複製で
 python skills/complete-paper/evals/figures/lint_cases.py      # 82 件(matplotlib が必要)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52 件
-python skills/complete-paper/evals/text/cases.py              # 45 件
+python skills/complete-paper/evals/text/cases.py              # 47 件
 python skills/complete-paper/evals/finish/cases.py            # 25 件
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # evals/ の agent レベルのケース(evals/README.md を参照)
 ```

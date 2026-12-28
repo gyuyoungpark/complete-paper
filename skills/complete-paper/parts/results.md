@@ -60,8 +60,8 @@ Write the Results after the figures exist and before the Discussion, the Conclus
 ### Step 3. Report numbers so that they can be judged
 
 - **Unit, uncertainty, number of repeats.** "0.22 ± 0.01 ns (64 runs)". What the uncertainty is was defined in the methods; here it is given.
-- **A reference to compare with.** A number alone says little: give the baseline, the prediction, the earlier value or the control beside it. "A tilt of 30° costs twice the current of a film tilted by 90°."
-- **Trend words carry numbers.** "Increases", "is suppressed", "strongly depends": by how much, over what range. "The switching time falls from 0.60 ns at 15° to 0.22 ns at 45°."
+- **A reference to compare with.** A number alone says little: give the baseline, the prediction, the earlier value or the control beside it. "A tilt of 30° requires twice the current of a film tilted by 90°."
+- **Trend words carry numbers.** "Increases", "is suppressed", "strongly depends": by how much, over what range. "The switching time decreases from 0.60 ns at 15° to 0.22 ns at 45°."
 - **Key numbers as in `brief.md`**: the same value, the same rounding, everywhere.
 - **Significant figures** match the uncertainty. Do not quote 0.2237 ns with an uncertainty of 0.01. The authors fix the rounding once, in the key numbers of `brief.md`, and it is then the same everywhere. Ask them, and do not round a value yourself (first principle 2).
 - **"Significant"** only with a test or a stated criterion; otherwise "large", with the number.
@@ -71,7 +71,7 @@ Write the Results after the figures exist and before the Discussion, the Conclus
 
 | What is being reported | Words |
 |---|---|
-| Seen directly in the data | is, falls, reverses, crosses, we observe / find / measure (by kind of evidence, table in `parts/abstract.md`) |
+| Seen directly in the data | is, increases, decreases, reverses, exceeds, we observe / find / measure / obtain (by kind of evidence, table in `parts/abstract.md`) |
 | Derived by a stated analysis | we obtain, the fit gives, we extract |
 | The cause, identified here, with the other causes excluded | we attribute ... to |
 | What follows from the result by logic or by an equation | implies, indicates, means that, therefore |
@@ -97,8 +97,8 @@ Write the Results after the figures exist and before the Discussion, the Conclus
 
 Where the venue allows headings inside the Results:
 
-- **A heading states a finding**, as a short phrase or sentence taken from the claim chain: "Reversal time falls with tilt angle", not "Tilt-angle dependence".
-- One heading per statement; parallel in form; in the chain's order. Read in sequence, the headings give the argument of the abstract.
+- **A heading is a short noun phrase** that names the quantity or the effect: "Tilt-angle dependence of the reversal time", not "Further results". This is the usual form in physics (`references/vocabulary.md`). A sentence that states the finding ("Reversal time decreases with tilt angle") is used only where recent articles of the venue do so.
+- One heading per statement; parallel in form; in the chain's order. The finding itself is in the opening of the first paragraph below.
 - Within the venue's length. No abbreviation that the heading does not define, no symbol that needs a definition, no citation.
 - Capitalization and numbering as `venue.md` gives them.
 
@@ -138,7 +138,7 @@ Accuracy first (the verb and the number the evidence supports), then the chain's
 7. **Limits, once**: observations that bound the claim are present, each stated once, here, and nowhere else in the paper as a limitation.
 8. **Display items**: every figure, table and panel cited by a sentence that uses it; first citations in order; none typed by hand.
 9. **Division of labour**: no caption content repeated; no method beyond the basis; no discussion of the literature unless the venue merges the sections.
-10. **Subheadings**: findings, parallel, in order, within the venue's length; or none where the venue has none.
+10. **Subheadings**: short noun phrases (findings only where the venue's articles state them), parallel, in order, within the venue's length; or none where the venue has none.
 11. **Verbs match the evidence**: as in `brief.md` and the table of `parts/abstract.md`.
 12. **Agreement**: symbols and terms as in `notation.md`; definitions as in the methods.
 
@@ -165,9 +165,9 @@ Fails: opens with what the caption says; "clearly", "interestingly"; "good agree
 
 After:
 
-> To test the torque balance of Eq. (1), we compare it with the threshold found in the simulations (Fig. 3). The two agree within 4% between 5° and 45°, with no adjustable parameter. The cost of a small tilt is steep. A tilt of 30° needs twice the current of a film tilted by 90°, and a tilt of 10° needs six times that current. Tilt therefore sets the operating current, and Eq. (1) gives it before a film is grown.
+> To test the torque balance of Eq. (1), we compare it with the threshold found in the simulations (Fig. 3). The two agree within 4% between 5° and 45°, with no adjustable parameter. The threshold increases at small tilt, to twice the value of a film tilted by 90° at a tilt of 30° and to six times that value at 10°. The tilt therefore determines the operating current, and Eq. (1) gives it before a film is grown.
 
-Paragraph map: statement 2 of the chain; moves: purpose "To test the torque balance of Eq. (1)"; basis "we compare it with the threshold found in the simulations"; finding and evidence "The two agree within 4% ..."; numbers with a reference "twice the current of a film tilted by 90°"; meaning "Tilt therefore sets ...".
+Paragraph map: statement 2 of the chain; moves: purpose "To test the torque balance of Eq. (1)"; basis "we compare it with the threshold found in the simulations"; finding and evidence "The two agree within 4% ..."; numbers with a reference "twice the value of a film tilted by 90°"; meaning "The tilt therefore determines ...".
 
 ## Relation to other parts
 

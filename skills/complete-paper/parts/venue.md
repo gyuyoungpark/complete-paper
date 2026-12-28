@@ -31,7 +31,7 @@ Use sources in this order, and record which one each rule came from:
 1. The journal's own author guidelines for the chosen article type, on the publisher's site.
 2. The publisher-wide style guide and policies (style and notation guide, length guide, data and AI policies).
 3. The official template or document class and its documentation.
-4. About ten recent articles of the same type in that journal, for habits the guidelines do not state (heading style, use of a summary paragraph, how equations and figures are cited).
+4. About ten recent articles of the same type in that journal, for habits the guidelines do not state (names and order of the sections, heading style as noun phrases or as findings, use of a summary paragraph, how equations and figures are cited).
 5. Third-party summaries. These are leads, never sources: follow them back to an official page or mark the rule "unverified".
 
 - A journal-specific rule overrides the publisher-wide one. An instruction from the editor to this author overrides both; record it with its date.

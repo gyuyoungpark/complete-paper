@@ -3,10 +3,15 @@
 ## [Unreleased]
 
 ### Added
+- First principle 1 is now "Human readability, in the usual form of a paper". Sections, headings and words follow recent articles of the venue and the field, and where a rule of this skill would make a paper look unusual there, the convention wins.
+- `references/vocabulary.md`: the verbs with which papers report, by function, and the words they seldom use, each with the usual word. The shares were counted in 3747 abstracts and 93 full texts from arXiv, 2014 to 2021.
+- `prose_lint.py` has two more categories. `uncommon` lists rare, figurative and spoken words ("must", "price", "knob", "falls" for a trend) with the usual wording, and `verbs` an abstract without any of the usual reporting verbs or a long text with very few of them. The profile counts the reporting verbs.
 - Ground rule 15 now also holds between sentences: name how each sentence follows from the one before (cause, consequence, contrast, detail, condition, next step) and make it visible, and rewrite the neighbours of a sentence inserted later. The prose part has a worked example, and the results, introduction, abstract and conclusion parts say what the rule means there.
 - `audit_tex.py --checks links` lists paragraphs, the abstract included, in which neighbouring sentences show no link. `audit.py` runs it with the house rules, which never block. `reverse_outline.py --links` prints every sentence and marks the loose ones.
 
 ### Changed
+- Headings inside the Results are short noun phrases by default. The skill asked for headings that state findings, but none of 308 subsection headings in the 93 articles was a sentence. Findings as headings remain for venues whose articles have them.
+- The model sentences and the example paper use the usual words ("decreases", "requires twice the current") in place of "falls", "cost" and "price".
 - Ground rule 14 asks to join two clauses with the word that states their relation before splitting them. Splitting at every colon, semicolon and dash left facts side by side.
 - The example paper `examples/supplement/` opens its results paragraphs with their purpose, says what each result means and joins its sentences.
 

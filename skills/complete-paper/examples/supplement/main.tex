@@ -16,7 +16,7 @@
 Electrical switching of noncollinear antiferromagnets has so far required an in-plane magnetic field, which
 blocks their use in dense memory. Here we show by micromagnetic simulation that tilting the kagome plane of
 Mn$_3$Sn away from the film normal removes this requirement. A current alone then reverses the octupole
-moment, above a threshold that falls as the inverse sine of the tilt angle. The threshold agrees with an
+moment, above a threshold that decreases as the inverse sine of the tilt angle. The threshold agrees with an
 analytical balance of spin-orbit torque and anisotropy. Tilt is therefore a design parameter for field-free
 antiferromagnetic memory.
 \end{abstract}
@@ -30,9 +30,9 @@ make the reversal deterministic~\cite{A,B}. A field is acceptable in a test stru
 memory array, where neighbouring cells would share it.
 
 One way to break the symmetry without a field is to break it in the crystal. Films of Mn$_3$Sn grow with
-the kagome plane tilted from the film normal when the substrate is miscut~\cite{C}. Building memory from such films
-needs two answers, whether the tilt makes the current-induced reversal deterministic and at what cost in
-current. We answer both questions with simulations of a Mn$_3$Sn/W bilayer and with an analytical model.
+the kagome plane tilted from the film normal when the substrate is miscut~\cite{C}. A memory made of such
+films requires a deterministic reversal and a known threshold current at each tilt angle. We determine both
+with simulations of a Mn$_3$Sn/W bilayer and with an analytical model.
 
 \section{Model}
 
@@ -64,7 +64,7 @@ $\theta = 0$, so that without tilt no current reverses the moment.
 To test whether the tilt makes the reversal deterministic, we apply a current pulse of
 $6\times10^{11}\un{A/m^2}$ to films of different tilt (Fig.~\ref{fig:dynamics}). For $\theta = 0$ the moment
 tilts by a few degrees and returns, whereas it reverses in every tilted film. This reversal is faster for
-larger tilt, with a switching time that falls from $0.60\un{ns}$ at $15^\circ$ to $0.22\un{ns}$ at $45^\circ$.
+larger tilt, with a switching time that decreases from $0.60\un{ns}$ at $15^\circ$ to $0.22\un{ns}$ at $45^\circ$.
 The tilt therefore makes the reversal deterministic, because the final state is the same in all runs and is set
 by the sign of the current, as a memory needs.
 
@@ -79,9 +79,9 @@ by the sign of the current, as a memory needs.
 To test the torque balance of Eq.~(\ref{eq:threshold}), we compare it with the threshold found in the
 simulations (Fig.~\ref{fig:threshold}). The two
 agree within $4\%$ between $5^\circ$ and $45^\circ$, with no adjustable parameter. This agreement
-implies that the geometry of the torque alone sets the threshold. The same geometry makes a small tilt
-costly, with twice the current of a film tilted by $90^\circ$ at a tilt of $30^\circ$ and six times that
-current at $10^\circ$. These thresholds move by less than $5\%$ when the damping, the mesh and the rise time of the
+implies that the geometry of the torque alone sets the threshold. The same geometry increases the
+threshold at small tilt, to twice the value of a film tilted by $90^\circ$ at a tilt of $30^\circ$ and to six
+times that value at $10^\circ$. These thresholds move by less than $5\%$ when the damping, the mesh and the rise time of the
 pulse are varied over the ranges given in Sec.~\ref{S-sec:robust}.
 
 \begin{figure}
@@ -100,9 +100,9 @@ the design value.
 \section{Conclusion}
 
 We conclude that a tilt of the kagome plane makes the current-induced reversal of Mn$_3$Sn deterministic
-without a magnetic field. The price is a threshold current that grows inversely with the sine of the tilt
-angle, which a simple torque balance predicts without free parameters. Miscut substrates that give tilts
-of $30^\circ$ or more keep this price within a factor of two.
+without a magnetic field. The threshold current is inversely proportional to the sine of the tilt angle,
+as a simple torque balance predicts without free parameters. Miscut substrates that give tilts of $30^\circ$ or
+more therefore keep the threshold within a factor of two of its lowest value.
 
 \paragraph{Data availability.}
 The input files, the raw output of all 212 simulation runs and the scripts that produce every figure of

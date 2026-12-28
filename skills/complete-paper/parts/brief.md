@@ -54,7 +54,7 @@ List what was read at the top of the report. If only a spoken description exists
 
 - **The authors write them**, in any language and in rough words. Ask for them before any section is drafted. When they have none ready, propose candidates marked `[proposed]`, and let the authors choose, change or drop each one.
 - **Strength** is `shown`, `supported` or `suggested`, as in Step 3 of `parts/discussion.md`. It sets the verb in the manuscript.
-- **A claim is not a result.** "The threshold falls with tilt" is a result. What the reader should believe, do or give up because of it is a claim.
+- **A claim is not a result.** "The threshold decreases with tilt" is a result. What the reader should believe, do or give up because of it is a claim.
 - A claim that no result carries goes to `## Open` as a question.
 
 ### Step 2. Place the result
@@ -222,7 +222,7 @@ Propose only. The brief is the authors' statement of their own result: the user 
 
 `examples/brief/brief.md` is the brief of the example manuscript in `examples/supplement/`. Its claim fields:
 
-> RESULT: Tilting the kagome plane of Mn3Sn lets a current alone reverse the octupole moment, above a threshold that falls as the inverse sine of the tilt angle.
+> RESULT: Tilting the kagome plane of Mn3Sn lets a current alone reverse the octupole moment, above a threshold that decreases as the inverse sine of the tilt angle.
 > SYSTEM: Mn3Sn (20 nm)/W bilayer, single domain, tilt angles from 5 to 45 degrees.
 > METHOD: Simulation of the three sublattice moments under spin-orbit torque, with an analytical torque balance.
 > EVIDENCE: simulation; Fig. 2 (reversal at four tilt angles), Fig. 3 (threshold against the model).

@@ -92,7 +92,7 @@ There is nothing to sign up for and no API key. The skill keeps its working file
 
 Three principles come before every rule (`skills/complete-paper/SKILL.md`):
 
-1. **A paper written for people.** Easy to read, with machine tone kept to a minimum.
+1. **Human readability, in the usual form of a paper.** Easy to read, with the sections, headings and words that readers know from other papers, and with machine tone kept to a minimum.
 2. **The data are final, and nothing is filled in.** No value is changed to fit the message, and a blank stays a visible TODO marker until you fill it.
 3. **No invented terms.** The field's own words, and a new name only when a new thing needs one, with your agreement.
 
@@ -124,7 +124,7 @@ All live in `skills/complete-paper/scripts/`, listed in its `README.md`. The sev
 | `cite_order.py`, `eq_refs.py`, `table_check.py`, `caption_check.py` | figures, tables, panels, equations and captions |
 | `methods_check.py` | a reproducibility checklist filled against the manuscript |
 | `abstract_stats.py`, `overlap_check.py` | the abstract against its caps; the conclusion against the abstract and introduction |
-| `prose_lint.py` | sentence profile, machine-tone patterns, and the edit guard |
+| `prose_lint.py` | sentence profile, machine-tone patterns, rare words and missing reporting verbs, and the edit guard |
 | `audit_tex.py`, `reverse_outline.py` | the house rules (limitations outside the Results, voice, punctuation, the gap as a need, earlier work as a contrast, results without their meaning, numbering order) and the first sentence of every paragraph |
 | `audit.py` | everything above on the final files, plus cross-checks, in one report |
 | `submit_check.py` | missing and unused files, comments, line numbers, anonymity, arXiv rules; makes a clean copy |
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # all of the below, on a copy of the skill
 python skills/complete-paper/evals/figures/lint_cases.py      # 82 cases (needs matplotlib)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52 cases
-python skills/complete-paper/evals/text/cases.py              # 45 cases
+python skills/complete-paper/evals/text/cases.py              # 47 cases
 python skills/complete-paper/evals/finish/cases.py            # 25 cases
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # agent-level cases in evals/ (see evals/README.md)
 ```

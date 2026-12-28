@@ -59,7 +59,7 @@ case("a file that does not exist", args=["--supp", "nowhere.tex"], no_supp=True,
 # ----- callouts
 case("callout in the abstract", main=[("antiferromagnetic memory.\n\\end{abstract}", "antiferromagnetic memory (see Supplemental Material).\n\\end{abstract}")],
      expect=["the abstract sends the reader to the supplement"], status=1)
-case("callout in the conclusion", main=[("keep this price within a factor of two.", "keep this price within a factor of two (Fig.~\\ref{S-fig:thermal}).")],
+case("callout in the conclusion", main=[("within a factor of two of its lowest value.", "within a factor of two of its lowest value (Fig.~\\ref{S-fig:thermal}).")],
      expect=["the conclusion sends the reader to the supplement (Fig. S2)"])
 case("callout that says nothing", main=[(RESULTS_END, RESULTS_END + " See Supplemental Material for more details.")],
      expect=["a callout that says neither what is there nor where"])
