@@ -39,6 +39,10 @@ Checks
              "indicates", "we attribute", "therefore" ...), a Discussion
              or Conclusion without a claim of ours, and empty statements
              of importance ("has important implications")
+  links      paragraphs, the abstract included, in which neighbouring
+             sentences show no link: the later one opens with no word of
+             reason, contrast or reference and with nothing named in the
+             sentence before it
   length approximate word counts of abstract, body and captions,
              compared with the limits you pass
   figcode    titles, annotations and arrows in plotting code (needs --code)
@@ -67,7 +71,7 @@ import re
 import sys
 
 ALL_CHECKS = ["refs", "xrefs", "abbrev", "numbers", "questions", "todo", "limits", "voice", "punct", "gap",
-              "tone", "prior", "claims", "length", "figcode"]
+              "tone", "prior", "claims", "links", "length", "figcode"]
 SEV_ORDER = {"CRITICAL": 0, "SHOULD": 1, "NICE": 2, "INFO": 3}
 
 
@@ -649,8 +653,8 @@ def check_xrefs(doc, other_labels=frozenset(), other_given=False, typed=True):
             if kind == "equation":
                 if key not in any_ref:
                     out.append(Finding("xrefs", "NICE", doc.where(off),
-                                       "%s %d ('%s') is labeled but never referenced; consider leaving it "
-                                       "unnumbered" % (name, n, key)))
+                                       "%s %d ('%s') is labeled but never referenced; cite it, or check that it "
+                                       "is a step of the derivation" % (name, n, key)))
             elif key in any_ref:
                 out.append(Finding("xrefs", "SHOULD", doc.where(off),
                                    "%s %d ('%s') is cited only inside a float or caption, not in the running "
@@ -738,7 +742,7 @@ def scope_abbrevs(t, doc, scope, known, out):
                                "%s: '%s' is used here before its definition at %s"
                                % (scope, abbr, doc.where(d0))))
         uses = len(offs) - len(defs)
-        if uses <= 1:
+        if uses < (1 if "abstract" in scope.lower() else 3):   # ground rule 5
             out.append(Finding("abbrev", "NICE", doc.where(d0),
                                "%s: '%s' is defined but used only %d more time(s); consider spelling it out"
                                % (scope, abbr, uses)))
@@ -1105,7 +1109,7 @@ def check_punct(doc):
             shown += 1
             sev = "SHOULD" if kind == "abstract" else "NICE"
             out.append(Finding("punct", sev, doc.where(o),
-                               "%s in the %s; split the sentence or join with 'and', 'because', 'so' or 'which'"
+                               "%s in the %s; join with 'because', 'so', 'whereas', 'which' or 'and', or split between separate points"
                                % (what, kind)))
     if counts:
         out.append(Finding("punct", "INFO", doc.where(0), "colons, semicolons and dashes in running text: "
@@ -1355,6 +1359,96 @@ def check_claims(doc):
 
 
 # --------------------------------------------------------------------------
+# links
+# --------------------------------------------------------------------------
+
+# Words in the opening of a sentence that tie it to the one before: a relation ("because", "whereas"),
+# a word that points back ("this", "its", "the two"), or the purpose of the next step ("To test ...").
+LINK_RE = re.compile(
+    r"\b(?:because|since|so|as\s+a\s+result|therefore|thus|hence|consequently|accordingly|but|however|whereas|while|although"
+    r"|instead|otherwise|(?:in|by)\s+contrast|conversely|unlike|yet|nevertheless|likewise|similarly|also|for\s+example"
+    r"|for\s+instance|specifically|then|next|finally|afterwards|here|above|once|if"
+    r"|this|these|those|such|it|its|they|them|their|both|either|neither|each|same|other|another|former|latter|the\s+two"
+    r"|first|second|third|remaining|corresponding|resulting)\b", re.I)
+PURPOSE_RE = re.compile(r"\s*To\s+[a-z]")
+LINK_STOP = frozenset("""about across after against along among and are been before being below between both but can could does during each
+    equation fig figure for from gives give given have has here into its more most much near not only onto other our over per same section show
+    shows shown some such table than that the their them then there these they this those through under upon use used uses using very was
+    were when where which while will with within without would""".split())
+OPENING_WORDS = 10
+
+
+def stems(s):
+    """Content words cut to a common stem, so that 'images' meets 'imaged'."""
+    words = (w.lower() for w in re.findall(r"[A-Za-z][A-Za-z\-]{2,}", s))
+    return {w[:5] if len(w) > 5 else re.sub(r"s$", "", w) for w in words if w not in LINK_STOP}
+
+
+def symbols(source):
+    """Letters and commands used in the mathematics of a piece of source, so that a symbol can carry the link."""
+    display, inline = math_spans(source)
+    out = set()
+    for a, b in display + inline:
+        out |= set(re.findall(r"\\(?!frac|sqrt|left|right|rm|text|mathrm|begin|end|label|quad|qquad|sum|int|cdot|times|simeq|approx"
+                              r"|leq|geq|pm|to|infty|bm|hat|bar|mathcal|langle|rangle)[A-Za-z]+|[A-Za-z]", source[a:b]))
+    return out
+
+
+def sentence_pairs(text, p, a, b):
+    """Neighbouring sentences of the paragraph p[a:b] as (start, end of the first, end of the second, linked)."""
+    cuts = [a] + [m.end() for m in SENT_END_RE.finditer(p, a, b)]
+    if p[cuts[-1]:b].strip():
+        cuts.append(b)
+    spans = [(s, e) for s, e in zip(cuts, cuts[1:]) if len(re.findall(r"[A-Za-z]{2,}", p[s:e])) >= 2]
+    out = []
+    for (s1, e1), (s2, e2) in zip(spans, spans[1:]):
+        words = list(re.finditer(r"\S+", p[s2:e2]))
+        o = s2 + (words[OPENING_WORDS - 1].end() if len(words) >= OPENING_WORDS else e2 - s2)
+        named = set(re.findall(r"\\label\s*\{([^}]*)\}", text[s1:e1]))
+        linked = (LINK_RE.search(p, s2, o) or PURPOSE_RE.match(p, s2, o) or stems(p[s1:e1]) & stems(p[s2:o])
+                  or symbols(text[s1:e1]) & symbols(text[s2:o])
+                  or named & set(re.findall(r"\\(?:eq|c|C|auto)?ref\s*\{([^}]*)\}", text[s2:o])))
+        out.append((s1, e1, e2, bool(linked)))
+    return out
+
+
+def prose_with_stops(text):
+    """prose(text) in which every sentence end shows, also after a displayed equation and inside a command."""
+    chars = list(prose(text))
+    for a, b in math_spans(text)[0]:
+        inner = re.sub(r"\\(?:label|end|tag)\s*\{[^}]*\}|\\\]|\$\$|\\nonumber|[\s}]", "", text[a:b])
+        if inner.endswith("."):
+            chars[b - 1] = "."
+    return "".join(chars).replace("{", " ").replace("}", " ")   # "... film.}" ends a sentence inside a command
+
+
+def check_links(doc):
+    """Ground rule 15: each sentence follows from the one before, and the reader can see how."""
+    text = doc.text
+    R = Regions(text)
+    p = prose_with_stops(text)
+    out = []
+    pairs = unlinked = 0
+    for a, b in sorted(R.abstract + body_paragraphs(doc, R)):
+        found = sentence_pairs(text, p, a, b)
+        loose = [x for x in found if not x[3]]
+        pairs += len(found)
+        unlinked += len(loose)
+        if len(loose) < 2 or 3 * len(loose) < len(found):      # one jump in a paragraph is normal writing
+            continue
+        words = lambda s, e, n: " ".join(re.sub(r"[{}~]", " ", p[s:e]).split()[:n])
+        out.append(Finding("links", "NICE", doc.where(a),
+                           "'%s ...': %d of %d sentences do not say how they follow from the one before (%s)"
+                           % (words(a, b, 6), len(loose), len(found),
+                              "; ".join("'%s ...'" % words(x[1], x[2], 5) for x in loose[:4]))))
+    out.append(Finding("links", "INFO", doc.where(0),
+                       "%d of %d neighbouring sentence pairs show no link; name the relation (cause, consequence, contrast, "
+                       "detail, next step) and join, reorder or cut, and do not add a connective that states no relation"
+                       % (unlinked, pairs)))
+    return out
+
+
+# --------------------------------------------------------------------------
 # length
 # --------------------------------------------------------------------------
 
@@ -1527,6 +1621,8 @@ def run(args):
             f += check_prior(doc)
         if "claims" in checks and not is_supp:
             f += check_claims(doc)
+        if "links" in checks:
+            f += check_links(doc)
         if "length" in checks and not is_supp:
             f += check_length(doc, args.max_words, args.max_abstract_words, args.captions_count)
         results.append((os.path.basename(doc.path), f))

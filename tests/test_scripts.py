@@ -350,6 +350,47 @@ class AuditClaims(unittest.TestCase):
         self.assertFalse(any("'Conclusion'" in x["message"] for x in self.f))
 
 
+class AuditLinks(unittest.TestCase):
+    """Ground rule 15: each sentence follows from the one before, and the reader can see how."""
+
+    PATH = os.path.join(FIX, "links.tex")
+
+    def test_paragraphs_of_loose_sentences(self):
+        code, f = audit(self.PATH, "--checks", "links")
+        self.assertEqual(code, 0, "links findings are never CRITICAL")
+        flagged = [x["message"] for x in f if x["severity"] == "NICE"]
+        self.assertEqual(len(flagged), 2, flagged)
+        self.assertIn("2 of 2 sentences", flagged[0], "the abstract is read too")
+        self.assertIn("3 of 3 sentences", flagged[1])
+        self.assertIn("'The generator delivers", flagged[1], "a sentence that ends inside a command")
+        self.assertTrue(has(f, "links", "INFO", "7 of 13 neighbouring sentence pairs"))
+
+    def test_sentence_list(self):
+        r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "reverse_outline.py"), self.PATH, "--links"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        loose = [x for x in r.stdout.splitlines() if x.strip().startswith("??")]
+        self.assertEqual(len(loose), 7, r.stdout)
+        self.assertTrue(any("Damping delays the reversal" in x for x in loose))
+        for linked in ("This torque also shortens", "Equation # has one free parameter", "A threshold of this size"):
+            self.assertFalse(any(linked in x for x in loose), linked)
+        self.assertIn("13 pairs", r.stdout)
+
+
+class AuditAbbrevThreshold(unittest.TestCase):
+    def test_two_uses_are_too_few_in_the_text_and_enough_in_the_abstract(self):
+        """The text keeps an abbreviation from three uses on (ground rule 5); one later use is enough in the abstract."""
+        body = ("\\documentclass{article}\n\\begin{document}\n\\begin{abstract}\nThe domain-wall energy (DWE) falls. Strain lowers the DWE.\n"
+                "\\end{abstract}\n\\section{Results}\nThe domain-wall energy (DWE) falls with strain. The DWE is lowest at 1 percent, %s.\n\\end{document}\n")
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            _, few = audit(write(d, "few.tex", body % "where the DWE has a minimum"), "--checks", "abbrev")
+            _, many = audit(write(d, "many.tex", body % "where the DWE has a minimum, and the DWE then rises"), "--checks", "abbrev")
+        self.assertTrue(has(few, "abbrev", "NICE", "body: 'DWE' is defined but used only 2 more time(s)"), few)
+        self.assertFalse(has(few, "abbrev", "NICE", "abstract"), few)
+        self.assertFalse(has(many, "abbrev", "NICE", "DWE"), many)
+
+
 class AuditVoice(unittest.TestCase):
     """Ground rule 11: what we did is written with "we" and an active verb."""
 

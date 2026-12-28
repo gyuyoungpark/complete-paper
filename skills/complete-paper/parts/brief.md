@@ -14,7 +14,7 @@ Rule for every line: **write down what exists, not what is hoped for.** A result
 ## Modes
 
 - **Write** (build): no brief yet. Read what exists, draft, ask the user once for what cannot be read.
-- **Write** (minimal): another part was called alone and needs a brief now. Fill only the five claim fields, mark the rest "not yet".
+- **Write** (minimal): another part was called alone and needs a brief now. Fill the five claim fields, the author claims and the evidence table (each figure or table with the statement it supports), and mark the rest "not yet". Check it with `--minimal`.
 - **Revise** (update): a result, a number or the scope has changed. Change the brief first, then list the parts that must follow.
 - **Audit**: check a manuscript against the brief; report pass/fail per check and the smallest fix; change nothing.
 
@@ -109,7 +109,7 @@ These facts are held in `paper-state/intake.md`, which the authors fill from `as
 | Facilities, computing time, people to thank and for what | 2. Acknowledgments | `parts/submit.md` |
 | Data and code: where they are, what can be shared, any restriction | 4. Declarations | `parts/supplement.md`, `parts/submit.md` |
 | Competing interests: patents, employment, paid roles | 4. Declarations | `parts/submit.md` |
-| AI tools used, and for which tasks | 4. Declarations | `parts/submit.md` (ground rule 9) |
+| AI tools used, this skill included, and for which tasks | 4. Declarations, plus the parts of this skill that were run | `parts/submit.md` (ground rule 9) |
 | Earlier versions: preprint, conference paper, earlier submission and its reports | 5. Submission | `parts/submit.md`, `parts/title.md` |
 
 Ask for what the intake leaves blank once, at the start. An item that is asked for on the day of submission is the item that gets invented.
@@ -168,14 +168,14 @@ Funding: <funder, grant number, author>
 Thanks: <who, for what>
 Data and code: <where; what can be shared>
 Competing interests: <none, or what>
-AI tools: <none, or tool and task>
+AI tools: <this skill and what it drafted, then the other tools of the intake, each with its task>
 History: <preprint, earlier submission>
 
 ## Open
 - <question for the user>
 ```
 
-Check it: `python scripts/brief_check.py brief.md` reports missing or unfilled fields, a missing table of author claims or a claim that names no result, a RESULT that is too long or carries words of praise, an evidence kind outside the list, key numbers without unit or source, one quantity with two values, numbers in RESULT that are not in the table, and evidence rows that are not ready. With `--tex main.tex` it also lists the key numbers whose value does not occur in the manuscript.
+Check it: `python scripts/brief_check.py paper-state/brief.md` reports missing or unfilled fields, a missing table of author claims or a claim that names no result, a RESULT that is too long or carries words of praise, an evidence kind outside the list, key numbers without unit or source, one quantity with two values, numbers in RESULT that are not in the table, and evidence rows that are not ready. With `--tex main.tex` it also lists the key numbers whose value does not occur in the manuscript.
 
 ### Step 8. Update
 
@@ -199,7 +199,7 @@ What the evidence supports comes first, then the user's statement of the result,
 6. **Placed**: QUESTION, PRIOR, DIFFERENCE and MATTERS are filled; PRIOR names real, checked works.
 7. **Numbers**: every number of the title, abstract and conclusion is in the table with unit, uncertainty and source; no quantity has two values.
 8. **Holes**: every evidence row that is not `ready` is listed for the outline.
-9. **Record**: contributors, funding, data, competing interests and AI tools are filled or marked "none".
+9. **Record**: contributors, funding, data, competing interests and AI tools are filled or marked "none"; AI tools names this skill where it drafted text.
 10. **No praise**: no "novel", "first", "unprecedented", "remarkable" in any field.
 11. **Author claims**: three to five, in the authors' words or confirmed by them, each with the result that carries it and its strength.
 
@@ -234,7 +234,7 @@ A first draft of RESULT read "We demonstrate ultrafast, robust and field-free sw
 
 - **Venue** (`parts/venue.md`) is chosen with the brief: MATTERS is worded for that venue's criteria.
 - **Outline** (`parts/outline.md`) turns RESULT into the central claim and the evidence table into the claim chain; it never widens the brief.
-- **Title, abstract, introduction, conclusion** read the five claim fields and use the same words for the result.
+- **Title, abstract, introduction, conclusion** read the five claim fields and use the same terms for the result, each in a sentence of its own (`parts/conclusion.md`).
 - **Bibliography** (`parts/bibliography.md`) verifies PRIOR and searches from QUESTION.
 - **Submit** (`parts/submit.md`) takes the Record section, through `intake.md`.
 - **Audit** (`parts/audit.md`) checks every claim sentence and every key number of the finished manuscript against this file.

@@ -69,6 +69,9 @@ case("brief: an evidence row that is not ready", "brief_check.py", ["brief.md"],
 case("brief: minimal mode asks for less", "brief_check.py", ["brief.md", "--minimal"],
      {"brief.md": BRIEF.split("## Question")[0] + "## Evidence\n" + BRIEF.split("## Evidence\n")[1].split("## Inventory")[0]},
      absent=["ERRORS", "WARNINGS"], status=0)
+case("brief: minimal mode still asks for the author claims", "brief_check.py", ["brief.md", "--minimal"],
+     {"brief.md": BRIEF.split("## Author claims")[0] + "## Evidence\n" + BRIEF.split("## Evidence\n")[1].split("## Inventory")[0]},
+     expect=["the table of author claims is missing or empty"], absent=["ERRORS", "is not filled in"], status=0)
 case("brief: a key number that the manuscript does not quote", "brief_check.py", ["brief.md", "--tex", "main.tex"],
      {"brief.md": BRIEF, "main.tex": "The switching time falls from 0.60 ns to 0.25 ns. The two agree within 4 percent, 5 percent and 8 percent."},
      expect=["switching time = 0.22 does not occur in the manuscript"])
@@ -100,7 +103,7 @@ case("methods: software with a version passes", "methods_check.py", ["m.tex"],
 # ---------------------------------------------------------------- cite_order
 FIG = "\\begin{figure}\\includegraphics{x}\\caption{%s}\\label{%s}\\end{figure}\n"
 TAB = "\\begin{table}\\caption{%s}\\label{%s}\\begin{tabular}{cc}a&b\\\\\\end{tabular}\\end{table}\n"
-case("cite: the example manuscript", "cite_order.py", ["main.tex"], PAPER, expect=["Fig. 3", "NOTES (3)", "opens by pointing at a display item"],
+case("cite: the example manuscript", "cite_order.py", ["main.tex"], PAPER, expect=["Fig. 3", "NOTES (1)", "opens by pointing at a display item"],
      absent=["ERRORS", "WARNINGS"], status=0)
 case("cite: an uncited figure and an uncited table", "cite_order.py", ["p.tex"],
      {"p.tex": "\\begin{document}\nThe moment reverses (Fig.~\\ref{fig:a}).\n\n" + FIG % ("A.", "fig:a") + FIG % ("B.", "fig:b") + TAB % ("C.", "tab:c") + "\\end{document}"},
@@ -154,7 +157,7 @@ BAD_PROSE = ("# Results\n\nIt is worth noting that noncollinear antiferromagnets
              "We find that the moment reverses. We observe that the time is short. We note that this may possibly suggest a new mechanism, which could "
              "potentially be very important. There are many researches on it. This shows that the the effect is clearly robust, and it doesn't depend on "
              "colour or color. The spin Hall effect (SHE) is used. The SHE is large.\n")
-case("prose: the example manuscript is clean", "prose_lint.py", ["main.tex"], PAPER, expect=["44 sentences", "0 warning(s), 0 note(s)"], status=0)
+case("prose: the example manuscript is clean", "prose_lint.py", ["main.tex"], PAPER, expect=["42 sentences", "0 warning(s), 0 note(s)"], status=0)
 case("prose: every category fires", "prose_lint.py", ["bad.txt"], {"bad.txt": BAD_PROSE},
      expect=["STACKED (2", "\"may possibly\"", "HYPE (3", "\"pave the way\"", "USAGE (1", "\"researches\"", "contraction \"doesn't\"", "doubled word \"the the\"",
              "British and American spelling are mixed", "\"Studies have shown\" without a citation", "SHE is defined and then used 1 time(s)",

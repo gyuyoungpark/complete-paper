@@ -40,17 +40,17 @@ The conclusion is written after Results and Discussion and before the introducti
 
 | Situation | Form |
 |---|---|
-| A concluding section is required or usual (many physics journals; a letters journal may ask for a concluding section that summarizes the results) | One paragraph with the five moves below, under the venue's heading |
+| A concluding section is required or usual (many physics journals; a letters journal may ask for a concluding section that summarizes the results) | One paragraph with the four moves below, under the venue's heading |
 | The paper ends with a Discussion and has no separate conclusion (Nature-family journals) | The final paragraph of the Discussion does this job. The Answer shrinks to a clause; Consequence and Next step carry the paragraph. A paragraph that only summarizes is cut by such venues |
 | A long article with both Discussion and Conclusions | The Discussion holds interpretation and comparison with earlier work in detail. The Conclusion is the take-home: one paragraph, two at most |
-| A letter without headings | The last paragraph, three or four sentences |
+| A letter without headings | The last paragraph, two or three sentences |
 
 ### Step 2. Build it from four moves
 
 | # | Move | What it does | Sentences |
 |---|---|---|---|
 | 1 | Answer | States the central claim, with its scope words, as the answer to the introduction's question | 1 |
-| 2 | Basis | Names the one or two findings that carry the answer, as a synthesis | 0-1 |
+| 2 | Basis | Names the one or two findings that carry the answer, as a synthesis | 0-2 |
 | 3 | Consequence | Says what the result changes or makes possible | 1 |
 | 4 | Next step | Names one specific test, prediction or extension | 0-1 |
 
@@ -59,7 +59,7 @@ The conclusion is written after Results and Discussion and before the introducti
 - **Consequence.** What can now be calculated, built, decided or reinterpreted, in specific terms. Check: could a reader have understood this sentence before reading the paper? If so, it adds nothing; rewrite it with what the paper found, or cut it. The introduction said what closing the gap would allow; this sentence says what this result now allows.
 - **Next step.** Include it only if it is specific: a named measurement, a parameter range, a prediction with a measurable signature. Frame it as what the result opens next, never as a shortcoming (ground rule 10 in `SKILL.md`). "Further work is needed" fits every paper ever written and is cut.
 
-Length: two to five sentences. As a guide, about 60 to 120 words in a letter and up to about 200 in a full article, or about 5% of the main text, whichever is smaller. If the Discussion has already done its work, two or three sentences are the right length, not a shortfall.
+Length: two to five sentences. As a guide, about 50 to 90 words in a letter and up to about 150 in a full article, or about 5% of the main text, whichever is smaller. If the Discussion has already done its work, two or three sentences are the right length, not a shortfall.
 
 ### Step 3. Do not repeat the abstract or the introduction
 
@@ -88,7 +88,7 @@ What each of the three carries:
 - One hedge where the evidence is indirect. Stacked hedges ("may possibly suggest") weaken a claim the paper has earned.
 - Strength comes from specifics, not from adjectives. No "novel", "remarkable", "for the first time", "paves the way", "opens new avenues".
 - A symbol defined in the body may be used, but name the quantity in words when it first appears here, because many readers arrive from the abstract and introduction without the body.
-- The sentence limits of `parts/abstract.md` apply: no sentence over 30 words, one main clause plus at most one more, no pronoun pointing into another sentence.
+- The sentence limits of `parts/abstract.md` apply: no sentence over 30 words, one main clause plus at most one more, no pronoun pointing into another sentence. The sentences are linked as there, by the repeated noun or by joining a result and its reason.
 
 ### Step 5. Keep out
 

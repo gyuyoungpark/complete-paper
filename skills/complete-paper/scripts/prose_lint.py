@@ -292,7 +292,7 @@ LEVEL = {"long": "W", "stacked": "W", "hype": "W", "usage": "W", "form": "W", "v
 ADVICE = {"long": "split it, or cut a clause", "stacked": "one hedge per inference", "hype": "state the number and let the reader judge",
           "inflated": "use the plain word, or cut the sentence if nothing is left", "filler": "delete the phrase; the sentence stands without it",
           "intensifier": "delete, or replace with the number", "tail": "make it a sentence of its own that says what follows, or cut it",
-          "signpost": "say the thing itself", "closer": "end on the finding, not on a summary of the paragraph",
+          "signpost": "say the thing itself", "closer": "end on what the finding means or on the link to the next point, not on a summary of the paragraph",
           "vague": "cite the work, or say who", "hidden-verb": "use the verb", "opener": "start with the subject that acts",
           "usage": "correct the usage", "form": "fix the form", "abbrev": "see the rule for abbreviations"}
 

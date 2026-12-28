@@ -53,4 +53,4 @@ Checked 2026-11-19 from publisher pages, abstracts and secondary summaries. Veri
 
 ## Signposts
 
-- "However" for the gap and "Here we show" for the result are conventions (see the Nature guide above). No study found here measures their effect on reading or retrieval. The rule rests on triage logic and house preference.
+- One visible marker for the gap and "Here we show" for the result are conventions (see the Nature guide above). No study found here measures their effect on reading or retrieval. The rule rests on triage logic and house preference.

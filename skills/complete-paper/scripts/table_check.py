@@ -180,15 +180,15 @@ def analyse(t, text, caption_side, max_rows, max_cols):
                 add("N", f"column {k + 1} (\"{heading[:30]}\") holds numbers and its heading carries no unit; give the unit, or \"arb. units\"")
             decimals = sorted({len(m.group(1) or "") for m in numeric})
             if len(decimals) > 1:
-                add("N", f"column {k + 1} (\"{heading[:30]}\"): {decimals[0]} to {decimals[-1]} decimals in one column; quote one precision, "
-                         "set by the uncertainty (ignore if the rows are different quantities)")
+                add("N", f"column {k + 1} (\"{heading[:30]}\"): {decimals[0]} to {decimals[-1]} decimals in one column; ask the authors for one precision, "
+                         "set by the uncertainty, and do not round or pad the values yourself (ignore if the rows are different quantities)")
             widths = {len(m.group(0).split(".")[0].lstrip("+-\u2212")) for m in numeric}
             kind = letters[k] if k < len(letters) else ""
             if kind in ("c", "l", "r") and (len(decimals) > 1 or (len(widths) > 1 and kind != "r")) and any(m.group(1) for m in numeric):
                 add("N", f"column {k + 1} is set as \"{kind}\": numbers of different length do not line up on the decimal point; "
                          "use an S column (siunitx) or a d column (dcolumn)")
     if blanks:
-        add("N", f"{blanks} empty cell(s): say in a note what an empty cell means, or fill it (a dash for \"does not apply\")")
+        add("N", f"{blanks} empty cell(s): a dash, explained in a note, only for \"does not apply\"; a missing value stays empty, marked TODO, and the authors are told")
     return found, len(data), ncols
 
 

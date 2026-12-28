@@ -31,7 +31,7 @@ Checked 2026-11-19. Verify each entry against the current page before citing it 
 
 ## The pattern found in published conclusions
 
-- An analysis of research articles in applied linguistics found three moves in conclusion sections: summarizing the study; evaluating the study (its significance, its limitations, its method); and deductions from the research (recommending further research, drawing implications) (Yang & Allison 2003, English for Specific Purposes 22:365). The five moves of the part are these three, with the summary split into answer and basis, and the evaluation and deductions kept to one sentence each. The corpus is not from physics.
+- An analysis of research articles in applied linguistics found three moves in conclusion sections: summarizing the study; evaluating the study (its significance, its limitations, its method); and deductions from the research (recommending further research, drawing implications) (Yang & Allison 2003, English for Specific Purposes 22:365). The four moves of the part come from these three: the summary is split into answer and basis, the deductions into consequence and next step. The evaluation is left out, because limitations are stated in the Results (ground rule 10). The corpus is not from physics.
 
 ## Vague calls for more research
 
@@ -40,6 +40,6 @@ Checked 2026-11-19. Verify each entry against the current page before citing it 
 ## This skill's own rules (no external source)
 
 - "Same claim, different job, no shared sentence", and the table of what the abstract, introduction and conclusion each carry.
-- Placing the scope sentence before the consequence so that the paper does not end on a caveat.
-- The threshold of six shared words used by `overlap_check.py`, and the length guides (60 to 120 words in a letter, about 200 in a full article, about 5% of the main text).
+- Keeping the scope words inside the claim, with no caveat sentence in the conclusion.
+- The threshold of six shared words used by `overlap_check.py`, and the length guides (50 to 90 words in a letter, up to about 150 in a full article, about 5% of the main text; they follow from two to five sentences of at most 30 words).
 - No pointers to figures, equations or sections in the conclusion.

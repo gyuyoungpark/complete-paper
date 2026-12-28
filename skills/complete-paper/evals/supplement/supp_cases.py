@@ -69,14 +69,14 @@ case("three callouts in one paragraph",
      main=[(S3_CALL, "(Fig.~\\ref{S-fig:thermal}). The seeds are listed in Table~\\ref{S-tab:ranges}. The convergence is shown in Fig.~\\ref{S-fig:robust}")],
      expect=["3 callouts to the supplement in one paragraph"])
 case("callouts far beyond the sections",
-     main=[("which is the property a memory needs.", "which is the property a memory needs (Fig.~\\ref{S-fig:robust}).\n\nThe mesh is fine enough for this "
+     main=[("by the sign of the current, as a memory needs.", "by the sign of the current, as a memory needs (Fig.~\\ref{S-fig:robust}).\n\nThe mesh is fine enough for this "
             "purpose (Table~\\ref{S-tab:ranges}), as is discussed further below in the text of this section.\n\nThe damping matters little for "
             "the time scale as well (Sec.~\\ref{S-sec:robust}), which we checked for every tilt angle.\n\nThe temperature does not change the picture "
             "either (Sec.~\\ref{S-sec:thermal}), as the last part of this section shows in detail."),
            ("Tilt is therefore a design parameter", "The derivation is in Sec.~S1. Tilt is therefore a design parameter")],
      expect=["8 sentences send the reader to the supplement", "the budget is 3: one per supplementary section (3)"], status=1)
 case("an item cited again and again",
-     main=[("which is the property a memory needs.", "which is the property a memory needs (Fig.~\\ref{S-fig:thermal}).\n\nThe same holds at "
+     main=[("by the sign of the current, as a memory needs.", "by the sign of the current, as a memory needs (Fig.~\\ref{S-fig:thermal}).\n\nThe same holds at "
             "other tilt angles and other pulse lengths within the range that we examined (Fig.~\\ref{S-fig:thermal}).")],
      expect=["Fig. S2 is cited 3 times"])
 case("a range counts as one callout", main=[(S3_CALL, "(Figs.~S1--S2)")], expect=["Fig. S1, Fig. S2"], absent=["WARNINGS", "ERRORS"])
@@ -88,7 +88,7 @@ case("Extended Data is not counted", main=[(RESULTS_END, RESULTS_END + " The pul
 case("an abbreviation for the supplement",
      main=[(S1_CALL, "(derivation in\nSec.~\\ref{S-sec:derivation} of the Supplemental Material (SM)~\\cite{sm})"),
            (S2_CALL, "are varied over wide ranges (see SM).")],
-     expect=["names no place in the supplement: \"The threshold moves"])
+     expect=["names no place in the supplement: \"These thresholds move"])
 case("a cited item that does not exist", main=[(S3_CALL, "(Fig.~S7)")], expect=["Fig. S7 is cited, but the supplement has 2 figures"], status=1)
 case("the supplement is never mentioned",
      main=[(S1_CALL, "(derivation not shown)"), (S2_CALL, "are varied."), (S3_CALL, ""), ("and of its Supplemental Material ", ""),
@@ -130,7 +130,7 @@ case("more display items than the main text",
      expect=["the supplement has 6 figures and tables against 3 in the main text"])
 case("more words than the main text",
      supp=[(END_SUPP, "\n" + ("The run was repeated with a different seed and gave the same threshold within the stated error. " * 60 + "\n\n") * 2 + END_SUPP)],
-     expect=["words against 626 in the main text"])
+     expect=["words against 672 in the main text"])
 case("a ratio set by the venue", args=["--ratio", "2"],
      supp=[(END_SUPP, "\nFigures~\\ref{fig:more0}, \\ref{fig:more1} and \\ref{fig:more2} show further checks.\n" + MORE + END_SUPP)],
      absent=["figures and tables against"])
@@ -192,7 +192,7 @@ case("data on request only", main=[(DAS, "The data that support the findings of 
      expect=["the data are offered on request only"])
 
 # ----- layouts met in real manuscripts
-case("the main file inputs the supplement", inputs=True, expect=["supp_check: main.tex, shared.tex + si.tex", "words                  626",
+case("the main file inputs the supplement", inputs=True, expect=["supp_check: main.tex, shared.tex + si.tex", "words                  672",
                                                                "3 sections, 1 table, 2 figures"], absent=["ERRORS", "WARNINGS"])
 case("a cover page does not cite",
      supp=[("\\noindent Contents:", "\\subsection*{This PDF file includes:}\nFigs.~S1 to S3\\\\ Table~S1\n\n\\noindent Contents:"),
@@ -215,7 +215,7 @@ case("several paragraphs with two callouts",
      expect=["2 paragraphs hold more than 1 callout to the supplement"])
 case("a supplement without sections",
      supp=[("\\section{Derivation of the threshold current}\n", ""), ("\\section{Robustness of the threshold}\n", ""), ("\\section{Effect of temperature}\n", "")],
-     main=[("which is the property a memory needs.", "which is the property a memory needs (Fig.~\\ref{S-fig:robust}).\n\nThe mesh is fine enough for this "
+     main=[("by the sign of the current, as a memory needs.", "by the sign of the current, as a memory needs (Fig.~\\ref{S-fig:robust}).\n\nThe mesh is fine enough for this "
             "purpose (Table~\\ref{S-tab:ranges}), as is discussed further below in the text of this section.\n\nThe damping matters little for "
             "the time scale as well (Fig.~S1), which we checked for every tilt angle that is shown here.")],
      expect=["the supplement has no sections, so every item needs a callout of its own: group its 3 figures and tables"])

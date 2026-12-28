@@ -12,12 +12,12 @@ Statements of the claim chain (from `outline.md`):
 
 | | Main text | Supplement | Ratio |
 |---|---|---|---|
-| Words | 626 | 366 | 0.58 |
+| Words | 672 | 352 | 0.52 |
 | Figures and tables | 3 | 3 | 1.00 |
 | Numbered equations | 1 | 4 | 4.00 |
 | Pages | 2 | 3 | 1.50 |
 
-Callouts: 3 sentences in 626 words (4.8 per 1000); most in one paragraph: 1. Budget: 3 (one per section).
+Callouts: 3 sentences in 672 words (4.5 per 1000); most in one paragraph: 1. Budget: 3 (one per section).
 Pages are not compared: the main text is set in two columns and the supplement in one.
 
 ## Items
@@ -36,9 +36,9 @@ Pages are not compared: the main text is set in two columns and the supplement i
 | # | Where | Part | Points to | Sentence |
 |---|---|---|---|---|
 | 1 | main.tex:59 | Model | Sec. S1 | Reversal starts when this component exceeds the anisotropy torque, which gives the threshold where … is the a… |
-| 2 | main.tex:82 | Results | Sec. S2 | The threshold moves by less than … when the damping, the mesh and the rise time of the pulse are varied over… |
-| 3 | main.tex:94 | Results | Fig. S2 | At … thermal fluctuations broaden the transition from no reversal to reversal over about … of the threshold c… |
-| 4 | main.tex:106 | back matter | the supplement as a whole | The input files, the raw output of all 212 simulation runs and the scripts that produce every figure of the p… |
+| 2 | main.tex:85 | Results | Sec. S2 | These thresholds move by less than … when the damping, the mesh and the rise time of the pulse are varied over… |
+| 3 | main.tex:97 | Results | Fig. S2 | At … thermal fluctuations broaden the transition from no reversal to reversal over about … of the threshold c… |
+| 4 | main.tex:109 | back matter | the supplement as a whole | The input files, the raw output of all 212 simulation runs and the scripts that produce every figure of the p… |
 
 Callout 4 is the Data availability statement; it is listed and not counted.
 

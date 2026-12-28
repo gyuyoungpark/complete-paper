@@ -1,6 +1,6 @@
 # References: journal rules, studies and registry behaviour
 
-Read this when you need to explain a choice made in `parts/references.md`. Three kinds of material are kept apart: what journals and ethics bodies require, what studies measured, and what the registries returned when they were queried. The order of the four checks, the functions of a citation and the limits on grouping are this skill's own.
+Read this when you need to explain a choice made in `parts/bibliography.md`. Three kinds of material are kept apart: what journals and ethics bodies require, what studies measured, and what the registries returned when they were queried. The order of the four checks, the functions of a citation and the limits on grouping are this skill's own.
 
 Checked 2026-11-19. Verify each entry against the current page before citing it elsewhere. Items read only through a search excerpt, an abstract or someone else's quotation are marked as such.
 

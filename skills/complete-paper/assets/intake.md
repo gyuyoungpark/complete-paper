@@ -58,11 +58,17 @@ Code availability:
 
 Ethics approval (only if applicable; approving body and number):
 
-AI tools used outside this skill (tool, version, what for):
+AI tools used outside this skill (tool, version, what for; the skill adds itself):
+
+AI-use statement, if you have approved wording already:
 
 ## 5. Submission
 
 Target venue and article type:
+
+Spelling (US or UK):
+
+Figure style to start from (a `figstyle.md`, or font, panel-label form and tick direction):
 
 Suggested reviewers:
 
@@ -107,6 +113,5 @@ What you conclude from the results, in three to five sentences (any language, ro
 | "Not shown" list | `brief.md` | |
 | Figure order | `outline.md` | |
 | Closest prior work | `brief.md` | |
-| Basis for any "first" claim | `brief.md` | |
 | References the skill suggested | `refcheck.md` | |
 | AI-use statement wording | submit | |

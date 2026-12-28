@@ -25,7 +25,7 @@ Every place a symbol can occur: the equations, figure axes and legends, tables, 
 
 List every quantity that carries, or will carry, a symbol. Look in the equations, figure axes and legends, tables, captions, the supplement and, for computational work, the variable names in the code. For each one record what it is, its kind (scalar, vector, tensor or matrix, quantum operator, index, label) and its unit.
 
-Leave out anything that appears only once or twice outside equations. A quantity used that rarely is clearer in words, and every extra symbol is one more thing the reader must hold.
+Leave out anything that no displayed equation uses and that the text uses only once or twice. A quantity used that rarely is clearer in words, and every extra symbol is one more thing the reader must hold.
 
 ### Step 2. Choose the symbol
 
@@ -145,7 +145,7 @@ The venue's style first, then the field's established usage, then the internatio
 5. **First use**: every symbol is defined in the sentence of first appearance or in the text attached to its first equation; the abstract and each caption define their own.
 6. **Consistency**: the same symbol, macro and wording in text, equations, figures, tables and supplement.
 7. **Units**: one system; equations written in that system; SI equivalents given for non-SI units; formatting rules met; every axis and table heading carries a unit or "arb. units".
-8. **Economy**: no symbol that is used fewer than three times outside equations.
+8. **Economy**: no symbol that appears in no displayed equation and fewer than three times in the text.
 
 ## Report
 

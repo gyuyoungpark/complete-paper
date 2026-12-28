@@ -37,7 +37,7 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 ## This skill's own rules (no external source)
 
 - That the audit changes nothing and sends each fix back to the part that owns the rule.
-- The ten reading passes and their order; the independent reading with its four questions, and the comparison of the reader's one-sentence claim with RESULT.
+- The eleven reading passes and their order; the independent reading with its four questions, and the comparison of the reader's one-sentence claim with RESULT.
 - The three levels of severity and what counts as blocking.
 - That the agent prepares and the authors submit.
 - The five paragraphs of a cover letter. The APS list above names its contents; the order, the length and the ban on words of praise are this skill's.

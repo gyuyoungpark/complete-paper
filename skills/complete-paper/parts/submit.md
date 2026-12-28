@@ -9,7 +9,7 @@ It has two jobs:
 - **Accepted by the system at the first attempt.** The right files, in the right formats, with every field of the form filled as the manuscript says.
 - **What is sent is what was audited.** One frozen version, recorded, so that every later question about "the submitted version" has an answer.
 
-Rule: **the agent prepares; the authors submit.** Submission is an act of all authors. The agent does not press the final button unless the user asks for exactly that, after seeing the package.
+Rule: **the agent prepares; the authors submit.** Submission is an act of all authors. The agent never presses the final button.
 
 ## Modes
 
@@ -151,7 +151,7 @@ Reply in the user's language. Keep it short:
 4. **For the authors to do or decide**: referees; licence; the preprint; anything the form asks that the Record does not answer.
 5. **`submit_check.py`**: what it still reports.
 
-Propose only. Do not submit, post or send anything unless the user asks for that step by name.
+Propose only. Do not submit, post or send anything. The authors do that.
 
 ## Example (invented; the venue and the names are placeholders)
 

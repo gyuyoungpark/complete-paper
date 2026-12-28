@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+### Added
+- Ground rule 15 now also holds between sentences: name how each sentence follows from the one before (cause, consequence, contrast, detail, condition, next step) and make it visible, and rewrite the neighbours of a sentence inserted later. The prose part has a worked example, and the results, introduction, abstract and conclusion parts say what the rule means there.
+- `audit_tex.py --checks links` lists paragraphs, the abstract included, in which neighbouring sentences show no link. `audit.py` runs it with the house rules, which never block. `reverse_outline.py --links` prints every sentence and marks the loose ones.
+
+### Changed
+- Ground rule 14 asks to join two clauses with the word that states their relation before splitting them. Splitting at every colon, semicolon and dash left facts side by side.
+- The example paper `examples/supplement/` opens its results paragraphs with their purpose, says what each result means and joins its sentences.
+
+### Fixed
+Contradictions between the documents, found by reading every part, evidence file, script and example against the ground rules.
+- **Openings.** The results, prose and outline parts now say the same as ground rule 13: the purpose first, the finding by the second sentence. The outline no longer plans a Discussion that opens with a summary, or a letter whose first paragraph tells the whole story.
+- **Verbs.** Ground rule 17 no longer offers "demonstrate" for calculated results, which the abstract part forbids.
+- **Limitations.** When a rival explanation is not excluded, the Results say so once and the Discussion names what would decide between the two.
+- **Supplement.** A result outside the claim chain is cut or stays in the data package, as `parts/supplement.md` says. The results and outline parts used to send it to the supplement.
+- **AI disclosure.** The brief records this skill among the AI tools. It used to copy the intake, which lists only the other tools, so a paper drafted with this skill could have declared none.
+- **Submission.** The agent never submits. `parts/submit.md` allowed it on request, against `SKILL.md`.
+- **Citations.** The introduction part asks to read a work before writing a sentence about it, also when it is in the user's bibliography.
+- **State files.** Commands in four parts named `brief.md`, `figstyle.md`, `suppmap.md` and `refcheck.md` without `paper-state/`, so they failed or wrote to the wrong folder.
+- **Minimal brief.** The five claim fields, the author claims and the evidence table, the same in `SKILL.md`, `parts/brief.md` and `brief_check.py --minimal`.
+- **Counts and limits.** The conclusion has four moves and two to five sentences, with word guides that fit them; the abstract has up to three Result sentences, which gives its five to seven; an abbreviation needs three uses in the text, also in `audit_tex.py`.
+- **Scripts.** `audit.py` treats a number of the abstract that the body lacks as an error, as the audit part says. The advice of `prose_lint.py`, `cite_order.py`, `table_check.py` and `audit_tex.py` follows the ground rules on meaning, purpose, blanks and uncited equations.
+- **Example.** The main text and the supplement of the example paper gave the reference current with different factors (2 and 4); both now have the 4 that the derivation gives.
+- Smaller ones: tense of our own actions, colons in model captions and callouts, symbols that occur only in equations, references to equations further down, the starting pattern for benchmark papers, the intake fields that the saved defaults need, wrong pointers and counts in the evidence files and the READMEs.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

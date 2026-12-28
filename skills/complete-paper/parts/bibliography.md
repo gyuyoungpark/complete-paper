@@ -39,7 +39,7 @@ Read before checking:
 ### Step 1. Run the mechanical check
 
 ```
-python scripts/ref_check.py main.tex --bib refs.bib --online --ledger refcheck.md
+python scripts/ref_check.py main.tex --bib refs.bib --online --ledger paper-state/refcheck.md
 ```
 
 - Offline, it reports citations without an entry, entries never cited, duplicate keys and duplicate works, leftover placeholders, incomplete or malformed entries, citations naming more than four works, the spread of publication years and the authors who appear most often.

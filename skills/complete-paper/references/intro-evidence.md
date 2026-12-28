@@ -31,7 +31,7 @@ Checked 2026-11-19. Verify each entry against the current page before citing it 
 |---|---|---|---|
 | Preview the results at the end of the introduction? | Mensh & Kording, most manuals, and about half of physics introductions: yes | Some guides want only the question and the approach there; fields such as educational psychology rarely announce findings | One or two sentences with the principal finding by default; follow the venue's habit as recorded in `venue.md` |
 | How broad should the opening be? | Multidisciplinary journals ask for a start any scientist can follow | Specialist journals accept a faster start | Open one level above the topic; take the readership from `venue.md` |
-| Section-list paragraph? | Common in long articles and in computing | Absent from letters | Only in long articles where the venue's papers use one |
+| Section-list paragraph? | Common in long articles and in computing | Absent from letters | None, in any format (ground rule 15) |
 
 ## This skill's own rules (no external source)
 

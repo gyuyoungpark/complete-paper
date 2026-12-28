@@ -101,7 +101,7 @@ Copy `scripts/fig_style.py` beside the paper's plotting scripts, and `scripts/sc
 ```python
 import fig_style as fs
 fs.use(base=9, small=8)                       # points at final size
-enc = fs.load("figstyle.md")
+enc = fs.load("paper-state/figstyle.md")      # as seen from the folder of this script, e.g. "../paper-state/figstyle.md"
 fig, axs = fs.figure(178, 56, ncols=3)        # millimetres
 axs[1].plot(t, mz, **enc["tilt 15 deg"])
 fs.panel_labels(fig, axs, fmt="({})")
@@ -183,7 +183,7 @@ A schematic shows what the reader must know in order to read the data panels: th
 ### Step 10. Check: lint, then look
 
 1. **Lint.** Pass all figure scripts of the paper in one call, so that colours are compared across figures:
-   `python scripts/fig_lint.py fig1.py fig2.py --width-mm 86 178 --min-height-mm 2 --style figstyle.md` (or `--min-font 5 --max-font 7` where the venue states point sizes). It measures the rendered figure: overlaps, text cut at the edge, colours with two meanings, meanings with two colours, disagreement with `figstyle.md`, pairs that merge for colour-vision deficiency or in greyscale, alignment of panels and panel labels, text sizes, symbols set upright, floating multipliers, colour maps, final size, file format. Fix every error. Fix each warning or record why it stands. Read the notes.
+   `python scripts/fig_lint.py fig1.py fig2.py --width-mm 86 178 --min-height-mm 2 --style paper-state/figstyle.md` (or `--min-font 5 --max-font 7` where the venue states point sizes). It measures the rendered figure: overlaps, text cut at the edge, colours with two meanings, meanings with two colours, disagreement with `figstyle.md`, pairs that merge for colour-vision deficiency or in greyscale, alignment of panels and panel labels, text sizes, symbols set upright, floating multipliers, colour maps, final size, file format. Fix every error. Fix each warning or record why it stands. Read the notes.
 2. **Look.** Open the rendered image at final size. What is seen first? It should be the takeaway. Then read every piece of text once. Never judge a figure from its code alone.
 3. **Numbers.** Compare two or three plotted values with the data file, including unit conversions, and confirm that the limits clip nothing.
 

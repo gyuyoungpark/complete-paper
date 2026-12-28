@@ -73,7 +73,7 @@ Ask in this order, and stop at the first yes:
 - **Put the callout at the end of the sentence or in parentheses.** A sentence whose subject is a supplementary figure ("Figure S3 shows ...") makes the main text depend on it.
 - **None in the abstract. None in the conclusion.**
 - **The supplement cites its own items.** A figure or table inside a section is cited in that section. One section may send the reader to another. Every item must be cited somewhere, and every section must be reachable: from a callout, or from a section that a callout reaches. A contents list names items; it does not cite them.
-- **Where the venue requires every item to be cited in the main text**, cite the range inside the one callout: "(Sec. S2; Figs. S1 to S3 and Table S1)". One sentence, one interruption.
+- **Where the venue requires every item to be cited in the main text**, cite the range inside the one callout: "(Sec. S2 with Figs. S1 to S3 and Table S1)". One sentence, one interruption.
 - **An item that the main text cites three times** is needed there. Move it to the main text as a panel, or state its content once.
 - **Form** follows `venue.md`. In American Physical Society journals the supplement is an entry of the reference list ("See Supplemental Material at [URL will be inserted by publisher] for ...") and each callout cites it: "Sec. S1 of the Supplemental Material [31]". In Nature-family journals: "(Supplementary Fig. 1)", "(Supplementary Note 2)".
 
@@ -82,7 +82,7 @@ Ask in this order, and stop at the first yes:
 - **Title page.** The venue's name for the supplement, then "for:" and the title of the paper, then the authors as in the main text. A file read alone must name its paper.
 - **Contents**, one line per section, when there are more than about five sections or 3000 words.
 - **Order.** Sections in the order in which the main text first points to them. Figures and tables numbered in the order of their first citation in the supplement.
-- **One question per section, answered in its first paragraph.** Two sentences open every section: which statement, figure or equation of the main text it supports, and the answer. "The main text states that the threshold of Fig. 3 moves by less than 5% when numerical and material parameters are varied. This section gives the evidence. The largest change is 4.6%." A reader who accepts the answer stops there. Method and evidence follow, and nothing that does not bear on the statement.
+- **One question per section, answered in its first paragraph.** Two sentences open every section: which statement, figure or equation of the main text it supports, and the answer. "The main text states that the threshold of Fig. 3 moves by less than 5% when numerical and material parameters are varied. This section gives the evidence, in which the largest change is 4.6%." A reader who accepts the answer stops there. Method and evidence follow, and nothing that does not bear on the statement.
 - **Sections, not a pile of figures.** A figure that no paragraph uses is data. A supplement of fifteen figures and no text forces fifteen callouts; grouped into four sections it needs four.
 - **No new claims.** The supplement holds no result that the main text does not state, and no discussion of side findings. A result that matters is in the main text.
 - **Self-contained items.** Captions follow `parts/captions.md`. Symbols are those of `notation.md`. An abbreviation is defined again at its first use here, because this file is opened in the middle.
@@ -97,7 +97,7 @@ The supplement takes its rules from files that already exist. Do not restate the
 |---|---|---|
 | the preamble of the main text | macros, packages, the way units are typeset: one file that both sources `\input` | `supp_check.py` |
 | `notation.md` | symbols, units, names of quantities | checks of `parts/notation.md` on both files |
-| `figstyle.md` | colours, markers, line styles, fonts, sizes; one colour, one meaning across all figures of the paper | `fig_lint.py make_fig*.py make_figS*.py --style figstyle.md`, in one run |
+| `figstyle.md` | colours, markers, line styles, fonts, sizes; one colour, one meaning across all figures of the paper | `fig_lint.py make_fig*.py make_figS*.py --style paper-state/figstyle.md`, in one run |
 | `parts/captions.md` | the structure of a caption | `caption_check.py main.tex supplement.tex` |
 | `parts/equations.md` | numbering, punctuation, citation form | `eq_refs.py main.tex supplement.tex` |
 | `venue.md` | "Fig." or "Figure", "Eq. (S3)", the prefix | `supp_check.py` |
@@ -134,7 +134,7 @@ The supplement takes its rules from files that already exist. Do not restate the
 ### Step 7. Check
 
 ```
-python scripts/supp_check.py main.tex --supp supplement.tex --ledger suppmap.md
+python scripts/supp_check.py main.tex --supp supplement.tex --ledger paper-state/suppmap.md
 python scripts/supp_check.py paper.tex              # both parts in one file: the split is found and reported
 ```
 
@@ -148,7 +148,7 @@ It reads the LaTeX sources and reports errors, warnings and notes:
 | Data | notes on candidates for the data package: a table of more than 25 rows, a figure of nine or more images, a run of figures with nearly the same caption, a caption that says "raw" or "all samples", a listing |
 | Style | Warning: macros defined differently in the two files; "Fig." against "Figure"; a missing prefix; a float without caption. Note: a section whose first paragraph does not name what it supports; a supplement without the paper's title; works cited only in the supplement; a data availability statement that is missing or offers data on request only |
 
-Errors must be fixed. Warnings are fixed or answered in `suppmap.md`. Notes are for judgment. `--ledger suppmap.md` writes the tables of items and callouts for Step 1; an existing file is left alone unless `--force` is given. The script lists what to judge; whether a control is needed, and whether a callout is worth its interruption, it cannot say.
+Errors must be fixed. Warnings are fixed or answered in `suppmap.md`. Notes are for judgment. `--ledger paper-state/suppmap.md` writes the tables of items and callouts for Step 1; an existing file is left alone unless `--force` is given. The script lists what to judge; whether a control is needed, and whether a callout is worth its interruption, it cannot say.
 
 Then run the checks of Step 5 over both files, and do the reading test: open the supplement at the target of each callout, as a reader would. Does the first paragraph say what is answered, and can you return to the main text after it?
 
@@ -206,9 +206,9 @@ After, in the main text (two sentences in two paragraphs, one callout each):
 
 After, the opening of Sec. S2:
 
-> The main text states that the threshold of Fig. 3 moves by less than 5% when numerical and material parameters are varied. This section gives the evidence. The largest change is 4.6%.
+> The main text states that the threshold of Fig. 3 moves by less than 5% when numerical and material parameters are varied. This section gives the evidence, in which the largest change is 4.6%.
 
-Allocation: the derivation of Eq. (1), the robustness test and the effect of temperature stay as three sections with two figures and one table. The time traces, the plots against five further parameters, the table of all 212 runs and the input file go to the data package; each parameter keeps one row of Table S1. Snapshots and a side result on pulse shape are cut. Result of `supp_check.py`: 626 words against 366 (0.58), three display items against three (1.00), three callouts against a budget of three, all six items reached, no error and no warning.
+Allocation: the derivation of Eq. (1), the robustness test and the effect of temperature stay as three sections with two figures and one table. The time traces, the plots against five further parameters, the table of all 212 runs and the input file go to the data package; each parameter keeps one row of Table S1. Snapshots and a side result on pulse shape are cut. Result of `supp_check.py`: 672 words against 352 (0.52), three display items against three (1.00), three callouts against a budget of three, all six items reached, no error and no warning.
 
 ## Relation to other parts
 

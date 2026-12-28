@@ -24,7 +24,7 @@ Part checks (each is the script of one part, run on the final files):
   methods        methods_check.py  the reproducibility checklist (with --repro)
   house rules    audit_tex.py      limitations outside the Results, voice, punctuation, gap, tone, roadmap, earlier work,
                                     results without their meaning
-                                   (ground rules 7 and 10 to 15 of SKILL.md; a finding to review, never a failure)
+                                   (ground rules 7, 10 to 15 and 17 of SKILL.md; a finding to review, never a failure)
 
 Cross-checks made here:
   placeholders   TODO, ??, [CITE], lorem ipsum, example images, coloured or struck-out text left in; a statement that
@@ -219,7 +219,7 @@ def cross_checks(lines, opts):
         rest = raw[max(body_start, 0):].replace(part, " ")
         missing = sorted(numbers(part) - numbers(rest))
         if missing:
-            add("W", title, f"quotes {', '.join(missing[:8])}, which the rest of the text does not contain: the {title.lower()} may give no number that the body lacks")
+            add("E" if title == "Abstract" else "W", title, f"quotes {', '.join(missing[:8])}, which the rest of the text does not contain: the {title.lower()} may give no number that the body lacks")
     # ----- sentence limits of the abstract and the conclusion (parts/abstract.md, parts/conclusion.md)
     plain_parts = sections(prose_lint.detex(raw))
     for title in ["Abstract"] + ([closing] if closing else []):
@@ -359,7 +359,7 @@ def main():
         plan.append(("references", "ref_check.py", tex + refargs))
     plan.append(("prose", "prose_lint.py", [opts.main, "--show", "3"]))
     plan.append(("house rules", "audit_tex.py", [opts.main] + (["--supp", opts.supp[0]] if opts.supp else [])
-                 + ["--checks", "limits,voice,punct,gap,tone,prior,claims,questions,xrefs"]))
+                 + ["--checks", "limits,voice,punct,gap,tone,prior,claims,links,questions,xrefs"]))
     tmp = tempfile.mkdtemp(prefix="audit_")
     clean = lambda t: re.sub(r"\s+", " ", t.replace("MATH", "X").replace("CITE", "").replace("REF", "N")).strip()
     names = {"abstract": "Abstract", "introduction": next((n for n in parts if re.search(r"introduction", n, re.I)), None),

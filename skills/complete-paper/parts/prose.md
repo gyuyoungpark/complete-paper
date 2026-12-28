@@ -39,15 +39,17 @@ Run this part after the sections are complete. Polishing a paragraph that will b
 python scripts/prose_lint.py main.tex
 ```
 
-It prints the length of sentences and paragraphs per section, then the hits by category. Read the profile before any sentence: a section with a mean of 28 words per sentence needs splitting more than it needs word choices; a section with many hits of one category has one habit to remove.
+It prints the length of sentences and paragraphs per section, then the hits by category. Read the profile before any sentence: a section with a mean of 28 words per sentence needs splitting more than it needs word choices (between ideas, never between a result and its reason); a section with many hits of one category has one habit to remove.
 
 Work from large to small: paragraphs, then sentences, then words.
 
 ### Step 2. Paragraphs
 
-- **One point, stated first.** The first sentence says what the paragraph establishes; the rest supports it. A reader who takes only first sentences gets the argument.
+- **One point, stated early.** A paragraph that reports work opens with its purpose and gives its finding by the second sentence (ground rule 13, `parts/results.md`). Any other paragraph states its point in the first sentence. The rest supports the point. A reader who takes only these openings gets the argument.
 - **In context.** Each paragraph opens from the one before, or from the statement of the claim chain it serves, and each sentence follows from the last (ground rule 15). `python scripts/reverse_outline.py main.tex` lists the first sentences for that reading. A paragraph that serves no statement goes back to its section's part.
 - **Old before new.** Begin a sentence with what the reader already has, and end it with what is new. The end of one sentence is then the start of the next, and the paragraph needs few connecting words.
+- **Name the relation between neighbours** (ground rule 15). Go through the paragraph pair by pair and write down how the second sentence follows from the first: cause, consequence, contrast, detail, condition, next step. Make each relation visible in the sentence. A pair with no relation is joined, reordered or cut. `python scripts/reverse_outline.py main.tex --links` prints the sentences for this reading and marks those that show no link.
+- **One thread.** A paragraph whose subject changes with every sentence reads as a list of notes, often one per reference. Keep one subject through it, or say why the subject changes.
 - **Connect by logic, not by habit.** "However" where there is a contrast, "therefore" where something follows. A paragraph whose sentences begin "Moreover", "Furthermore", "Additionally" is a list.
 - **Do not end on a recap.** A last sentence that begins "Overall" or "Taken together" and repeats the paragraph is cut. The last sentence carries the consequence or the link to the next point.
 - **No paragraph about the text.** "In this section we discuss" and "as mentioned above" are replaced by the thing itself.
@@ -56,8 +58,8 @@ Work from large to small: paragraphs, then sentences, then words.
 ### Step 3. Sentences
 
 - **The actor is the subject and the action is the verb**, close together and early. "We measured the threshold", "The threshold falls with tilt"; not "A measurement of the threshold was performed", not "There is a decrease of the threshold".
-- **One idea per sentence.** In the body: none over 40 words, most under 25. Vary the length; a run of sentences of equal length reads as mechanical. The abstract and the conclusion keep their own limit of 30.
-- **Plain punctuation.** No colons, semicolons or dashes that join clauses in running text, captions included (ground rule 14). Split the sentence, or join with "and", "because", "so" or "which".
+- **One idea per sentence.** A result and its reason, or two results set against each other, are one idea and share a sentence. In the body: none over 40 words, most under 25. Vary the length; a run of sentences of equal length reads as mechanical. The abstract and the conclusion keep their own limit of 30.
+- **Plain punctuation.** No colons, semicolons or dashes that join clauses in running text, captions included (ground rule 14). Join with "because", "so", "whereas", "which" or "and", and split only between separate points.
 - **Reference words point to one thing.** "This" takes a noun ("this dependence"). "It" and "they" have their antecedent in the same sentence or the one before.
 - **One hedge per inference**, and a verb that matches the evidence (`brief.md`; the grades of `parts/discussion.md`).
 - **Parallel form for parallel content.** A list has three items only when there are three things.
@@ -88,12 +90,16 @@ Work from large to small: paragraphs, then sentences, then words.
 | Vague attribution | "studies have shown" | no source | cite, or cut |
 | Stacked hedges | "may potentially suggest" | no decision on what was shown | decide the grade; one hedge |
 | Connector at every start, even rhythm | "Moreover, ... Furthermore, ..." | a list presented as an argument | order by logic; vary the sentences |
+| Loose sentences | "The threshold falls by 40%. Damping delays the reversal. The substrate is sapphire." | the judgement that joins the facts was never made | name the relation of each pair, then join, reorder or cut |
 | Signposting | "In this section, we will discuss" | nothing | delete; headings do this |
 | Praise | "novel", "remarkable", "unprecedented" | a missing number | give the number |
 
 - **Repair the cause.** A text from which the listed words were removed, and nothing else changed, has the same empty sentences in other words.
 - **An interpretation with its basis is not machine tone.** "We attribute the delay to the damping" stays, and so does the "implies" or "suggests" that carries a claim. Only the empty form goes (", highlighting the potential of ..."). When a hung-on tail holds a real interpretation, it becomes a sentence of its own and is not cut (ground rule 17).
 - **These patterns are not proof of anything.** People wrote all of them before language models did. They are removed because they cost the reader attention and carry no content.
+- **Removing a connector is half the repair.** When "Furthermore" or a dash goes, the relation it covered has to be said, or the sentences are left side by side. An invented example, in which the reasons come from the paper's own model:
+  - Before: "The threshold falls by 40% at a tilt of 45°. Damping delays the reversal by 0.05 ns. Miscut sapphire gives films with such a tilt [7]. Our generator delivers pulses of 0.3 ns."
+  - After: "The threshold falls by 40% at a tilt of 45°, because the tilt adds a torque along the easy axis. This torque also shortens the reversal, whereas damping delays it by 0.05 ns. The shorter reversal fits into the 0.3 ns pulses of our generator, so it can be tested on films grown on miscut sapphire, which have such a tilt [7]."
 - **Formatting habits** go with them: bold lead-ins and bullet lists inside running text, headings in title case where the venue uses sentence case, a dash where a comma or a full stop is meant. Use the venue's style.
 
 ### Step 6. Drafts by writers of English as a second language
@@ -127,7 +133,7 @@ python scripts/prose_lint.py main.tex
 
 - `--compare` lists every number, citation key, reference label and formula that is in one version and not in the other, and the count of hedges before and after. It also lists each sentence that said what a result means and has no counterpart after the edit. Anything listed is restored, or shown to the user as a change of content. Exit status 1 means the edit changed protected content.
 - The second run shows the new profile. Hits that remain are either wanted (a "novel" in a quotation) or still to do.
-- `python scripts/audit_tex.py main.tex --checks tone,punct,voice,limits` lists the marks of machine tone, colons and semicolons, passive voice for our own work, and limitation sentences outside the Results.
+- `python scripts/audit_tex.py main.tex --checks tone,links,punct,voice,limits` lists the marks of machine tone, paragraphs of loose sentences, colons and semicolons, passive voice for our own work, and limitation sentences outside the Results.
 - Numbers must also agree across the text, the captions and the tables (ground rule 16). The audit traces each one to its source (`parts/audit.md`, pass C). Report a disagreement found while polishing, and never fix it by editing a value.
 - Then read each paragraph once as the target reader. Mark every place where you had to read twice; those are the remaining faults, whatever the lint says.
 
@@ -138,14 +144,14 @@ Meaning first, then the venue's style, then clarity, then brevity, then the auth
 ## Checks
 
 1. **Meaning kept**: `--compare` reports no changed number, citation, label or formula, and no lost claim; no hedge was removed without the author's decision.
-2. **Paragraphs**: one point each, stated first; no recap closer; no paragraph about the text.
-3. **Flow**: sentences begin with what is known and end with what is new; connectors only where the logic needs them.
+2. **Paragraphs**: one point each, stated first or directly after the purpose; no recap closer; no paragraph about the text.
+3. **Flow**: the relation of each sentence to the one before can be named and is visible; sentences begin with what is known and end with what is new; connectors only where the logic needs them.
 4. **Sentences**: actor as subject, action as verb; none over 40 words in the body; lengths vary.
 5. **Reference words**: every "this", "it" and "they" has one obvious antecedent.
 6. **Terms**: one term per thing, as in `notation.md`.
 7. **Words**: plain; verbs not nominalized; quantities as numbers; no intensifiers or evaluation.
 8. **Machine tone**: no pattern of Step 5 remains, and each was repaired at its cause.
-9. **Abbreviations**: defined once in the abstract and once in the text; each used at least three times.
+9. **Abbreviations**: defined once in the abstract and once in the text; each used at least three times in the text (in the abstract, as `parts/abstract.md` allows).
 10. **Form**: one spelling variety; no contractions; venue's style for dashes, lists and headings.
 11. **Untouched**: fixed wordings, technical terms and correct sentences in the author's manner were left alone.
 12. **Read through**: no sentence needs a second reading.

@@ -69,14 +69,14 @@ The following belong to the main text, not the caption:
 Three things look like interpretation but are description, and stay in:
 
 - **Identifying a mark**: "Arrows mark the switching fields." "The dashed line marks the Neel temperature."
-- **Naming what a line is**: "Solid line: fit to Eq. (3)."
+- **Naming what a line is**: "The solid line is a fit to Eq. (3)."
 - **Explaining a schematic**: what each drawn element represents.
 
 **Declarative titles.** Some venues and some schools of advice use a title that states the finding ("Tilting the kagome plane lowers the switching threshold"). Use one only when `venue.md` records that the venue's captions do so, or when the user asks. It is then a single sentence that can be read directly off the figure, and the rest of the caption stays descriptive. The default is a descriptive title.
 
 ### Step 4. Form and length
 
-- One paragraph. The title may be a phrase where the venue's captions use phrases; the rest is in sentences or the compact "label: meaning" form. Present tense.
+- One paragraph. The title may be a phrase where the venue's captions use phrases; the rest is in sentences. Use the compact "label: meaning" form only where the venue's own captions use it. Present tense.
 - **Compact.** Aim for about 30 to 80 words for a single panel and up to about 150 for a figure with several panels. Stay under the venue's cap (Nature, for example, asks for fewer than 300 words per legend). Where captions count toward the length limit, every sentence must earn its place.
 - Test each sentence: is it needed to read the figure? If not, delete it or move it to the text.
 - **Not by colour alone.** Identify curves by line style or marker as well as colour ("solid red line", "open circles"), so the caption works in greyscale and for readers who do not distinguish the colours.

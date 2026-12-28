@@ -3,7 +3,7 @@
 
 Usage:
     python3 brief_check.py brief.md
-    python3 brief_check.py brief.md --minimal          (only the five claim fields are required)
+    python3 brief_check.py brief.md --minimal          (claim fields, author claims and evidence table)
     python3 brief_check.py brief.md --tex main.tex [supplement.tex ...]
 
 Reports:
@@ -130,6 +130,24 @@ def check(text, minimal=False, tex=None):
             elif word.group(0) != "ready":
                 add("N", f"hole: evidence row {k} ({column(row, 'statement')[:60]}) is {status}")
 
+    claims = table(text, "Author claims")
+    if not claims:
+        add("W", "the table of author claims is missing or empty: ask the authors what they conclude, in three to five sentences")
+    else:
+        if len(claims) > 5:
+            add("N", f"{len(claims)} author claims: more than five are hard to remember; merge or cut")
+        for k, row in enumerate(claims, 1):
+            said = column(row, "claim")
+            if EMPTY.match(said):
+                add("W", f"author claim {k} is not filled in")
+                continue
+            if EMPTY.match(column(row, "carried")):
+                add("W", f"author claim {k} ({said[:60]}) names no result that carries it")
+            if column(row, "strength").lower() not in STRENGTH:
+                add("W", f"author claim {k} ({said[:60]}): strength must be one of " + ", ".join(STRENGTH))
+            if "[proposed]" in said.lower():
+                add("N", f"author claim {k} is marked [proposed]: the authors have not confirmed it")
+
     if not minimal:
         question = fields(text, QUESTION)
         for name in QUESTION:
@@ -139,23 +157,6 @@ def check(text, minimal=False, tex=None):
         for name in RECORD:
             if name not in record or EMPTY.match(record[name]):
                 add("W", f"Record: \"{name}\" is not filled in (write \"none\" if there is none)")
-        claims = table(text, "Author claims")
-        if not claims:
-            add("W", "the table of author claims is missing or empty: ask the authors what they conclude, in three to five sentences")
-        else:
-            if len(claims) > 5:
-                add("N", f"{len(claims)} author claims: more than five are hard to remember; merge or cut")
-            for k, row in enumerate(claims, 1):
-                said = column(row, "claim")
-                if EMPTY.match(said):
-                    add("W", f"author claim {k} is not filled in")
-                    continue
-                if EMPTY.match(column(row, "carried")):
-                    add("W", f"author claim {k} ({said[:60]}) names no result that carries it")
-                if column(row, "strength").lower() not in STRENGTH:
-                    add("W", f"author claim {k} ({said[:60]}): strength must be one of " + ", ".join(STRENGTH))
-                if "[proposed]" in said.lower():
-                    add("N", f"author claim {k} is marked [proposed]: the authors have not confirmed it")
         numbers = table(text, "Key numbers")
         if numbers is None or not numbers:
             add("W", "the table of key numbers is missing or empty")
@@ -194,7 +195,7 @@ def main():
         pass
     ap = argparse.ArgumentParser(description="Check brief.md.")
     ap.add_argument("brief")
-    ap.add_argument("--minimal", action="store_true", help="require only the five claim fields and the evidence table")
+    ap.add_argument("--minimal", action="store_true", help="require only the five claim fields, the author claims and the evidence table")
     ap.add_argument("--tex", nargs="+", help="manuscript sources: list key numbers that do not occur in them")
     opts = ap.parse_args()
     try:

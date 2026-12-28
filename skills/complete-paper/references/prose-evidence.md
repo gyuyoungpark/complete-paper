@@ -23,7 +23,7 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 ## What was measured here (2026-11-23)
 
 - `scripts/prose_lint.py`: 10 planted-fault cases pass (`evals/text/cases.py`), among them a paragraph on which every category fires and three comparisons of an edit.
-- The example manuscript of `examples/supplement/`: 44 sentences, mean 14.9 words, none over 30, no hit in any category (remeasured 2026-12-28, after a sentence that says what the agreement means was added).
+- The example manuscript of `examples/supplement/`: 42 sentences, mean 16.7 words, none over 30, no hit in any category (remeasured 2026-12-28, after its results paragraphs were rewritten for ground rules 13, 15 and 17).
 - Two manuscripts from arXiv (cond-mat.mes-hall, 2026):
 
 | | Sentences | Mean words | Over 30 words | Most frequent categories |
@@ -33,6 +33,7 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 
   - A true finding on the first: a doubled word ("are are"). A false one, since removed: "10 10" from a product of numbers counted as a doubled word. Author and affiliation lines were counted as sentences until the text before the first heading was left out.
   - Few hits of "inflated" or "hype" (two and three in 7777 words): for these two papers the lint was mostly a check of sentence length.
+- The `links` check of `audit_tex.py` (2026-12-28), tried on one draft. It flagged six paragraphs, and all six were among the nine places that a reading marked. It missed three, where a word such as "same" or "its" counted as a link although the thought jumped. After the edit one paragraph was still flagged. The word lists were written while working on that draft, so this is no independent test.
 - The lint has not been run on text known to be drafted by a language model, so nothing is measured about how well the lists catch it.
 
 ## Cautions
@@ -46,6 +47,7 @@ Checked 2026-11-23. Verify each entry against the current page before citing it 
 - The premise of the part: machine tone is a symptom, and the repair is to ask what the sentence claims.
 - The edit guard: an edit for style changes no number, citation, label, formula or strength of claim, checked by `prose_lint.py --compare`.
 - The limit of 40 words per sentence in the body, and "most under 25". The limit of 30 for the abstract and the conclusion comes from those parts.
+- Naming the relation of each sentence to the one before, and rewriting the neighbours of an inserted sentence. "Old before new" comes from Gopen and Swan; the pair-by-pair reading is this skill's own. The `links` check calls a pair linked when the later sentence opens, within ten words, with a word of relation or reference, a content word or symbol of the sentence before, or a purpose ("To test ..."), and it lists a paragraph when at least two pairs and a third of them are loose.
 - Abbreviations kept only when used at least three times. APS asks only that an acronym used once be spelled out; three is this skill's threshold.
 - The list of usages common in drafts by writers of English as a second language. It is a list of this skill's author's experience, not the result of a corpus study.
 - "Change the fewest words that fix the problem", and leaving a correct sentence in the author's manner alone.

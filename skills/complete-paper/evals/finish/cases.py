@@ -80,7 +80,7 @@ case("audit: the example manuscript", "audit.py", ["main.tex", "--supp", "supple
 case("audit: a clean manuscript", "audit.py", ["main.tex"] + REQ, {"main.tex": CLEAN},
      expect=["Nothing blocks submission", "| abstract, words |", "| references | 2 |"], absent=["FAIL", "**Errors**"], status=0)
 case("audit: a number only in the abstract", "audit.py", ["main.tex"], {"main.tex": edit(CLEAN, ("reverses within 0.22 ns at a tilt", "reverses within 0.35 ns at a tilt"))},
-     expect=["Abstract: quotes 0.35, which the rest of the text does not contain"], status=0)
+     expect=["Abstract: quotes 0.35, which the rest of the text does not contain"], status=1)
 case("audit: limits", "audit.py", ["main.tex", "--abstract-chars", "100", "--display-max", "1", "--title-chars", "20", "--refs-max", "1", "--words", "50", "--abstract-words", "10"],
      {"main.tex": CLEAN},
      expect=["abstract, characters:", "over the limit of 100", "figures and tables: 2, over the limit of 1", "title, characters: 55, over the limit of 20",

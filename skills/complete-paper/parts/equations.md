@@ -48,7 +48,7 @@ If the chain has more than about five displayed steps, the main text keeps the s
 - **Number every displayed equation that is cited anywhere**, and by default every displayed equation in the main text, so that co-authors, referees and later papers can point to any of them. Follow the venue's style; a common one is (1), (2) in the body, (1a) and (1b) for a group, (A1) in an appendix and (S1) in supplementary material.
 - **Never type an equation number.** Use a label and a reference (`\label{eq:dispersion}` with `\eqref{eq:dispersion}`; cross-reference fields in a word processor). Name labels by content, not by number, so that they survive reordering.
 - **Cite in the venue's form**, the same way everywhere: for example "Eq. (3)", "Eqs. (3) and (4)", "Eqs. (3)-(5)", and "Equation (3)" at the start of a sentence.
-- **Cite after the equation has appeared.** The exception is an explicit pointer to an appendix or the supplement.
+- **Cite after the equation has appeared.** The exceptions are an explicit pointer to an appendix or the supplement, and a section's opening paragraph that names the result derived further down (ground rule 12).
 - **Captions, tables and the supplement cite the same numbers.** A caption that needs a formula refers to it by number instead of repeating it in different notation. References from the main text to the supplement say so: "Eq. (S3) of the Supplemental Material".
 - **No loose ends.** Every reference resolves; no label is defined twice; every numbered equation in the main text is either cited or a step of the chain.
 - After any reordering, recompile twice and run `python scripts/eq_refs.py main.tex supplement.tex`. It lists unresolved references, duplicate labels, displayed equations without a label, labels never cited, and equation numbers typed by hand.
@@ -66,7 +66,7 @@ Correctness of the mathematics first, then the venue's numbering and citation st
 5. **Sentences**: every displayed equation is punctuated and read as part of its sentence.
 6. **Meaning**: each result equation is followed by what it says physically.
 7. **Numbering**: the venue's style; every cited equation numbered; no number typed by hand.
-8. **References**: all resolve; none points forward except to an appendix or the supplement; captions and supplement use the same numbers; the citation form is uniform.
+8. **References**: all resolve; none points forward except as Step 3 allows; captions and supplement use the same numbers; the citation form is uniform.
 9. **Units**: equations are in the declared unit system; numerical-value equations say their units.
 
 ## Report

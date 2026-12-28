@@ -22,7 +22,7 @@ Read before writing:
 2. `outline.md`: the central claim, the claim chain, and the one-sentence plan for each introduction paragraph.
 3. `venue.md`: who the readers are and what the editors select for; the length allowed for the introduction; whether it carries a heading; whether the first paragraph doubles as the abstract.
 4. `notation.md`: terms, abbreviations and symbols.
-5. The sources: the user's bibliography file, reference list and any papers supplied. These are the only works that may be cited without a further check (see Step 3).
+5. The sources: the user's bibliography file, reference list and any papers supplied. A sentence about one of them is written after reading it (see Step 3).
 6. The Results and Discussion drafts, if they exist.
 
 Write the introduction after Results, Discussion and Conclusion, and before the abstract and title. Only then is it known exactly what has to be introduced.
@@ -49,7 +49,7 @@ A gap is one of: something unknown; an obstacle or limitation of existing method
 | 5 | This work | Says what the paper does and what it finds | "Here we show ..." / "In this work we ..." |
 
 - **Broad interest.** Open one level above the paper's topic, not at the top of science. Test: if the first sentence could open hundreds of other papers, it is too broad. Name the actual reason the topic matters (what it enables, what it limits). "X has attracted considerable attention" names nothing.
-- **Specific interest.** Give only the background a reader needs in order to see the gap. Each paragraph is more specific than the one before. Report what was found, not who did what in which year. Everything else that is merely related belongs in the Discussion or nowhere.
+- **Specific interest.** Give only the background a reader needs in order to see the gap. Each paragraph is more specific than the one before. Report what was found, not who did what in which year, and say how each finding leads to the next. A paragraph whose subject changes with every citation reads as a reading list. Everything else that is merely related belongs in the Discussion or nowhere.
 - **Gap.** One gap, stated precisely, with citations showing where existing work stops. Prefer a positive statement of what is covered and where it ends ("Existing treatments assume a single scalar exchange constant [refs]") to an absolute negative ("has never been studied"), which one overlooked paper refutes. Frame the gap as the need itself ("Dense memory calls for X [refs]"), not as what nobody has done.
 - **Importance.** Say what meeting the need makes possible: what can then be done, predicted or decided. Tie it to what this venue's editors select for, as recorded in `venue.md`, but do not inflate the claim to meet a venue's taste.
 - **This work.** State the approach and the principal finding, with the system and the kind of evidence, in one or two sentences. The verb matches the evidence (experiment: show, observe, measure; simulation: show by simulation, predict; theory: derive, predict; method: introduce, present). Use less context and somewhat more detail than the abstract. Where the preview covers several results, follow the order of the claim chain.
@@ -72,7 +72,7 @@ Length comes from `venue.md` and the budget in `outline.md`. With no rule, use t
 The introduction is where invented or misremembered references do the most damage, so the rules are strict.
 
 - **Every statement about the field, about earlier results, and about the gap carries a citation.** Move 1 may open without one; nothing after it may.
-- **Cite only what has been seen.** A work may be cited if it is in the user's bibliography or supplied papers, or if it was retrieved and its abstract or text was read in this session and supports the sentence. Never cite from memory. When a needed source is not in hand, write a visible placeholder, `[CITE: what is needed]`, and list it in the report.
+- **Cite only what has been read.** A work may be cited if its abstract or text was read in this session and supports the sentence, whether the user supplied it or a search found it. An entry in the user's bibliography does not show what the work says. Where such a work cannot be opened, keep a citation the authors placed, and list it as unread in the report. Never cite from memory. When a needed source is not in hand, write a visible placeholder, `[CITE: what is needed]`, and list it in the report.
 - **Check the gap.** A claim that something is unknown or unsolved needs a literature check: search for the closest work, record the queries and the date, and cite what comes nearest. If no check was possible, flag the gap as unverified.
 - **Cite the closest and the competing work**, including papers that partly close the gap. State the difference as fact, without disparaging the earlier work. A referee will know those papers.
 - **Primary sources for specific results; a review for a broad statement.** Include the recent work that shows the gap is still open.

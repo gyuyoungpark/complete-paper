@@ -84,7 +84,7 @@ npx skills add gyuyoungpark/complete-paper
 ## 与其他 skill 的不同
 
 - **整篇论文只有一份 claim sheet。** `brief.md` 记录结果、研究体系、证据类型，以及论文没有展示的内容。标题、摘要、图注和结论都依据它来写，因此它们不会各说各话，也不会声称多于图所展示的内容。
-- **每条规则都注明来源。** 每个部分都有一个依据文件，区分期刊规定、已发表的研究、构建 skill 时实际测得的内容，以及本 skill 自己的选择。研究结论不一致时，文件会直接说明。本 skill 不承诺更多引用，也不承诺被接收。
+- **每条规则都注明来源。** 各部分背后的依据文件区分期刊规定、已发表的研究、构建 skill 时实际测得的内容，以及本 skill 自己的选择。研究结论不一致时，文件会直接说明。本 skill 不承诺更多引用，也不承诺被接收。
 - **规则可以运行。** 20 个脚本检查一切可以检查的内容：用 Crossref 和 arXiv 核对不存在的参考文献、渲染后图中重叠的标签、摘要里有而正文里没有的数字、没有被引用的补充图，以及在“润色”句子时改动了数字的编辑。200 多个植入缺陷的用例检验这些脚本。
 - **对 AI 的使用保持诚实。** prose 部分不是靠替换词语，而是追问每个句子究竟主张了什么，以此去除机器腔调；它不对任何 AI 检测器作出承诺。submit 部分会按期刊要求起草 AI 使用声明，由作者确认。
 
@@ -96,7 +96,7 @@ npx skills add gyuyoungpark/complete-paper
 2. **数据是最终的，空白绝不填补。** 不为迎合论点而改动任何数值。空白处保留醒目的 TODO 标记，直到作者亲自补上。
 3. **不自创术语。** 使用领域内已有的词语。只有当新事物确实需要新名称时才命名，并须经作者同意。
 
-适用于所有部分的规则都由此而来。论文为自己的结果立论，每项局限只在 Results 中陈述一次。每个结果之后都要写明它意味着什么；主张什么由作者决定，动词与证据的强度相符。本研究做的事用 "we" 加主动动词来写。段落先说目的，图、表、公式按论证顺序编号，正文中不用冒号和分号。每个数字都能追溯到它的来源。
+适用于所有部分的规则都由此而来。论文为自己的结果立论，每项局限只在 Results 中陈述一次。每个结果之后都要写明它意味着什么；主张什么由作者决定，动词与证据的强度相符。本研究做的事用 "we" 加主动动词来写。段落先说目的，每句话都要让人看出它如何承接上一句。图、表、公式按论证顺序编号，正文中不用冒号和分号。每个数字都能追溯到它的来源。
 
 ## 组成部分
 
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # 以下全部,在 skill 的副本上运行
 python skills/complete-paper/evals/figures/lint_cases.py      # 82 个用例(需要 matplotlib)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52 个用例
-python skills/complete-paper/evals/text/cases.py              # 41 个用例
+python skills/complete-paper/evals/text/cases.py              # 45 个用例
 python skills/complete-paper/evals/finish/cases.py            # 25 个用例
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # evals/ 中的 agent 级用例(见 evals/README.md)
 ```

@@ -40,7 +40,7 @@ Take the 3-4 queries written for the title, or write them now: what someone look
 | 1 | Background | Importance: why this system or problem matters | 1 | the system or phenomenon as the subject |
 | 2 | Gap | What is now needed, and why now | 1 | the need stated positively ("... calls for ...", "... needs ...") |
 | 3 | Resolution | The answer to the gap: what this paper shows or introduces | 1 | begins with "Here" |
-| 4 | Result | The headline finding and how strongly it supports the claim | 1-2 | the finding as the subject |
+| 4 | Result | The headline finding and how strongly it supports the claim | 1-3 | the finding as the subject |
 | 5 | Implications | Reach: what the result changes or enables | 1 | the result as the subject, or "These results ..." |
 
 - **Background.** Say why the topic matters in concrete terms: what it enables or what it limits. A sentence such as "X has attracted considerable attention" tells the reader nothing; cut it. No history of the field.
@@ -80,6 +80,7 @@ An abstract is read in fragments: search results show one or two sentences, retr
 - **Length.** No sentence over 30 words; aim for 25 or fewer. A sentence that needs more is carrying two functions: split it, or cut a claim.
 - **Clauses.** One main clause and at most one more (a "which", "when", "whereas" or "and" clause). The frame "Here we show that" does not count. A chain such as "..., so ..., whereas ..., whose ..." becomes separate sentences, or the weaker clause goes.
 - **Reference words.** Do not use "it", "they", "this", "these", "its", "their", "then", "such", "the former / latter" or "respectively" to point at something in another sentence. Repeat the noun instead: "this exchange" becomes "the intersublattice exchange". A pronoun whose noun is in the same sentence is fine. The one exception is "These results" opening the Implications sentence.
+- **Standing alone is not standing apart.** Link each sentence to the one before without pointing, by repeating the noun that carries the thought ("... adds a torque along the easy axis. The added torque ..."), or by putting a result and its reason, or two opposed results, into one sentence (ground rule 15 in `SKILL.md`).
 - **Series.** At most three items in a series, and one series per sentence.
 - **Test.** Read each sentence with the others covered. If a reader could not tell what it refers to, rewrite it.
 
@@ -121,7 +122,7 @@ For a regular article with no stricter cap, the target is about 150 words (rough
 
 | Version | Size | How the moves fit |
 |---|---|---|
-| Standard | 5-7 sentences; target about 150 words, ceiling 250 | one sentence per move, two for Result if needed |
+| Standard | 5-7 sentences; target about 150 words, ceiling 250 | one sentence per move, up to three for Result (the headline finding and at most two supporting ones) |
 | Short | a character cap, e.g. 600 characters including spaces; 3-4 sentences | 1 and 2 merged into one sentence; 3; 4; 5 only if it fits |
 | Summary paragraph | about 150-200 words, written for non-specialists | Background grows to two or three sentences of basic introduction; follow the journal's annotated example |
 
@@ -193,7 +194,7 @@ Propose only. Edit the manuscript when the user asks, and then update every copy
 
 > Antiferromagnets have attracted great attention in recent years due to their potential for next-generation spintronic devices. In this paper, we study the switching dynamics of noncollinear antiferromagnets using simulations. Moreover, we investigate the effect of various parameters such as current density, damping and temperature. Our novel results show that the switching is ultrafast and robust, which paves the way for future antiferromagnetic memory. However, this study is limited to a single-domain model.
 
-Fails: empty opener; activity verbs in place of a resolution; no specific system; "ultrafast" and "robust" without a number; class claimed, one model shown; "novel"; "paves the way"; a limitations sentence where a scope phrase belongs; "However" spent on something other than the gap.
+Fails: empty opener; activity verbs in place of a resolution; no specific system; "ultrafast" and "robust" without a number; class claimed, one model shown; "novel"; "paves the way"; a limitations sentence where a scope phrase belongs; no need that the work answers.
 
 **After (standard, six sentences)**
 

@@ -1,0 +1,35 @@
+% Test fixture for the links check of audit_tex.py and reverse_outline.py --links (ground rule 15).
+% Invented. Planted: a results paragraph and an abstract whose sentences stand side by side.
+% Not flagged: the same results with their relations stated; a paragraph linked by a symbol, by a
+% displayed equation and its reference, and by repeated words; a paragraph with a single jump.
+\documentclass{article}
+\begin{document}
+\begin{abstract}
+Tilted films switch without a field. Memory cells need short pulses. We simulate the reversal of a disc.
+\end{abstract}
+
+\section{Introduction}
+Smooth films of this alloy have been grown on three substrates.
+
+\section{Results}
+The threshold falls by 40\% at a tilt of 45 degrees. Damping delays the reversal by 0.05 ns. Sapphire
+substrates with a miscut have been \textbf{polished.} The generator delivers pulses of 0.3 ns.
+
+The threshold falls by 40\% at a tilt of 45 degrees, because the tilt adds a torque along the easy axis.
+This torque also shortens the reversal, whereas damping delays it by 0.05 ns. The shorter reversal fits
+into the pulses of the generator, which last 0.3 ns.
+
+To relate the tilt to the threshold, we balance the torques, which gives
+\begin{equation}
+J_c = J_0\cos\theta .
+\label{eq:jc}
+\end{equation}
+Equation~\eqref{eq:jc} has one free parameter. At small angles $J_0$ sets the threshold alone.
+A threshold of this size is within reach of a short pulse.
+
+The film is 1 nm thick. Its anisotropy is uniaxial. Sputtering leaves grains of 10 nm. These grains pin the wall.
+
+\begin{thebibliography}{1}
+\bibitem{a} A. Smith, J. Phys. 1, 1 (2020).
+\end{thebibliography}
+\end{document}

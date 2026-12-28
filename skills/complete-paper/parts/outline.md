@@ -38,7 +38,7 @@ One sentence that a reader could repeat a year later. It must match RESULT in `b
 Write the three to six statements that, taken together, establish the central claim.
 
 - **Declarative.** Each is a full statement of a finding ("Reversal time falls with tilt angle"), not a topic ("Dependence on tilt angle") and not an activity ("Measurement of reversal time").
-- **Necessary.** Remove the statement; if the central claim still stands, the statement belongs in the supplement or nowhere.
+- **Necessary.** Remove the statement; if the central claim still stands, the statement is not part of the paper. Its result goes to the supplement only if it supports another statement (`parts/supplement.md`).
 - **Ordered by logic, not by history.** The order in which the work was done is almost never the order in which it convinces. Put first what the reader needs first.
 - **One place per subject.** A subject treated in two separate places forces the reader to carry it across the gap.
 
@@ -73,7 +73,7 @@ Starting patterns by type of paper. These are a synthesis for orientation, not r
 | Theory or proposal | Orient (setup); Establish (analytic result against numerics); Generalize (parameter space); Generalize (experimental signature and conditions) |
 | Method, code or algorithm | Orient (pipeline); Establish (validation on a problem with a known answer); Benchmark (against baselines, scaling); Generalize with Limit (a new problem; where it fails) |
 | Device or application | Orient (structure and principle); Establish (key characteristic); Generalize (reliability, variation, scaling); Benchmark (state of the art) |
-| Machine learning or benchmark | Orient with Establish (first-page figure); Orient (method diagram); Establish (main result); Discriminate with Limit (ablations, failure cases) |
+| Machine learning or benchmark | Orient (first-page figure with the method); Establish (main result); Discriminate with Limit (ablations, failure cases) |
 
 ### Step 4. Fit the venue
 
@@ -108,9 +108,9 @@ Follow the structure the venue requires. Within it:
 - **Same order everywhere.** The preview at the end of the introduction, the Results, the Discussion and the Methods take up the statements in the order of the claim chain.
 - **Headings that state findings.** Where the venue allows subsection headings in Results, use the chain's statements in short form: "Reversal time falls with tilt angle", not "Tilt-angle dependence".
 - **One informal sentence per planned paragraph**, each with its role in the story:
-  - Introduction: the field-level context; the specific gap; a brief preview of the results that close it. In a letter the first paragraph already tells the central story and why it matters.
-  - Results: an opening paragraph on the overall approach; then, per statement, paragraphs that pose a question, present data and reasoning, and answer it. Each limitation is stated here once, where the evidence it qualifies is presented.
-  - Discussion: a first paragraph that summarizes the findings; strengths and relation to earlier work, framed by what this work adds; a close on what the paper changes. A conclusion that only repeats the results is dropped.
+  - Introduction: the field-level context; the need that has arisen; this work and the finding that meets it (`parts/intro.md`). In a letter these take three or four short paragraphs.
+  - Results: an opening paragraph on the overall approach; then, per statement, paragraphs that go from the purpose to the finding, its evidence and what it means (`parts/results.md`). Each limitation is stated here once, where the evidence it qualifies is presented.
+  - Discussion: a first paragraph that answers the question of the introduction, without a summary of the results; the interpretation against its main rival; the relation to earlier work, framed by what this work adds; what can be done next and what the paper changes (`parts/discussion.md`). A conclusion that only repeats the results is dropped.
   - Methods and supplement: what a specialist needs in order to check or reproduce the work. Technical detail that the science needs but the story does not goes here.
 - **Supplement plan.** List each supplementary item with the statement it supports. The main text must carry the evidence for every statement of the chain on its own. Plan the supplement no larger than the main text; `parts/supplement.md` sets the budgets.
 

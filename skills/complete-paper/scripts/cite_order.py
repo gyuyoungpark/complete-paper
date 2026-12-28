@@ -218,7 +218,7 @@ def check(lines):
         if OPENER.match(clean):
             openers.append((where(start + m.start()), re.sub(r"\s+", " ", clean)[:70]))
     for place, quote in openers:
-        add("N", place, f"the paragraph opens by pointing at a display item (\"{quote}...\"): lead with what it establishes")
+        add("N", place, f"the paragraph opens by pointing at a display item (\"{quote}...\"): open with the purpose, then the finding (fine for a schematic or set-up)")
     starts = [where(start + m.start()) for m in re.finditer(r"(?<=[.!?]\s)(?:Figs?\.|Eqs?\.|Tab\.|Refs?\.)(?=\s|~)", flow[start:end])]
     if starts:
         add("N", starts[0], f"{len(starts)} sentence(s) begin with an abbreviation (Fig., Eq., Ref.): many venues spell the word out at the start of a sentence"

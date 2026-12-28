@@ -33,7 +33,7 @@ Write it after the Results and before the Conclusion.
 
 | Situation | Form |
 |---|---|
-| Separate Discussion, then a Conclusion | All five moves here; the Conclusion takes the verdict in one paragraph (`parts/conclusion.md`) |
+| Separate Discussion, then a Conclusion | Moves 1 to 4 here, ending on the outlook; the Conclusion takes the verdict and the consequence in one paragraph (`parts/conclusion.md`) |
 | Discussion closes the paper (Nature-family journals) | The five moves; the last paragraph does the work of a conclusion |
 | Results and Discussion merged | Interpretation and comparison follow each result where they arise; Answer and Outlook still get their own paragraphs at the end |
 | A letter | One or two paragraphs before the closing one: the interpretation with its main alternative, the comparison that matters most, the outlook in a sentence or two |
@@ -49,8 +49,8 @@ Write it after the Results and before the Conclusion.
 | 5 | Consequence | Says what follows that could be tested, built or decided | one paragraph, or the Conclusion |
 
 - **Answer.** Start with the answer, in the terms of the gap sentence. Not a summary of the results: one finding, as the reply to one question. If the introduction asked "whether such a tilt makes the reversal deterministic, and at what cost in current", the first sentences say: it does, and the cost is this.
-- **Interpretation.** Give the mechanism or the reason, and tie each step to a result or an equation. Then name the explanation a sceptical reader would reach for first, and say which observation excludes it, or that none does. An interpretation with no rival considered has not been tested.
-- **The author claims are stated here.** Every claim in `brief.md` appears in the Answer, the Interpretation or the Consequence, in a sentence that says it is ours ("We conclude that ...", "We attribute ...", "This implies ..."). A discussion that describes what the relations do, and never says what we conclude from them, has left out its point (ground rule 17). A claim that is missing from `brief.md` is proposed to the authors and not written in silently.
+- **Interpretation.** Give the mechanism or the reason, and tie each step to a result or an equation. Then name the explanation a sceptical reader would reach for first, and say which observation excludes it. If none does, the Results have said so once, and the Discussion names the measurement or calculation that would decide between the two, as a next step (ground rule 10). An interpretation with no rival considered has not been tested.
+- **The author claims are stated here.** Every claim in `brief.md` appears in the Answer, the Interpretation or the Consequence, in a sentence that says it is ours ("We conclude that ...", "We attribute ...", "This agreement implies ..."). A discussion that describes what the relations do, and never says what we conclude from them, has left out its point (ground rule 17). A claim that is missing from `brief.md` is proposed to the authors and not written in silently.
 - **Comparison.** With the works named in PRIOR and any that a specialist would expect: what they found, what this work finds, in the same quantity and units. Agreement is stated with numbers. A disagreement is explained (different regime, sample, definition) or stated as open; it is not left out. Compare the approaches as well as the outcomes, by how they differ and never as a fault: "Unlike the field-assisted switching of Ref. [5], the reversal here needs no field" (ground rule 10).
 - **Outlook.** Start from NOT SHOWN, whose entries the Results have already stated once. Turn each one that matters into what can be done next and what it would add: "The same model can include domain walls, which would give the threshold of films that reverse by domain-wall motion." Never restate an entry as a shortcoming here ("domain walls were not simulated"). Scope words that belong to the claim ("in single-domain films") stay with the claim.
 - **Consequence.** A prediction with a measurable signature, a design rule, a decision that can now be made. It must not be understandable in full without the paper's result. Where a Conclusion follows, leave the consequence to it and end the Discussion on the outlook.
@@ -103,7 +103,7 @@ Accuracy first (the grade the evidence supports), then the venue's form, then th
 
 1. **Answer first**: the opening sentences answer the introduction's question, in its terms, and are not a summary of the results.
 2. **Interpretation traced**: each step points to a result or an equation, and each author claim of `brief.md` is stated.
-3. **Alternative considered**: the leading rival explanation is named, with what excludes it or the statement that it remains.
+3. **Alternative considered**: the leading rival explanation is named, with what excludes it or with what would decide between the two.
 4. **Comparison**: every work in PRIOR appears, with numbers in the same quantity, described by how it differs and never as a fault; a disagreement is explained or stated as open.
 5. **Outlook, not limits**: no limitation is restated; entries of NOT SHOWN appear only as next steps, each with what it would add.
 6. **Grades**: each interpretive sentence is shown, supported, suggested or speculative, and worded accordingly; at most one speculation.
@@ -137,7 +137,7 @@ Fails: results again; "clearly demonstrate" for a simulation; a consequence anyo
 
 After:
 
-> A tilt of the kagome plane replaces the in-plane field. The current alone selects the final state, at a threshold set by the tilt angle (Answer). The reason is geometric. For a tilted plane the damping-like torque has a component along the easy axis of the octupole, and the 1/sin θ dependence of Fig. 3 is the signature of that projection (shown). A field-like torque of the same symmetry would instead shift the threshold by an amount independent of θ, which the simulations exclude to within 4% (supported). Experiments on untilted films needed a field to switch [A], as Eq. (1) predicts, because the threshold diverges at θ = 0. The same equation predicts that the films of Ref. [C], grown with a tilt of 30°, switch at twice the current of the 90° limit (Comparison). The same model can include domain walls, which would give the threshold of films that reverse by domain-wall motion, and thermal fluctuations, which would carry the prediction to room temperature (Outlook).
+> A tilt of the kagome plane replaces the in-plane field. We conclude that the current alone selects the final state, at a threshold set by the tilt angle (Answer). The reason is geometric. For a tilted plane the damping-like torque has a component along the easy axis of the octupole, and the 1/sin θ dependence of Fig. 3 is the signature of that projection (shown). A field-like torque of the same symmetry would instead shift the threshold by an amount independent of θ, which the simulations exclude to within 4% (supported). Experiments on untilted films needed a field to switch [A], as Eq. (1) predicts, because the threshold diverges at θ = 0. The same equation predicts that the films of Ref. [C], grown with a tilt of 30°, switch at twice the current of the 90° limit (Comparison). The same model can include domain walls, which would give the threshold of films that reverse by domain-wall motion, and thermal fluctuations, which would carry the prediction to room temperature (Outlook).
 
 The words in parentheses mark the moves and the grades; they are taken out before the text is returned.
 
@@ -148,7 +148,7 @@ The words in parentheses mark the moves and the grades; they are taken out befor
 - **Conclusion** (`parts/conclusion.md`) takes the answer with its scope words, the consequence and the next step; it shares no sentence with this section.
 - **Bibliography** (`parts/bibliography.md`): every comparison is a citation with a checked claim.
 - **Brief**: a limit discovered while writing goes into NOT SHOWN first, and its one statement into the Results.
-- **Audit** (`parts/audit.md`) reruns checks 5, 7 and 8 on the finished manuscript.
+- **Audit** (`parts/audit.md`) rereads the finished manuscript for restated limits, repeated sentences and claims stronger than their evidence (checks 5, 7 and 8).
 
 ## Sources
 

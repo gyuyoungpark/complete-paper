@@ -7,6 +7,11 @@ complete-paper skill is evaluated: a paragraph whose first sentence serves no
 statement of the outline, or does not follow from its neighbour, is cut, moved
 or given a bridging sentence.
 
+With --links, every sentence is listed and "??" marks one that shows no link to
+the sentence before it. Name the relation of each pair (cause, consequence,
+contrast, detail, next step), whether it is marked or not. Where none can be
+named, join, reorder or cut.
+
 Marked for review (heuristics, not verdicts):
   ONE SENTENCE   a paragraph of one sentence, often dropped in without context
   POINTS BACK    a section opens with "This", "These", "It", "Such" ...: there
@@ -15,11 +20,13 @@ Marked for review (heuristics, not verdicts):
                  addition": the link to the previous paragraph is not said
 
 Standard library only. LaTeX sources; \\input and \\include are followed.
-Floats, displayed equations, the abstract and the bibliography are skipped.
+Floats, displayed equations and the bibliography are skipped, and so is the
+abstract unless --links is given.
 
 Usage:
   python reverse_outline.py main.tex
   python reverse_outline.py main.tex --width 140
+  python reverse_outline.py main.tex --links
 """
 
 import argparse
@@ -29,7 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_tex import (Doc, Regions, SENT_END_RE, blank_spans, command_arg_spans,  # noqa: E402
-                       env_spans, math_spans, prose, sections, subtract)
+                       env_spans, math_spans, prose, prose_with_stops, sections, sentence_pairs, subtract)
 
 HEADINGS = ["part", "chapter", "section", "subsection", "subsubsection", "paragraph"]
 POINTS_BACK = re.compile(r"^(?:This|These|That|Those|It|They|Such|Their|Its|Here,? this)\b")
@@ -67,7 +74,7 @@ def paragraphs(doc):
         ends = [e for e in SENT_END_RE.finditer(p, a, b)]
         first_end = ends[0].end() if ends else b
         n = max(1, len(ends) + (1 if not ends or p[ends[-1].end():b].strip() else 0))
-        out.append((a, readable(text[a:first_end]), n))
+        out.append((a, b, readable(text[a:first_end]), n))
     return out
 
 
@@ -78,7 +85,8 @@ def main():
         pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("main", help="main .tex file")
-    ap.add_argument("--width", type=int, default=160, help="cut each first sentence to this many characters")
+    ap.add_argument("--width", type=int, default=160, help="cut each sentence to this many characters")
+    ap.add_argument("--links", action="store_true", help="list every sentence and mark those that show no link to the one before")
     args = ap.parse_args()
     if not os.path.isfile(args.main):
         sys.exit("file not found: %s" % args.main)
@@ -86,7 +94,23 @@ def main():
     doc = Doc(args.main)
     secs = sections(doc.text)
     current, k, marked, total = None, 0, 0, 0
-    for off, first, n in paragraphs(doc):
+    stops = prose_with_stops(doc.text)
+    pairs = loose = 0
+    cut = lambda s: s if len(s) <= args.width else s[:args.width - 3] + "..."
+
+    def sentence_list(a, b):
+        found = sentence_pairs(doc.text, stops, a, b)
+        for _, s, e, linked in found:
+            print("       %s %s" % ("  " if linked else "??", cut(readable(doc.text[s:e]))))
+        return len(found), sum(not x[3] for x in found)
+
+    if args.links:
+        for a, b in Regions(doc.text).abstract:
+            found = sentence_pairs(doc.text, stops, a, b)
+            print("\n== (abstract) ==\n       " + "   " + cut(readable(doc.text[a:found[0][1] if found else b])))
+            x, y = sentence_list(a, b)
+            pairs, loose = pairs + x, loose + y
+    for off, end, first, n in paragraphs(doc):
         heading = ([h for s, h in secs if s <= off] or ["(before the first section)"])[-1]
         opens_section = heading != current
         if opens_section:
@@ -102,9 +126,13 @@ def main():
         if ADDITIVE.match(first):
             marks.append("ADDITIVE")
         marked += bool(marks)
-        line = first if len(first) <= args.width else first[:args.width - 3] + "..."
-        print("%3d. (%d) %s%s" % (k, n, line, "   <- " + ", ".join(marks) if marks else ""))
+        print("%3d. (%d) %s%s" % (k, n, cut(first), "   <- " + ", ".join(marks) if marks else ""))
+        if args.links:
+            x, y = sentence_list(off, end)
+            pairs, loose = pairs + x, loose + y
     print("\nparagraphs: %d   marked for review: %d   (n) = sentences in the paragraph" % (total, marked))
+    if args.links:
+        print("neighbouring sentences: %d pairs   ?? without a visible link: %d" % (pairs, loose))
 
 
 if __name__ == "__main__":

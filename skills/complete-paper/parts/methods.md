@@ -110,7 +110,7 @@ An item that does not apply stays in the checklist with "n/a" and the reason. A 
 ### Step 3. Write
 
 - **Order.** Subsections in the order in which the claim chain needs them; inside a subsection, the order in which things were done. Headings name what was done: "Thermal field", not "Details".
-- **Purpose first.** Each subsection opens with what the step is for, then what we did: "To model the switching, we integrate ..." (ground rule 13 in `SKILL.md`).
+- **Purpose first.** Each subsection opens with what the step is for, then what we did: "To model the switching, we integrated ..." (ground rule 13 in `SKILL.md`).
 - **Parameters in a table** when there are more than about six: symbol, meaning, value, unit, source. The symbols are those of `notation.md`; the table follows `parts/tables.md`.
 - **Tense and voice.** Past for what was done ("we relaxed the film for 1 ns"); present for what holds (the model, the equations, definitions). What we did takes "we" and an active verb, as in the rest of the paper (ground rule 11). Where the venue avoids the first person, follow the venue throughout.
 - **Published methods.** Cite the work, then state what was the same and what differed here. "As described previously" alone is not a method when one parameter changed.
@@ -201,7 +201,7 @@ After:
 - **Supplement** (`parts/supplement.md`) takes derivations, tests of convergence and calibration; the data package takes input files, scripts and raw output.
 - **Notation and tables** supply the symbols and the form of the parameter table.
 - **Bibliography** (`parts/bibliography.md`): software, data and parameter sources are cited there.
-- **Submit** (`parts/submit.md`) checks that the data and code availability statement and any disclosure of AI tools are in place. The authors word them from `intake.md`.
+- **Submit** (`parts/submit.md`) checks that the data and code availability statement and any disclosure of AI tools are in place. The authors word the availability statement from `intake.md`, and confirm the AI statement that submit drafts (ground rule 9).
 - **Audit** (`parts/audit.md`) reruns `methods_check.py` and compares the parameter values in text, tables and supplement.
 
 ## What this part cannot do

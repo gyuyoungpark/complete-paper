@@ -84,7 +84,7 @@ There is nothing to sign up for and no API key. The skill keeps its working file
 ## What is different
 
 - **One claim sheet for the whole paper.** `brief.md` records the result, the system, the kind of evidence and what the paper does not show. Title, abstract, captions and conclusion are all written from it, so they cannot claim different things, and none can claim more than the figures show.
-- **Every rule says where it comes from.** Each part has an evidence file that separates journal rules, published studies, what was measured while building the skill, and the skill's own choices. Where studies disagree, it says so. Nothing here promises more citations or an acceptance.
+- **Every rule says where it comes from.** Evidence files behind the parts separate journal rules, published studies, what was measured while building the skill, and the skill's own choices. Where studies disagree, it says so. Nothing here promises more citations or an acceptance.
 - **Rules that run.** Twenty scripts check what can be checked: phantom references against Crossref and arXiv, overlapping labels in a rendered figure, a number in the abstract that the body does not contain, a supplementary figure nobody cites, an edit that changed a number while "polishing" a sentence. Over 200 planted-fault cases test the scripts.
 - **Honest about AI.** The prose part removes machine tone by asking what each sentence claims, not by swapping words, and promises nothing about detectors. The submit part drafts the AI-use statement your venue requires, for you to confirm.
 
@@ -96,7 +96,7 @@ Three principles come before every rule (`skills/complete-paper/SKILL.md`):
 2. **The data are final, and nothing is filled in.** No value is changed to fit the message, and a blank stays a visible TODO marker until you fill it.
 3. **No invented terms.** The field's own words, and a new name only when a new thing needs one, with your agreement.
 
-The rules that hold in every part follow from them. The paper argues for its result, and each limitation is stated once, in the Results. Every result is followed by what it means, in claims that you decide and with a verb its evidence allows. What we did is written as "we" with an active verb. Paragraphs open with their purpose, figures, tables and equations are numbered in the order of the argument, and the running text has no colons or semicolons. Every number traces to its source.
+The rules that hold in every part follow from them. The paper argues for its result, and each limitation is stated once, in the Results. Every result is followed by what it means, in claims that you decide and with a verb its evidence allows. What we did is written as "we" with an active verb. Paragraphs open with their purpose, each sentence shows how it follows from the one before, figures, tables and equations are numbered in the order of the argument, and the running text has no colons or semicolons. Every number traces to its source.
 
 ## Parts
 
@@ -156,7 +156,7 @@ the edit changed protected content: restore it, or have the author confirm each 
 python -m unittest discover -s tests                          # all of the below, on a copy of the skill
 python skills/complete-paper/evals/figures/lint_cases.py      # 82 cases (needs matplotlib)
 python skills/complete-paper/evals/supplement/supp_cases.py   # 52 cases
-python skills/complete-paper/evals/text/cases.py              # 41 cases
+python skills/complete-paper/evals/text/cases.py              # 45 cases
 python skills/complete-paper/evals/finish/cases.py            # 25 cases
 claude plugin eval . --runs 1 --no-publish --judge-model sonnet   # agent-level cases in evals/ (see evals/README.md)
 ```

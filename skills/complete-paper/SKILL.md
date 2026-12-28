@@ -19,8 +19,8 @@ Three principles come before every rule in this skill. Principles 2 and 3 are ne
 
 The purpose of this skill is a paper that people find easy and pleasant to read. Every rule below serves that purpose.
 
-- **Write like a careful human author, not like a language model.** Keep machine tone to a minimum. Its marks are stock intensifiers and buzzwords ("crucial", "pivotal", "notably", "delve", "intricate", "leverage", "showcase", "underscore", "seamless", "comprehensive", "a testament to", "in the realm of"). Others are chains of "Furthermore", "Moreover" and "Additionally", triple lists by reflex, "not only ... but also" templates, a summary sentence closing every paragraph ("Overall, ..."), and sentences all of one length and shape.
-- **Prefer the concrete.** The plain word, the short sentence, the specific number with its meaning, the named system instead of a category.
+- **Write like a careful human author, not like a language model.** Keep machine tone to a minimum. Its marks are stock intensifiers and buzzwords ("crucial", "pivotal", "notably", "delve", "intricate", "leverage", "showcase", "underscore", "seamless", "comprehensive", "a testament to", "in the realm of"). Others are chains of "Furthermore", "Moreover" and "Additionally", triple lists by reflex, "not only ... but also" templates, a summary sentence closing every paragraph ("Overall, ..."), sentences all of one length and shape, and true facts set side by side with no word on how one leads to the next.
+- **Prefer the concrete.** The plain word, the sentence no longer than its thought, the specific number with its meaning, the named system instead of a category.
 - **Check.** `python scripts/audit_tex.py main.tex --checks tone` lists the common marks. `parts/prose.md` does the full pass.
 
 ### 2. The data are final, and nothing is filled in
@@ -47,13 +47,13 @@ The work is split into 20 parts. **Read only the part you are working on**: open
 2. **Claim no more than the brief shows.** Every claim traces to a line of `paper-state/brief.md`. Evidence words match the evidence: experiments are "observed" or "measured"; simulations and theory "predict" or "show in simulation". The "Not shown" list in the brief is a hard boundary.
 3. **The author decides.** Propose changes to claims; do not make them silently. Audit mode reports and never edits. The author is responsible for the content and its authorship; AI is never an author.
 4. **Venue rules win** over the house style in this skill, but never over accuracy. Every part reads its own line under "Directives" in `venue.md` before applying its defaults. Unknown venue rules are marked "unchecked", never guessed.
-5. **Abbreviations**: expand at first use, then use the short form. The abstract, the main text and the supplement each apply this rule on their own. Do not abbreviate a term used only once or twice.
+5. **Abbreviations**: expand at first use, then use the short form. The abstract, the main text and the supplement each apply this rule on their own. Do not abbreviate a term used only once or twice. The abstract is short, so there one later use is enough, or a term that readers search by (`parts/abstract.md`).
 6. **Numbers carry their meaning.** A number appears only if it matters to the result, and the sentence says why: against prior work, as a factor or difference, or against a physical threshold. No lists of numbers, no false precision.
 7. **No direct questions** in the body, abstract, title or captions. Turn them into statements or indirect questions ("whether the effect is intrinsic").
 8. **One notation.** Symbols, terms and units follow `paper-state/notation.md`. SI units unless the venue says otherwise; no mixed unit systems.
 9. **Disclose AI use.** This skill drafts text. Where the venue asks for it, draft an AI-use statement that reflects what was actually done, for the author to confirm; `parts/submit.md` checks that it is in place.
 10. **Write for the paper; state each limitation once.**
-   - Not neutral. Every part leads with the selling point: the central claim of `paper-state/outline.md` and what it adds beyond earlier work. Order, emphasis and the choice of comparisons serve that point: the strongest evidence comes first, and comparisons with earlier work show what this work adds.
+   - Not neutral. Every part serves the selling point, the central claim of `paper-state/outline.md` and what it adds beyond earlier work, and reaches it as early as the form of that part allows. The abstract and the introduction reach it after the need it answers. Order, emphasis and the choice of comparisons serve that point: the strongest evidence comes first, and comparisons with earlier work show what this work adds.
    - Advocacy works through selection, order and specifics. It never widens a claim (rule 2), never misstates earlier work, and never leans on evaluative adjectives ("novel", "remarkable", "unprecedented").
    - Earlier work is a contrast, never a fault. When the text cites another group's results, it says how this work differs from them ("Unlike the field-assisted switching of Ref. [5], the reversal here needs no field", "Smith et al. measured X in Y, and we extend it to Z"). It never calls their results wrong, poor, flawed or limited ("fails to", "suffers from", "incorrect", "a drawback of"). `python scripts/audit_tex.py main.tex --checks prior` lists such sentences.
    - Each limitation or weakness is stated once in the whole paper: in the Results, where the evidence it qualifies is presented, as a plain fact about that evidence. No other part restates it as a limitation. No limitations or caveat sentence in the title, abstract, introduction, discussion, conclusion, captions, supplement or cover letter.
@@ -74,12 +74,16 @@ The work is split into 20 parts. **Read only the part you are working on**: open
    - No reference to an equation that has not yet been displayed, except to an appendix or the supplement. One more exception: a section's opening paragraph may name the result the section derives further down, so that a reader can skip to it (`parts/supplement.md`). That pointer does not count as a first citation.
    - Check after every reordering: `python scripts/audit_tex.py main.tex --checks xrefs`.
 13. **Say why before what.** A paragraph or subsection that reports work opens with its purpose, then says what we did, then what it shows: "To validate the model, we compare it with ... The agreement shows ...", "To model the switching, we ...". The reader then knows why each step was taken and how its result serves the claim. This holds in the methods, results, discussion and supplement, together with rule 11.
-14. **Plain punctuation.** In the manuscript, captions included, no colons, semicolons or dashes that join clauses or lists in running text. Split the sentence, or join with "and", "because", "so" or "which".
+14. **Plain punctuation.** In the manuscript, captions included, no colons, semicolons or dashes that join clauses or lists in running text. Join the two halves with "because", "so", "whereas", "which" or "and" where one explains, follows from or opposes the other. Split them only where they are separate points, because a split drops the relation that the mark stood for.
    - Kept: the title form "Name: descriptor" where `parts/title.md` calls for it, ratios and times (1:2), punctuation inside equations and references, and forms the venue requires.
    - `python scripts/audit_tex.py main.tex --checks punct` lists the rest for review.
 15. **Every sentence and paragraph in context.** Each sentence follows from the one before. Each paragraph opens by linking to what came before or to the statement of the claim chain it serves. Nothing is dropped in without context.
    - Evaluate it with a reverse outline: `python scripts/reverse_outline.py main.tex` lists the first sentence of every paragraph, section by section. Read them in order. They should tell the argument, each following from the last.
    - For each paragraph, name the statement of `outline.md` it serves. A paragraph that serves none is cut or moved. A paragraph or sentence that does not follow from its neighbour gets a bridging sentence or moves.
+   - **Between sentences, name the relation first.** For each sentence, say how it follows from the one before: its cause, its consequence, a contrast, a detail, a condition or the next step. Then write it so that the reader sees that relation, with the word that states it ("because", "so", "whereas") or by opening on what the last sentence ended with. A list of true facts is not an argument. Where no relation can be named, join, reorder or cut.
+   - The relation comes from the paper. Where the material does not say why one fact leads to the next, ask the authors or leave a TODO marker. A connective that states no relation ("Furthermore", a "therefore" where nothing follows) is worse than none.
+   - **Rewrite around an insertion.** A sentence added later, for a reference, a definition or a referee, changes its neighbours. Rewrite the sentences before and after it, so that it does not stand alone.
+   - `python scripts/audit_tex.py main.tex --checks links` lists the paragraphs whose sentences show no link. `python scripts/reverse_outline.py main.tex --links` prints every sentence and marks the loose ones. Both see words and not logic, so read the unmarked sentences too.
    - No roadmap. The introduction does not end with the paper's structure ("The rest of this paper is organized as follows", "Section II describes ..."). It ends with this work and its finding.
    - Every part that writes text applies this rule to its own section; the prose and audit parts evaluate the whole manuscript.
 16. **Numbers agree everywhere.** Before handing over any part that states numbers, trace each number in the text, a caption or a table to its source: the data file, the plotting script, the table, or the Results sentence it repeats. The value, unit, rounding and sign are the same everywhere.
@@ -89,7 +93,7 @@ The work is split into 20 parts. **Read only the part you are working on**: open
 17. **Say what each result means.** A paper argues. When a paragraph stops at the number, the reader has to do the authors' work, and a referee sees a report without a claim.
    - **The authors decide the claims.** Before drafting, ask for three to five sentences that say what they conclude, in any language, and keep them under "Author claims" in `brief.md`. The agent may propose candidates, each marked `[proposed]` with the result that carries it. It never writes one into the manuscript as settled before the authors agree.
    - **From the result to our judgement.** Each paragraph that reports a result goes on to its cause or its meaning, and to what we conclude from it, with "we" or the result as the subject ("We attribute the delay to ...", "This agreement implies that ...").
-   - **The verb fits the evidence.** Show and demonstrate for what was calculated or measured directly. Attribute for a cause, once the other causes are excluded. Imply and indicate for what follows from the result by logic. Suggest for what rests on an assumption or on indirect evidence. The full table is in Step 4 of `parts/results.md`. Adding these verbs to sentences that claim nothing repairs nothing.
+   - **The verb fits the evidence.** Show for what was calculated or measured directly (the words by kind of evidence are in `parts/abstract.md`, where "demonstrate" belongs to experiments). Attribute for a cause, once the other causes are excluded. Imply and indicate for what follows from the result by logic. Suggest for what rests on an assumption or on indirect evidence. The table from observation to inference is in Step 4 of `parts/results.md`. Adding these verbs to sentences that claim nothing repairs nothing.
    - Where another explanation is possible, one sentence says why ours fits better.
    - An empty statement of importance ("has important implications") is not a claim. Where the basis is missing, leave `[TODO: claim needed: <question for the authors>]`.
    - **Keep the claims through every edit.** Removing machine tone, shortening and avoiding overclaim never delete or weaken a sentence that says what a result means. Work in this order: claims, draft, check of the claims, tone.
@@ -126,7 +130,7 @@ Dependencies:
 
 - Every part needs `brief.md`. Body parts (4 to 14) also need `venue.md`, `outline.md` and `notation.md`.
 - Within stage B, write in table order. Equations come first, because methods, results, captions and the supplement cite them by number. Captions follow figures and tables; results follow methods; discussion, conclusion, introduction, abstract and title follow results.
-- Stage C parts do not depend on the body text, except the supplement, which follows the body. Run them at any time.
+- Stage C parts follow the body, because the bibliography checks each citing sentence and the supplement takes what the main text leaves out. The literature search of the bibliography part can run at any time.
 - Stage D needs a complete draft. Audit runs after prose; submit runs after a clean audit.
 
 ## Modes
@@ -145,11 +149,11 @@ State lives in the user's project, in a folder named `paper-state/` next to the 
 |---|---|---|
 | `intake.md` | the authors, from [assets/intake.md](assets/intake.md) | every part that needs facts only the authors know: brief, venue, methods, bibliography, submit |
 | `brief.md` | brief (its Record section copied from `intake.md`) | every part |
-| `venue.md` | venue | every part that writes text, plus bibliography, submit |
-| `outline.md` | outline | figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title, supplement, audit |
+| `venue.md` | venue | every part that writes text, plus outline, figures, bibliography, audit, submit |
+| `outline.md` | outline | notation, equations, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title, bibliography, supplement, audit |
 | `notation.md` | notation | every part that writes text, plus figures, tables, audit |
 | `figstyle.md` | figures | figures, captions, supplement, audit |
-| `refcheck.md` | bibliography | bibliography, audit, submit |
+| `refcheck.md` | bibliography | bibliography, discussion, audit, submit |
 | `suppmap.md` | supplement | supplement, outline, methods, audit |
 | `repro.md` | methods | methods, audit, submit |
 | `audit.md` | audit | submit |
@@ -179,9 +183,9 @@ Facts that repeat from paper to paper are saved once and reused: the user's name
    - **One part** ("write the abstract", "check my references"): check the prerequisites below, then open only that part's file.
    - **Audit or preflight**: open `parts/audit.md`.
 4. Prerequisites for a single part:
-   - No `brief.md`: build a **minimal brief** first (headline result, evidence, what was not shown, figure list) by following `parts/brief.md` in its minimal form, then continue.
+   - No `brief.md`: build a **minimal brief** first (the five claim fields, the author claims and the evidence table) by following `parts/brief.md` in its minimal form, then continue.
    - No `venue.md`: run the venue part to fix the venue, article type and stage. If there is no venue and the user cannot be asked, write `venue.md` with every rule at the corresponding part's default and the status "no venue chosen"; every venue check then stays unchecked.
-   - No `outline.md` or `notation.md`: create them first only if the part depends on figure order (figures, captions, results, supplement) or on symbols (equations, methods, results); otherwise continue and note the gap.
+   - No `outline.md` or `notation.md`: create them first only if the part depends on figure order (captions, results, supplement, more than one figure) or on symbols (equations, methods, results); otherwise continue and note the gap.
    - A summary part whose source text does not exist yet: write from the brief, mark the part `provisional`, and say so.
 5. Before writing into a manuscript, ask where the text should go (an existing file and section, or a new file) unless that is obvious.
 
@@ -202,7 +206,7 @@ A part may open with a short statement of its purpose after the header line, and
 
 Twenty Python 3 scripts live in `scripts/` in this skill's directory, listed with what each checks in [scripts/README.md](scripts/README.md). Each part names the scripts it runs, with the command, so open the list only when you need a script that no part has named.
 
-- **Where to run.** Run every command from the user's project folder, where the manuscript and `paper-state/` are, and call the script by its path in this skill's directory: `python <skill-dir>/scripts/audit.py main.tex --brief paper-state/brief.md`. In the parts, `scripts/...` means that path, and every other path is relative to the project folder.
+- **Where to run.** Run every command from the user's project folder, where the manuscript and `paper-state/` are, and call the script by its path in this skill's directory: `python <skill-dir>/scripts/audit.py main.tex --brief paper-state/brief.md`. In the parts, `scripts/...` means that path. `parts/`, `references/`, `assets/` and `examples/` are in this skill's directory as well, and every other path is relative to the project folder.
 - Run a script with `--help` before its first use. The scripts find problems; you still read the flagged lines before reporting them.
 
 

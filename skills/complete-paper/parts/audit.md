@@ -63,10 +63,10 @@ python scripts/audit.py main.tex --supp supplement.tex --bib refs.bib \
 
 Take the limits and the required statements from `venue.md`. The script runs the checker of every part on the final files, adds the cross-checks below, and writes one report.
 
-| Part check | Script | What a failure means |
+| Part check | Script | What it reports |
 |---|---|---|
 | equations | `eq_refs.py` | an unresolved reference, a duplicate label, a number typed by hand |
-| citations | `cite_order.py` | a figure, table or panel that the text does not cite, or cites out of order |
+| citations | `cite_order.py` | a figure or table that the text does not cite; as warnings, a panel that is not cited and items cited out of order |
 | captions | `caption_check.py` | a caption over the venue's length |
 | tables | `table_check.py` | a table without caption |
 | supplement | `supp_check.py` | a callout in the abstract, an item cited nowhere, a callout to nothing |
@@ -75,15 +75,15 @@ Take the limits and the required statements from `venue.md`. The script runs the
 | abstract | `abstract_stats.py` | the abstract over the venue's cap |
 | duplication | `overlap_check.py` | a sentence of the conclusion shared with the abstract or the introduction; reported for review, it does not fail the audit |
 | figures | `fig_lint.py` | faults in any figure, and colours that change meaning between figures |
-| brief | `brief_check.py` | an unfinished claim sheet; key numbers that the text does not quote |
+| brief | `brief_check.py` | an unfinished claim sheet; as a note, key numbers that the text does not quote |
 | methods | `methods_check.py` | an item a repeater needs that the manuscript does not state |
-| house rules | `audit_tex.py` | limitation sentences outside the Results, passive voice and activity verbs for our own work, colons and semicolons in running text, the gap as an absence, machine tone, a roadmap, earlier work described as a fault, results without their meaning, equations cited before they are displayed (first principle 1, ground rules 7, 10 to 15 and 17); reported for review, it does not fail the audit |
+| house rules | `audit_tex.py` | limitation sentences outside the Results, passive voice and activity verbs for our own work, colons and semicolons in running text, the gap as an absence, machine tone, a roadmap, earlier work described as a fault, results without their meaning, sentences that show no link to the one before, equations cited before they are displayed (first principle 1, ground rules 7, 10 to 15 and 17); reported for review, it does not fail the audit |
 
 Cross-checks made by `audit.py` itself:
 
 - **Placeholders**: "??", TODO, "[CITE]", filler text, placeholder images, coloured or struck-out text, a statement left ending in an ellipsis ("publicly available via …"), "Fig. X" or "Table X".
 - **Compile log**: undefined references and citations, labels defined twice.
-- **Numbers**: a number in the abstract or the conclusion that the rest of the text does not contain.
+- **Numbers**: a number in the abstract or the conclusion that the rest of the text does not contain (an error for the abstract, a warning for the conclusion).
 - **Sentences**: more than 30 words in the abstract or the conclusion.
 - **Abbreviations**: defined in the abstract and not again in the text.
 - **Statements**: those named with `--require`; a data statement that offers data on request only.
@@ -98,7 +98,7 @@ Eleven passes, each with one question. Do them in this order; write one line per
 
 | Pass | Question | How |
 |---|---|---|
-| A. Claim | Do all parts state the same result? | Copy out the claim sentence of the title, the abstract, the end of the introduction, the start of the discussion and the conclusion. Set them beside RESULT. Same finding, same system, a verb no stronger than the evidence, nothing beyond NOT SHOWN |
+| A. Claim | Do all parts state the same result? | Copy out the claim sentence of the title, the abstract, the end of the introduction, the start of the discussion and the conclusion. Set them beside RESULT. Same finding, same system, a verb no stronger than the evidence, nothing beyond NOT SHOWN (discussion checks 7 and 8) |
 | B. Chain | Does the text establish what the outline planned? | Write one sentence per paragraph of the Results. Compare with the claim chain: every statement established, in order, no paragraph outside it (outline checks 5 to 8 and 11). Beside each sentence write the paragraph's result, our claim and the evidence for it. A paragraph with no claim is a finding, and its smallest fix is a claim that the result would carry, marked `[proposed]`. A claim stronger than its evidence is a finding too (ground rule 17) |
 | C. Numbers | Is every number the same everywhere? | Trace each number of the abstract and the conclusion to a sentence of the Results, a figure or table, and the key numbers of `brief.md`: value, rounding, unit. Trace each value in a table, a caption or the text to its data file or plotting script (ground rule 16). Where they differ, the data decide; report it, never edit a value (first principle 2) |
 | D. Display items | Does each figure and table do its work? | For each: it supports the statement it is cited for (first principle 2); the takeaway stated where it is first cited; the caption explains every element and symbol; units and terms agree with the text (caption checks 2, 3, 11, 12); colour, typeface, panel labels and order (figure checks 7, 9, 11, 13) |
@@ -107,8 +107,8 @@ Eleven passes, each with one question. Do them in this order; write one line per
 | G. Supplement | Does the main text stand alone? | Supplement checks 1, 4 to 8 and 12 |
 | H. Front and back matter | Are names and statements the same everywhere? | Byline, title and statements in the manuscript, on the supplement's title page, in the cover letter and in the form |
 | I. Venue | Would the venue's system and editor accept the form? | Structure, required sections, formats and limits of `venue.md`, re-verified on the venue's page |
-| J. Reading | Can it be read once? | The whole paper, start to end, as the target reader; mark every place that needed a second reading |
-| K. House rules | Does the paper keep the skill's rules of advocacy and form? | Read the lines of "house rules" one by one: each limitation once, in the Results; "we" and an active verb; purpose first; plain punctuation; the gap as a need; earlier work by its difference; no roadmap. Then read the first sentences that `reverse_outline.py` lists: they tell the argument, each from the last (ground rule 15) |
+| J. Reading | Can it be read once? | The whole paper, start to end, as the target reader; mark every place that needed a second reading, and every sentence whose relation to the one before you cannot name (`reverse_outline.py --links` marks candidates) |
+| K. House rules | Does the paper keep the skill's rules of advocacy and form? | Read the lines of "house rules" one by one: each limitation once, in the Results and not again in the Discussion (discussion check 5); "we" and an active verb; purpose first; plain punctuation; the gap as a need; earlier work by its difference; no roadmap. Then read the first sentences that `reverse_outline.py` lists: they tell the argument, each from the last (ground rule 15) |
 
 Passes A and C find the errors that readers notice first: most readers see only the title, the abstract and the conclusion, and they notice when the three disagree.
 

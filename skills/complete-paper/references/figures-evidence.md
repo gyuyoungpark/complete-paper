@@ -21,7 +21,7 @@ The two-column width of 178 mm used for APS in `fig_style.py` is the usual full 
 - **Elsevier.** AI tools may be used to create figures, images and artwork only in specific circumstances, which differ by category of image; for explanatory images the use is disclosed in the caption (tool, version, how it was used) and in the article's AI statement.
 - **APS.** The policy page states that AI can be used for data visualizations, with the authors responsible for verifying the accuracy of all AI-generated figures or graphics, and that substantive uses are disclosed with the tool's name and version, how it assisted, and how the authors directed and verified the output. A third-party summary reports that the Journals Style Guide does not allow images generated or modified by generative AI. Read both APS documents before submitting.
 
-Consequence for this skill: schematics are drawn by code or in a vector program, which every policy above allows, and the report flags AI assistance in writing figure code so that the declarations part can disclose it where the venue asks.
+Consequence for this skill: schematics are drawn by code or in a vector program, which every policy above allows, and the report flags AI assistance in writing figure code so that the submit part can disclose it where the venue asks.
 
 ## What perception studies found
 
