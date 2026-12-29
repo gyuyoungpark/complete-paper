@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-29
+
+### Fixed
+- `prose_lint.py` reported line numbers that were too small, by up to two lines for every figure and also after labels, spacing commands and citations over two lines. The text lost the line break that followed such a command. A sentence after a superscript citation (`.\cite{...}`) was placed on the line before. A blank line after such a command now ends the paragraph. The words the script finds are the same, and the other scripts were not affected.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added
