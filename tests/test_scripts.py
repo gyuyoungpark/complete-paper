@@ -730,6 +730,36 @@ class LetterLayout(unittest.TestCase):
         self.assertIn("lines.tex:9: begins \"It is worth noting that\"", out)
         self.assertIn("lines.tex:11: begins \"It is worth noting that\"", out)
 
+    def test_prose_lint_lines_after_removed_commands(self):
+        """Labels, graphics, citations over two lines and superscript citations must not shift the line numbers."""
+        import tempfile
+        bad = "The field must be high in every tilted film of the series."
+        tex = ("\\documentclass{article}\n\\begin{document}\n\\section{Results}\n\\label{sec:r}\n" + bad + "\n"        # line 5
+               "\\begin{figure}\n\\centering\n\\includegraphics[width=\\linewidth]{a.pdf}\n\\caption{One panel.}\n"
+               "\\label{fig:a}\n\\end{figure}\n" + bad + "\n"                                                          # line 12
+               "\\begin{equation}\na=b\n\\label{eq:a}\n\\end{equation}\n\\vspace{1em}\n\n" + bad + "\n"                 # line 19
+               "The films switch in the same way as before \\cite{a,\nb}.\n" + bad + "\n"                              # line 22
+               "The films switch in the same way as before.\\cite{a}\n" + bad + "\n\\end{document}\n")                # line 24
+        with tempfile.TemporaryDirectory() as d:
+            _, out = run_script("prose_lint.py", write(d, "marks.tex", tex), "--only", "uncommon", "--show", "0")
+        for n in (5, 12, 19, 22, 24):
+            self.assertEqual(tex.split("\n")[n - 1], bad)
+            self.assertIn(f"marks.tex:{n}: \"must\"", out)
+
+    def test_detex_keeps_every_line_break(self):
+        """On every LaTeX file of the tests and the example, and without cutting a paragraph at a label."""
+        import glob
+        import prose_lint
+        files = glob.glob(os.path.join(FIX, "**", "*.tex"), recursive=True)
+        files += glob.glob(os.path.join(os.path.dirname(SCRIPTS), "examples", "**", "*.tex"), recursive=True)
+        self.assertGreater(len(files), 10)
+        for path in files:
+            source = "\n".join(t for _, _, t in prose_lint.read_tex(path)).split("\\end{document}")[0]
+            plain = prose_lint.detex(source)
+            self.assertEqual(plain.count("\n") + plain.count(prose_lint.SOFT), source.count("\n"), path)
+        self.assertNotIn("\n\n", prose_lint.detex("One sentence.\n\\label{x}\nAnother sentence."))
+        self.assertRegex(prose_lint.detex("One paragraph.\n\\label{x}\n\nAnother one."), r"\n[ \t]*\n")
+
     def test_audit_counts_a_letter(self):
         """Without \\section, the text after the abstract is running text, not abstract."""
         proc = subprocess.run([sys.executable, os.path.join(SCRIPTS, "audit.py"), os.path.join(FIX, "flawed", "main.tex")],

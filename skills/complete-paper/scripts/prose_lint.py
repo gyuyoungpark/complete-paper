@@ -170,8 +170,22 @@ def keep_lines(match, token=" "):
     return token + "\n" * match.group(0).count("\n")
 
 
+SOFT = "\x0b"   # a line break of the source that ends no paragraph; whitespace to every pattern, counted by lint()
+
+
+def soft_lines(match, token=" "):
+    """keep_lines() for what stands inside a paragraph, such as a \\label on a line of its own.
+
+    A line break becomes SOFT, so that removing the command does not cut the paragraph in two. A blank line stays."""
+    s = match.group(0)
+    if re.search(r"\n[ \t]*\n", s):
+        return token + "".join(c for c in s if c in "\n" + SOFT)
+    return SOFT * (s.count("\n") + s.count(SOFT)) + token
+
+
 def detex(text):
-    """LaTeX source as readable text: mathematics, citations and references masked; line breaks kept."""
+    """LaTeX source as readable text: mathematics, citations and references masked; every line break kept, as \\n or SOFT."""
+    text = text.replace(SOFT, " ")
     a = text.find("\\begin{document}")
     if a >= 0:
         text = "\n" * text[:a].count("\n") + text[a + len("\\begin{document}"):]
@@ -182,20 +196,20 @@ def detex(text):
                       text, flags=re.S)
     text = re.sub(r"\$\$.*?\$\$|\\\[.*?\\\]", lambda m: keep_lines(m, " MATH "), text, flags=re.S)
     text = re.sub(r"(?<!\\)\$[^$]*\$", lambda m: keep_lines(m, "MATH"), text)
-    text = re.sub(r"\\(?:cite|citep|citet|citealp|onlinecite|parencite|textcite|footcite|autocite|supercite)\w*\*?\s*(?:\[[^\]]*\]\s*)*\{[^{}]*\}", " CITE", text)
-    text = re.sub(r"\(?\\(?:eqref|ref|cref|Cref|autoref|pageref)\*?\s*\{[^{}]*\}\)?", "REF", text)
+    text = re.sub(r"\\(?:cite|citep|citet|citealp|onlinecite|parencite|textcite|footcite|autocite|supercite)\w*\*?\s*(?:\[[^\]]*\]\s*)*\{[^{}]*\}", lambda m: soft_lines(m, " CITE"), text)
+    text = re.sub(r"\(?\\(?:eqref|ref|cref|Cref|autoref|pageref)\*?\s*\{[^{}]*\}\)?", lambda m: soft_lines(m, "REF"), text)
     text = re.sub(r"\\(?:label|includegraphics|bibliography|bibliographystyle|vspace|hspace|input|include|externaldocument|pagestyle|"
-                  r"setcounter|addtocounter|renewcommand|newcommand|usepackage)\*?\s*(?:\[[^\]]*\]\s*)*(?:\{[^{}]*\}\s*)+", " ", text)
+                  r"setcounter|addtocounter|renewcommand|newcommand|usepackage)\*?\s*(?:\[[^\]]*\]\s*)*(?:\{[^{}]*\}\s*)+", soft_lines, text)
     # Headings become marks that keep the line count, so that where() reports the right line after them.
     text = re.sub(r"\\(?:sub)*(?:section|paragraph)\*?\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}",
-                  lambda m: f"@@HEAD {' '.join(m.group(1).split())}@@" + "\n" * m.group(0).count("\n"), text)
+                  lambda m: f"@@HEAD {' '.join(m.group(1).split())}@@" + "".join(c for c in m.group(0) if c in "\n" + SOFT), text)
     text = re.sub(r"\\begin\{abstract\}", "@@HEAD Abstract@@", text)
     text = re.sub(r"\\end\{abstract\}", "@@HEAD (main text)@@", text)   # a letter without sections continues here
-    text = re.sub(r"\\(?:begin|end)\{[^{}]*\}(?:\[[^\]]*\])?(?:\{[^{}]*\})?", " ", text)
-    text = re.sub(r"\\(?:title|author|affiliation|address|email|date|thanks|maketitle|centering|noindent|item|caption)\*?(?:\[[^\]]*\])?", " ", text)
+    text = re.sub(r"\\(?:begin|end)\{[^{}]*\}(?:\[[^\]]*\])?(?:\{[^{}]*\})?", soft_lines, text)
+    text = re.sub(r"\\(?:title|author|affiliation|address|email|date|thanks|maketitle|centering|noindent|item|caption)\*?(?:\[[^\]]*\])?", soft_lines, text)
     text = text.replace("---", " \u2014 ").replace("--", "\u2013").replace("~", " ").replace("\\%", "%").replace("\\&", "&")
     text = re.sub(r"\\(?:,|;|:|!| |quad|qquad)", " ", text)
-    text = re.sub(r"\\[A-Za-z@]+\*?(?:\[[^\]]*\])?", "", text)
+    text = re.sub(r"\\[A-Za-z@]+\*?(?:\[[^\]]*\])?", lambda m: soft_lines(m, ""), text)
     text = re.sub(r"[{}]", "", text)
     return text.replace("``", "\"").replace("''", "\"")
 
@@ -221,11 +235,11 @@ def lint(lines, is_tex, opts):
     if is_tex:
         text = detex(raw)
     else:                                                # plain text or Markdown: headings kept, code left out
-        text = re.sub(r"```.*?```", lambda m: keep_lines(m), raw, flags=re.S)
+        text = re.sub(r"```.*?```", lambda m: keep_lines(m), raw.replace(SOFT, " "), flags=re.S)
         text = re.sub(r"`[^`\n]*`", "CODE", text)
-        text = re.sub(r"^#+\s*(.+)$", r"@@HEAD \1@@", text, flags=re.M)
+        text = re.sub(r"^#+[ \t]*(\S.*)$", r"@@HEAD \1@@", text, flags=re.M)
     offsets, pos = [], 0
-    for t in text.split("\n"):
+    for t in re.split(f"[\n{SOFT}]", text):
         offsets.append(pos)
         pos += len(t) + 1
 
@@ -268,7 +282,8 @@ def lint(lines, is_tex, opts):
             n = len([w for w in words(sent) if w not in ("MATH", "CITE", "REF")])
             if n < 3:
                 continue
-            at = where(p0 + s + (len(par[s:e]) - len(par[s:e].lstrip())))
+            # A superscript citation after a full stop belongs to the sentence before: start at the first word.
+            at = where(p0 + s + re.match(r"(?:\s*CITE\b)*\s*", par[s:e]).end())
             st["sent"].append(n)
             all_sent.append(n)
             if n > opts.max_words:
