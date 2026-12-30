@@ -214,10 +214,25 @@ def detex(text):
     return text.replace("``", "\"").replace("''", "\"")
 
 
+CITE_RUN = re.compile(r"(?:\s*CITE\b)+[)\]'\"]*")
+
+
+def closing_cites(par, stop):
+    """End of the citations that follow the full stop at par[:stop] and belong to the sentence it ends, or stop itself.
+
+    Superscript styles cite after the stop (".\\cite{a} The ..."). A citation set apart from the stop belongs to the
+    sentence before when a new sentence or nothing follows it, and opens the next one otherwise (". \\citet{a} showed ...")."""
+    run = CITE_RUN.match(par, stop)
+    if run and (re.match(SOFT + "* CITE", par[stop:]) or re.match(r"\s*$|\s+[A-Z]", par[run.end():])):
+        return run.end()
+    return stop
+
+
 def sentences(par):
+    """(start, end) of the sentences of a paragraph of detex(), each with the citations that follow its full stop."""
     masked = ABBREV_DOT.sub(lambda m: m.group(0)[:-1] + "\x00", par)
     masked = re.sub(r"(?<=\d)\.(?=\d)", "\x00", masked)
-    cuts = [m.end() for m in re.finditer(r"[.!?][)\]'\"]*(?=\s+[A-Z(\[\"])", masked)]
+    cuts = [closing_cites(masked, m.end()) for m in re.finditer(r"[.!?][)\]'\"]*(?=\s+[A-Z(\[\"])", masked)]
     out, start = [], 0
     for c in cuts + [len(par)]:
         if par[start:c].strip():
@@ -282,8 +297,7 @@ def lint(lines, is_tex, opts):
             n = len([w for w in words(sent) if w not in ("MATH", "CITE", "REF")])
             if n < 3:
                 continue
-            # A superscript citation after a full stop belongs to the sentence before: start at the first word.
-            at = where(p0 + s + re.match(r"(?:\s*CITE\b)*\s*", par[s:e]).end())
+            at = where(p0 + s + re.match(r"\s*", par[s:e]).end())
             st["sent"].append(n)
             all_sent.append(n)
             if n > opts.max_words:
@@ -383,9 +397,8 @@ def claim_sentences(text):
     body = re.sub(r"@@HEAD .*?@@", "\n\n", detex(re.sub(r"(?<!\\)%.*", "", text)))
     out = []
     for par in re.split(r"\n\s*\n", body):
-        par = " ".join(par.split())
         for a, b in sentences(par):
-            s = par[a:b].strip()
+            s = " ".join(par[a:b].split())
             if CLAIM_RE.search(s):
                 out.append((s, {w.lower() for w in words(CLAIM_RE.sub(" ", s)) if len(w) > 2} - STOP))
     return out

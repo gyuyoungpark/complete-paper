@@ -746,6 +746,24 @@ class LetterLayout(unittest.TestCase):
             self.assertEqual(tex.split("\n")[n - 1], bad)
             self.assertIn(f"marks.tex:{n}: \"must\"", out)
 
+    def test_prose_lint_citation_after_the_full_stop(self):
+        """A superscript citation counts for the sentence before it, and the next sentence is read from its first word."""
+        import tempfile
+        tex = ("\\documentclass{article}\n\\begin{document}\n\\section{Results}\n"
+               "Several studies have measured this effect in thin films.\\cite{a,b}\n"                       # 4: cited
+               "Recent works report the opposite sign in bulk crystals.\n"                                  # 5: not cited
+               "The values differ between the two groups of samples.\\cite{c,\nd}\\cite{e}\n"
+               "There are two reasons for this in the present films.\n"                                     # 8: opener
+               "Previous studies used a tilted field for the reversal. \\cite{f}\n"                         # 9: cited
+               "We use no field in any of the films of this series.\n"
+               "The sign changes with the thickness of the film.\n"
+               "\\citet{g} found that several groups obtain the same value.\n"                              # 12: cited
+               "Many authors attribute this to the interface.\\cite{h}\n\\end{document}\n")                 # 13: cited
+        with tempfile.TemporaryDirectory() as d:
+            _, out = run_script("prose_lint.py", write(d, "after.tex", tex), "--only", "vague", "opener", "--show", "0")
+        import re
+        self.assertEqual(re.findall(r"after\.tex:(\d+): (?:begins )?\"([^\"]*)\"", out), [("5", "Recent works"), ("8", "There are")])
+
     def test_detex_keeps_every_line_break(self):
         """On every LaTeX file of the tests and the example, and without cutting a paragraph at a label."""
         import glob
