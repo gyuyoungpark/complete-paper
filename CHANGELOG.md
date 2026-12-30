@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-30
+
+### Fixed
+- `prose_lint.py` credited a citation placed after the full stop, as superscript styles do (`.\cite{...}`), to the next sentence. "Several studies have measured this.\cite{a}" was reported as uncited, and an uncited "Recent works ..." after it was not reported. The checks on how a sentence begins missed the sentences after such a citation, and a paragraph that ended in one counted one sentence too many. The citation now belongs to the sentence before it, so a manuscript gives the same findings with its citations before or after the full stop. A sentence that opens with a citation (`\citet{a} showed`) keeps it.
+
 ## [0.3.1] - 2026-12-29
 
 ### Fixed
