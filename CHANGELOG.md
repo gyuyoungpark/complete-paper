@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-30
+
 ### Added
 - `references/vocabulary.md` has a section on wording that reviewers question, in eight groups with the usual replacement: claims stronger than the evidence, promotion, vague amounts, spoken language, opinion, addressing the reader, padding, and phrases carried over from another language. The words are not forbidden, and the prose part points to the list.
 
