@@ -1,6 +1,6 @@
 # Captions
 
-Stage B · Reads: the figures and tables, `outline.md`, `notation.md`, `venue.md`, the paragraph that first cites each figure · Writes: figure and table captions
+Stage 3 · Step 3.7 · Reads: the figures and tables, `outline.md`, `notation.md`, `venue.md`, the paragraph that first cites each figure · Writes: figure and table captions
 
 A caption gives the reader everything needed to read the figure and nothing about what to conclude from it. **The caption says what is shown; the main text says what it means.**
 

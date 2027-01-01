@@ -1,18 +1,19 @@
 # Equations
 
-Stage B · Reads: `notation.md`, `venue.md`, the derivation (notes, code or the existing draft) · Writes: the displayed equations of a section, with labels; new symbols go into `notation.md` first
+Stages 2 and 3 · Steps 2.3 (plan) and 3.1 (text) · Reads: the derivation (notes, code or the existing draft), `outline.md`, `venue.md`; for the text also `notation.md` · Writes: the chain of derivation, then the displayed equations of a section, with labels; new symbols go into `notation.md` first
 
 An equation in a paper has two jobs. It must be **followable**: a reader of the target venue can see where it comes from and what it says. And it must be **citable**: any sentence, caption, table or supplement section can point to it exactly, and the pointer stays correct when the paper is reordered.
 
 ## Modes
 
-- **Write**: turn derivation notes or results into the equations of a section.
+- **Write** (plan): step 2.3, before the notation is fixed. Step 1 only: the chain, one line per step, with the quantities it needs. `parts/notation.md` then gives each quantity its symbol.
+- **Write** (text): step 3.1. Turn the chain into the equations of a section (Steps 2 and 3).
 - **Revise**: keep the mathematics; fix order, definitions, layout and references.
 - **Audit**: report pass/fail per check and the smallest fix; change nothing.
 
 ## Inputs
 
-Read before writing:
+The plan needs item 3 and the claim chain of `outline.md`. The text needs all three.
 
 1. `notation.md`: only its symbols may be used. A new symbol is added to the table first (see `parts/notation.md`).
 2. `venue.md`: numbering style, the citation form ("Eq. (3)" or "(3)"), rules for appendices and supplementary material.

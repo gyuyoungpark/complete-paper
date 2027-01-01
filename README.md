@@ -85,7 +85,7 @@ There is nothing to sign up for and no API key. The skill keeps its working file
 
 - **One claim sheet for the whole paper.** `brief.md` records the result, the system, the kind of evidence and what the paper does not show. Title, abstract, captions and conclusion are all written from it, so they cannot claim different things, and none can claim more than the figures show.
 - **Every rule says where it comes from.** Evidence files behind the parts separate journal rules, published studies, what was measured while building the skill, and the skill's own choices. Where studies disagree, it says so. Nothing here promises more citations or an acceptance.
-- **Rules that run.** Twenty scripts check what can be checked: phantom references against Crossref and arXiv, overlapping labels in a rendered figure, a number in the abstract that the body does not contain, a supplementary figure nobody cites, an edit that changed a number while "polishing" a sentence. Over 200 planted-fault cases test the scripts.
+- **Rules that run.** Twenty-one scripts check what can be checked: phantom references against Crossref and arXiv, overlapping labels in a rendered figure, a number in the abstract that the body does not contain, a supplementary figure nobody cites, an edit that changed a number while "polishing" a sentence. Over 200 planted-fault cases test the scripts.
 - **Honest about AI.** The prose part removes machine tone by asking what each sentence claims, not by swapping words, and promises nothing about detectors. The submit part drafts the AI-use statement your venue requires, for you to confirm.
 
 ## Principles
@@ -102,18 +102,21 @@ The rules that hold in every part follow from them. The paper argues for its res
 
 The skill is one entry file plus 20 parts, read one at a time.
 
-| Stage | Parts |
-|---|---|
-| A. Foundation | brief, venue, outline, notation |
-| B. Body | equations, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title |
-| C. Front and back matter | bibliography, supplement |
-| D. Finish | prose, audit, submit |
+| Stage | Steps, in order | Done when |
+| --- | --- | --- |
+| 1. Claim | venue, bibliography (search), brief, missing evidence | the authors agree on the claims and the evidence for each exists |
+| 2. Structure | outline, supplement (allocation), equations (plan), notation | the order of the statements, the gap sentence and the symbols are fixed |
+| 3. Evidence | equations, figures (draft), tables, methods, results, figures (final), captions, supplement (text) | every number matches its source and every result has its meaning |
+| 4. Meaning | discussion, conclusion, intro, bibliography (check), abstract, title | the conclusion answers the gap and every citation supports its sentence |
+| 5. Wording | audit (content), prose, audit (form), submit | nothing blocking is left |
 
-The order is the order of writing: the parts that summarize (conclusion, introduction, abstract, title) come after the parts they summarize. `SKILL.md` has the full table with the state file and the script of each part.
+The order is the order of work. Five parts are done in two goes, the decision early and the text or the check later, so that each step needs only what earlier steps have settled. `SKILL.md` has the full table, the gate between each two stages, and what to follow up when something settled changes.
+
+A complete draft is then read and corrected in rounds, one question at a time: the claim, the evidence of each paragraph, the numbers, the figures, the symbols, the citations, and only then the order of paragraphs, the links between sentences and the words. Fresh readers find, the main session corrects with the smallest change, and a script keeps the place and measures how much of your text is new, so that the polish stops at the limit you set. The rounds are in `skills/complete-paper/references/rounds.md`. To let them run by themselves in Claude Code, ask `/loop Continue the reading rounds of complete-paper, one round at a time, and stop at the end of a group to ask me.`
 
 ## Scripts
 
-All live in `skills/complete-paper/scripts/`, listed in its `README.md`. The seventeen for text use only the standard library; the three for figures need matplotlib and numpy.
+All live in `skills/complete-paper/scripts/`, listed in its `README.md`. The eighteen for text use only the standard library; the three for figures need matplotlib and numpy.
 
 | Script | What it checks |
 |---|---|
@@ -126,6 +129,7 @@ All live in `skills/complete-paper/scripts/`, listed in its `README.md`. The sev
 | `abstract_stats.py`, `overlap_check.py` | the abstract against its caps; the conclusion against the abstract and introduction |
 | `prose_lint.py` | sentence profile, machine-tone patterns, rare words and missing reporting verbs, and the edit guard |
 | `audit_tex.py`, `reverse_outline.py` | the house rules (limitations outside the Results, voice, punctuation, the gap as a need, earlier work as a contrast, results without their meaning, numbering order) and the first sentence of every paragraph |
+| `rounds.py` | the place in the reading rounds, what each round changed, and the share of new words against your limit |
 | `audit.py` | everything above on the final files, plus cross-checks, in one report |
 | `submit_check.py` | missing and unused files, comments, line numbers, anonymity, arXiv rules; makes a clean copy |
 

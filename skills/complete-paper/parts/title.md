@@ -1,6 +1,6 @@
 # Title
 
-Stage B · Reads: `brief.md`, `venue.md`, `notation.md`, abstract, introduction, conclusion, main figure captions · Writes: the title (typeset and plain-text versions), the abstract patch
+Stage 4 · Step 4.6 · Reads: `brief.md`, `venue.md`, `notation.md`, abstract, introduction, conclusion, main figure captions · Writes: the title (typeset and plain-text versions), the abstract patch
 
 A good title is one specific claim written in standard terminology:
 
@@ -32,7 +32,7 @@ A title carries one claim: RESULT of the brief. If the manuscript reports severa
 
 ### Step 1. Write the search queries first
 
-If the abstract part already wrote search queries, start from those. Otherwise write 3-4 queries that someone looking for this result (not this paper) would type: a researcher in a search box, or an agent turning a question into keywords. These are the words the title must contain. Writing them first keeps the title from drifting into the authors' private vocabulary.
+If `refcheck.md` holds the search queries, which the abstract also used, start from those. Otherwise write 3-4 queries that someone looking for this result (not this paper) would type: a researcher in a search box, or an agent turning a question into keywords. These are the words the title must contain. Writing them first keeps the title from drifting into the authors' private vocabulary.
 
 Use the field's standard term for each concept. When two terms compete and you can search, check which one recent titles in the target venue use; otherwise flag the term as unverified.
 

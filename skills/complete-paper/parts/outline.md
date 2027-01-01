@@ -1,12 +1,12 @@
 # Outline
 
-Stage A · Reads: `brief.md`, `venue.md`, any existing draft, figures and notes · Writes: `paper-state/outline.md`
+Stage 2 · Step 2.1 · Reads: `brief.md`, `venue.md`, `refcheck.md` (closest earlier work), any existing draft, figures and notes · Writes: `paper-state/outline.md`
 
 An outline is the paper's argument laid out before any prose exists: one central claim, the few statements that establish it, the figure or table that supports each statement, and the order in which a reader meets them. It is a plan of evidence, not a list of section headings.
 
 The outline is where a paper is won or lost cheaply. Reordering six sentences takes minutes; reordering six finished sections takes days. So the rule of this part is: **agree on the claims and their evidence first, and write no paragraph until the outline passes its tests.**
 
-Order of work: claim sentences, then figure specifications, then the paragraph plan. Figures are specified here and drawn later; they are polished only after the Results draft exists, because panels move when the text is written.
+Order of work: claim sentences, then figure specifications, then the paragraph plan. Figures are specified here, drafted at step 3.2, and polished at step 3.6, after the Results draft exists, because panels move when the text is written.
 
 ## Modes
 
@@ -22,7 +22,7 @@ Read before planning:
 2. `venue.md`: article type, length limit and how it is counted, limits on display items, whether section headings are allowed, where Methods go.
 3. Any existing draft, figures and notes.
 
-Do not wait for the data to be complete. An outline made early shows which evidence is missing, and that list is one of its outputs.
+By now the brief's evidence map is closed (its Step 8). The order of the statements can still show that evidence is missing. Take such a hole back to the brief now, while it costs a line and not a rewritten section.
 
 ## Steps
 
@@ -32,6 +32,7 @@ One sentence that a reader could repeat a year later. It must match RESULT in `b
 
 - If the sentence needs "and" to join two findings, there are two papers or a missing link. A paper with two facets (a new method and a result obtained with it, say) is acceptable only when one sentence states the bridge between them.
 - Test: can the paper be described to a colleague in a few sentences? Write those sentences. If that is hard, the outline is not ready.
+- **Write the gap sentence beside it**: the one need that the central claim meets, from QUESTION and PRIOR of the brief, as a need that has arisen and not as an absence (ground rule 10). The introduction builds up to this sentence, the discussion and the conclusion answer it, and the abstract names the same gap. Fixed here, it lets the discussion be written before the introduction.
 
 ### Step 2. Build the claim chain
 
@@ -125,6 +126,7 @@ Venue: <journal, article type>   Limit: <value and counting method>
 
 ## Central claim
 <one sentence>
+Gap sentence: <the need this claim meets, in one sentence>
 Told in a few sentences: <three to five sentences>
 
 ## Claim chain
@@ -153,9 +155,9 @@ Truth first (no statement without evidence), then the venue's limits, then the l
 
 ## Checks
 
-1. **Central claim**: one sentence; matches `brief.md`; no second claim hidden behind "and"; a two-facet paper states its bridge.
+1. **Central claim**: one sentence; matches `brief.md`; no second claim hidden behind "and"; a two-facet paper states its bridge; the gap sentence names the one need that the claim meets.
 2. **Chain**: three to six declarative statements; each necessary; ordered by logic, not by the history of the work.
-3. **Evidence**: every statement has evidence and a status; nothing reaches beyond NOT SHOWN; holes are listed, not filled.
+3. **Evidence**: every statement has evidence and a status; nothing reaches beyond NOT SHOWN; holes are taken back to the brief, not filled.
 4. **Roles**: exactly one Establish, by the second display item and with the most space; the leading alternative explanation is addressed by a Discriminate item or in the text.
 5. **One message**: no item carries two unrelated statements; no statement is split across items.
 6. **Titles**: read in order, the display-item titles give the argument of the abstract.
@@ -170,7 +172,7 @@ Truth first (no statement without evidence), then the venue's limits, then the l
 
 Reply in the user's language. Keep it short:
 
-1. **Central claim** and the few-sentence telling.
+1. **Central claim**, the gap sentence and the few-sentence telling.
 2. **Claim chain** table.
 3. **Display items**: role, title and cost of each; what moved to the supplement and why.
 4. **Budget** against the limit.

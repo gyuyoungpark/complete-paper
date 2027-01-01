@@ -1,6 +1,6 @@
 # Submit
 
-Stage D · Reads: `audit.md`, `venue.md`, `intake.md`, `brief.md`, the audited manuscript · Writes: the submission package, the form entries, the cover letter, `paper-state/submission.md`
+Stage 5 · Step 5.4 · Reads: `audit.md`, `venue.md`, `intake.md`, `brief.md`, the audited manuscript · Writes: the submission package, the form entries, the cover letter, `paper-state/submission.md`
 
 Submission turns the audited manuscript into the files and the form entries that the venue asks for. Nothing about the science changes here; what can go wrong is the form, and a paper returned for its form loses days.
 

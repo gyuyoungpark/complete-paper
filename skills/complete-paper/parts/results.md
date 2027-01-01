@@ -1,6 +1,6 @@
 # Results
 
-Stage B · Reads: `brief.md`, `outline.md`, `notation.md`, `venue.md`, the figures, tables and captions, the methods draft · Writes: the results section
+Stage 3 · Step 3.5 · Reads: `brief.md`, `outline.md`, `notation.md`, `venue.md`, `suppmap.md`, the figures in draft, the tables, the methods draft · Writes: the results section
 
 The results present the evidence for each statement of the claim chain, in the chain's order. A reader should be able to follow them with the figures alone beside the text, and should never have to work out which point a paragraph is making.
 
@@ -23,12 +23,12 @@ Close to it is the report: the paragraph gives the finding and its number and st
 
 1. `outline.md`: the claim chain, the display items with their roles, and the paragraph plan. This part executes that plan; it does not make a new one.
 2. `brief.md`: RESULT, EVIDENCE, NOT SHOWN, the author claims, and the table of key numbers.
-3. The figures, tables and their captions as they now stand.
+3. The figures in draft, the tables, and the list of what their captions will define. `suppmap.md` says which evidence stands in the supplement.
 4. The methods draft: its definitions of the plotted quantities.
 5. `venue.md`: whether Results and Discussion are separate, whether subheadings are allowed and how long they may be, the citation forms.
 6. `notation.md`.
 
-Write the Results after the figures exist and before the Discussion, the Conclusion, the Introduction and the Abstract.
+Write the Results after the figures exist in draft. The figures are finished and the captions written after them, and the Discussion, the Conclusion, the Introduction and the Abstract follow.
 
 ## Steps
 

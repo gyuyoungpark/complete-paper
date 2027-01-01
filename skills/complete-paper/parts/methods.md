@@ -1,6 +1,6 @@
 # Methods
 
-Stage B · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, `suppmap.md`, the input files, scripts, logs and lab records · Writes: the methods section, `paper-state/repro.md`
+Stage 3 · Step 3.4 · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, `suppmap.md`, the input files, scripts, logs and lab records · Writes: the methods section, `paper-state/repro.md`
 
 The methods let a specialist repeat the work and judge whether its result can be trusted. They are read by few people, closely, and usually when something does not add up.
 
@@ -24,7 +24,7 @@ Their difficulty is that methods are written last, from memory, by the person wh
 3. `venue.md`: where methods go, their length, whether they take subheadings, figures or tables, and any reporting form.
 4. `notation.md`: the symbols of every parameter.
 5. The sources of truth: input files, scripts, configuration and log files, instrument settings, lab records. Open them; do not ask the user to recall values that a file holds.
-6. `suppmap.md`, if it exists: what has already been sent to the supplement and the data package.
+6. `suppmap.md`: what goes to the supplement and the data package (allocated at step 2.2).
 
 ## Steps
 

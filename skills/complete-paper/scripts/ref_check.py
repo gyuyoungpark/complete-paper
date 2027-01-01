@@ -824,13 +824,24 @@ def check_bibitem(b, args, pause, add):
     return "not found", "—", ""
 
 
+def ledger_head(path):
+    """(text above this script's tables in an existing ledger, whether the tables are there).
+    The search for the closest earlier work is written there by hand before the manuscript exists."""
+    if not os.path.exists(path):
+        return "# Reference check", False
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    cut = re.search(r"(?m)^(?:Written by ref_check\.py|## References\b)", text)
+    return (text[:cut.start()] if cut else text).strip() or "# Reference check", bool(cut)
+
+
 def write_ledger(path, entries, bibitems, cites, status, online, found):
     def cell(x):
         return str(x).replace("|", "\\|")
 
     def notes(key):
         return cell(short("; ".join(m for l, _, k, m in found if k == key and l in "EW"), 200))
-    rows = ["# Reference check", "",
+    rows = [ledger_head(path)[0], "",
             f"Written by ref_check.py on {date.today().isoformat()}; comparison with the record: "
             f"{'run' if online else 'not run'}.",
             "The script's columns state what it found, not that a reference is right. The rest is filled by hand.",
@@ -872,7 +883,7 @@ def main():
     ap.add_argument("--group", type=int, default=4, help="flag citations naming more than this many works (default 4)")
     ap.add_argument("--authors", nargs="*", default=[], help='manuscript authors as "Family, G." for the self-citation share')
     ap.add_argument("--ledger", help="write a Markdown ledger of references and citations to this file")
-    ap.add_argument("--force", action="store_true", help="overwrite an existing ledger")
+    ap.add_argument("--force", action="store_true", help="write the tables of an existing ledger anew; what stands above them is kept")
     args = ap.parse_args()
 
     global UA
@@ -997,8 +1008,8 @@ def main():
              + (" …" if len(only_grouped) > 15 else "") if only_grouped else ""))
 
     if args.ledger:
-        if os.path.exists(args.ledger) and not args.force:
-            print(f"\nledger not written: {args.ledger} exists (use --force to overwrite it)")
+        if ledger_head(args.ledger)[1] and not args.force:
+            print(f"\nledger not written: {args.ledger} exists and holds the tables (use --force to write them anew)")
         else:
             write_ledger(args.ledger, entries, bibitems, cites, status, args.online, found)
             print(f"\nledger written: {args.ledger}")

@@ -36,104 +36,112 @@ The purpose of this skill is a paper that people find easy and pleasant to read.
 - **Use the field's words.** Terms, technical words, names and abbreviations are the ones the field already uses, in their established meaning. Do not coin a word or phrase for something the field already names.
 - **A new name only when a new thing needs one.** When a new phenomenon or quantity must be named, choose the name the community would most likely adopt. It must collide with no existing concept, and it must be the most intuitive and the simplest to explain. Tell the user the proposed name, why it was chosen and the alternatives considered, and use it only once the user agrees.
 
-The work is split into 20 parts. **Read only the part you are working on**: open its file under `parts/`, follow it, and stop. Do not read all parts at once. Files under `references/` hold background and venue details; open one only when a part tells you to.
+The work is split into 20 parts, applied in five stages. **Open only the file of the step you are on**, follow it, and stop. Where the table of steps names certain steps of a file, read only those. Do not read ahead, because the rules of a later stage do not help an earlier one. Files under `references/` hold background and venue details; open one only when a part tells you to.
 
-## Ground rules (every part, every mode)
+## Ground rules
 
-1. **Never fabricate.** Do not write a number, result, figure, table entry, citation, DOI, author, affiliation, grant number or statement that is not in the user's material or in `paper-state/intake.md`. Never fill an intake field yourself, except by copying the user's own saved defaults (see "Saved defaults"). Where something is missing, leave a marker that contains the word `TODO` and says what is missing:
-   - LaTeX: `\textcolor{red}{\textbf{[TODO: what is missing]}}`
-   - Markdown: `> 🔴 **TODO**: what is missing`
-   - Other formats: `[TODO: what is missing]`, highlighted if the format allows.
-   - A citation not yet in hand, in any format: `[CITE: what is needed]`. Audit counts it as a TODO marker.
-   Placeholder symbols (`X.XX`, `??`) are allowed inside a marker. A specific number that looks real is not.
-2. **Claim no more than the brief shows.** Every claim traces to a line of `paper-state/brief.md`. Evidence words match the evidence. A simulation or numerical calculation is an experiment too, a computational one, so its results may be "demonstrated", "observed" and "measured" like those of a laboratory. The text names it as a simulation or calculation where the result is first stated, so that no reader takes it for a laboratory measurement. An analytical theory "derives" or "predicts". The "Not shown" list in the brief is a hard boundary.
-3. **The author decides.** Propose changes to claims; do not make them silently. Audit mode reports and never edits. The author is responsible for the content and its authorship; AI is never an author.
-4. **Venue rules win** over the house style in this skill, but never over accuracy. Every part reads its own line under "Directives" in `venue.md` before applying its defaults. Unknown venue rules are marked "unchecked", never guessed.
-5. **Abbreviations**: expand at first use, then use the short form. The abstract, the main text and the supplement each apply this rule on their own. Do not abbreviate a term used only once or twice. The abstract is short, so there one later use is enough, or a term that readers search by (`parts/abstract.md`).
-6. **Numbers carry their meaning.** A number appears only if it matters to the result, and the sentence says why: against prior work, as a factor or difference, or against a physical threshold. No lists of numbers, no false precision.
-7. **No direct questions** in the body, abstract, title or captions. Turn them into statements or indirect questions ("whether the effect is intrinsic").
-8. **One notation.** Symbols, terms and units follow `paper-state/notation.md`. SI units unless the venue says otherwise; no mixed unit systems.
-9. **Disclose AI use.** This skill drafts text. Where the venue asks for it, draft an AI-use statement that reflects what was actually done, for the author to confirm; `parts/submit.md` checks that it is in place.
-10. **Write for the paper; state each limitation once.**
-   - Not neutral. Every part serves the selling point, the central claim of `paper-state/outline.md` and what it adds beyond earlier work, and reaches it as early as the form of that part allows. The abstract and the introduction reach it after the need it answers. Order, emphasis and the choice of comparisons serve that point: the strongest evidence comes first, and comparisons with earlier work show what this work adds.
-   - Advocacy works through selection, order and specifics. It never widens a claim (rule 2), never misstates earlier work, and never leans on evaluative adjectives ("novel", "remarkable", "unprecedented").
-   - Earlier work is a contrast, never a fault. When the text cites another group's results, it says how this work differs from them ("Unlike the field-assisted switching of Ref. [5], the reversal here needs no field", "Smith et al. measured X in Y, and we extend it to Z"). It never calls their results wrong, poor, flawed or limited ("fails to", "suffers from", "incorrect", "a drawback of"). `python scripts/audit_tex.py main.tex --checks prior` lists such sentences.
-   - Each limitation or weakness is stated once in the whole paper: in the Results, where the evidence it qualifies is presented, as a plain fact about that evidence. No other part restates it as a limitation. No limitations or caveat sentence in the title, abstract, introduction, discussion, conclusion, captions, supplement or cover letter.
-   - Look forward, not back. Where the Discussion, or the conclusion's next step, goes beyond the present evidence, it says what can be done next, as an opportunity the work opens ("The same model can include thermal fluctuations, which would extend the prediction to room temperature"), never as a shortcoming ("thermal fluctuations were not included").
-   - Background and gap as a need. In the abstract and the introduction, the gap is a need that has arisen and that a concrete idea now makes possible to meet ("Dense memory built from Mn3Sn calls for switching without a bias field"), not an absence ("No study has ...", "has not been studied", "remains unknown"). Where earlier work reaches is shown with citations, as a fact.
-   - Scope words that make a claim exact ("in simulations", "in single-domain films") are part of the claim, not a limitation. They stay wherever the claim appears, so that no part claims more than the Results show.
-   - Methods and the supplement describe what the model or experiment includes as plain description, without calling it a shortcoming.
-   - If the venue requires a limitations section or statement elsewhere, ask the user. With their agreement the limitations move there, still once, and the Results do not repeat them.
-11. **Say what we did, in the first person.** What this study did is written with "we" as the subject and an active verb that names the action: "we implement", "we derive", "we simulate", "we measure", "we show".
-   - Not the passive that hides who did it ("simulations were performed", "it was found that", "a model is proposed").
-   - Not activity verbs that withhold the outcome ("we study", "we investigate", "we explore", "we examine").
-   - Once the action is credited, a finding may take the finding as its subject ("Reversal completes within 0.3 ns"). This also keeps a run of sentences opening with "We" from reading as a list (`parts/abstract.md`).
-   - Earlier work keeps its own authors as the actor ("Smith et al. measured ..."), so that the contrast with what we did stays visible.
-   - Captions describe what is shown and need no "we". If the venue avoids the first person, follow the venue ("Here, ... is shown", "This work shows").
-12. **Number in the order of the argument.** Figures, tables and equations are numbered in the order of their first citation in the text, and that order is the order of the argument. The supplement's items follow the same rule on their own.
-   - When the text cites Eq. (2) before Eq. (1), or Fig. 3 before Fig. 2, fix the argument first: move the paragraph so that the reader meets the items in the order the logic needs.
-   - If the argument is already in the right order, move the display instead, so that the item cited first becomes number 1 (LaTeX numbers follow position).
-   - No reference to an equation that has not yet been displayed, except to an appendix or the supplement. One more exception: a section's opening paragraph may name the result the section derives further down, so that a reader can skip to it (`parts/supplement.md`). That pointer does not count as a first citation.
-   - Check after every reordering: `python scripts/audit_tex.py main.tex --checks xrefs`.
-13. **Say why before what.** A paragraph or subsection that reports work opens with its purpose, then says what we did, then what it shows: "To validate the model, we compare it with ... The agreement shows ...", "To model the switching, we ...". The reader then knows why each step was taken and how its result serves the claim. This holds in the methods, results, discussion and supplement, together with rule 11.
-14. **Plain punctuation.** In the manuscript, captions included, no colons, semicolons or dashes that join clauses or lists in running text. Join the two halves with "because", "so", "whereas", "which" or "and" where one explains, follows from or opposes the other. Split them only where they are separate points, because a split drops the relation that the mark stood for.
-   - Kept: the title form "Name: descriptor" where `parts/title.md` calls for it, ratios and times (1:2), punctuation inside equations and references, and forms the venue requires.
-   - `python scripts/audit_tex.py main.tex --checks punct` lists the rest for review.
-15. **Every sentence and paragraph in context.** Each sentence follows from the one before. Each paragraph opens by linking to what came before or to the statement of the claim chain it serves. Nothing is dropped in without context.
-   - Evaluate it with a reverse outline: `python scripts/reverse_outline.py main.tex` lists the first sentence of every paragraph, section by section. Read them in order. They should tell the argument, each following from the last.
-   - For each paragraph, name the statement of `outline.md` it serves. A paragraph that serves none is cut or moved. A paragraph or sentence that does not follow from its neighbour gets a bridging sentence or moves.
-   - **Between sentences, name the relation first.** For each sentence, say how it follows from the one before: its cause, its consequence, a contrast, a detail, a condition or the next step. Then write it so that the reader sees that relation, with the word that states it ("because", "so", "whereas") or by opening on what the last sentence ended with. A list of true facts is not an argument. Where no relation can be named, join, reorder or cut.
-   - The relation comes from the paper. Where the material does not say why one fact leads to the next, ask the authors or leave a TODO marker. A connective that states no relation ("Furthermore", a "therefore" where nothing follows) is worse than none.
-   - **Rewrite around an insertion.** A sentence added later, for a reference, a definition or a referee, changes its neighbours. Rewrite the sentences before and after it, so that it does not stand alone.
-   - `python scripts/audit_tex.py main.tex --checks links` lists the paragraphs whose sentences show no link. `python scripts/reverse_outline.py main.tex --links` prints every sentence and marks the loose ones. Both see words and not logic, so read the unmarked sentences too.
-   - No roadmap. The introduction does not end with the paper's structure ("The rest of this paper is organized as follows", "Section II describes ..."). It ends with this work and its finding.
-   - Every part that writes text applies this rule to its own section; the prose and audit parts evaluate the whole manuscript.
-16. **Numbers agree everywhere.** Before handing over any part that states numbers, trace each number in the text, a caption or a table to its source: the data file, the plotting script, the table, or the Results sentence it repeats. The value, unit, rounding and sign are the same everywhere.
-   - When they disagree, the data decide. Correct the text to match the data, or ask the user which is right. Never edit the data to match the text (first principle 2).
-   - `python scripts/audit_tex.py main.tex --checks numbers` lists numbers in the abstract or the conclusion that appear nowhere else in the paper.
-   - The prose and audit parts repeat this for the whole manuscript, together with the check that each figure and table supports its statement.
-17. **Say what each result means.** A paper argues. When a paragraph stops at the number, the reader has to do the authors' work, and a referee sees a report without a claim.
-   - **The authors decide the claims.** Before drafting, ask for three to five sentences that say what they conclude, in any language, and keep them under "Author claims" in `brief.md`. The agent may propose candidates, each marked `[proposed]` with the result that carries it. It never writes one into the manuscript as settled before the authors agree.
-   - **From the result to our judgement.** Each paragraph that reports a result goes on to its cause or its meaning, and to what we conclude from it, with "we" or the result as the subject ("We attribute the delay to ...", "This agreement implies that ...").
-   - **The verb fits the evidence.** Show and demonstrate for what was calculated or measured directly (the words by kind of evidence are in `parts/abstract.md`). Attribute for a cause, once the other causes are excluded. Imply and indicate for what follows from the result by logic. Suggest for what rests on an assumption or on indirect evidence. The table from observation to inference is in Step 4 of `parts/results.md`. Adding these verbs to sentences that claim nothing repairs nothing.
-   - Where another explanation is possible, one sentence says why ours fits better.
-   - An empty statement of importance ("has important implications") is not a claim. Where the basis is missing, leave `[TODO: claim needed: <question for the authors>]`.
-   - **Keep the claims through every edit.** Removing machine tone, shortening and avoiding overclaim never delete or weaken a sentence that says what a result means. Work in this order: claims, draft, check of the claims, tone.
-   - `python scripts/audit_tex.py main.tex --checks claims` lists the paragraphs that report a result and never say what it means. `python scripts/prose_lint.py --compare before.tex after.tex` lists the claims that an edit lost.
+Rules 1 to 4, 8, 9 and 16 hold at every step, in every mode, and stand here in full. The others govern sentences and paragraphs. Their short forms below are enough to draft with. Their full text, with examples and the command that checks each, is in [references/writing-rules.md](references/writing-rules.md). Open it when a short form does not settle a case, and before the prose and audit parts. The parts cite every rule by its number.
 
-## Parts
+- **1. Never fabricate.** Do not write a number, result, figure, table entry, citation, DOI, author, affiliation, grant number or statement that is not in the user's material or in `paper-state/intake.md`. Never fill an intake field yourself, except by copying the user's own saved defaults (see "Saved defaults"). Where something is missing, leave a marker that contains the word `TODO` and says what is missing:
+  - LaTeX: `\textcolor{red}{\textbf{[TODO: what is missing]}}`
+  - Markdown: `> 🔴 **TODO**: what is missing`
+  - Other formats: `[TODO: what is missing]`, highlighted if the format allows.
+  - A citation not yet in hand, in any format: `[CITE: what is needed]`. Audit counts it as a TODO marker.
+  Placeholder symbols (`X.XX`, `??`) are allowed inside a marker. A specific number that looks real is not.
+- **2. Claim no more than the brief shows.** Every claim traces to a line of `paper-state/brief.md`. Evidence words match the evidence. A simulation or numerical calculation is an experiment too, a computational one, so its results may be "demonstrated", "observed" and "measured" like those of a laboratory. The text names it as a simulation or calculation where the result is first stated, so that no reader takes it for a laboratory measurement. An analytical theory "derives" or "predicts". The "Not shown" list in the brief is a hard boundary.
+- **3. The author decides.** Propose changes to claims; do not make them silently. Audit mode reports and never edits. The author is responsible for the content and its authorship; AI is never an author.
+- **4. Venue rules win** over the house style in this skill, but never over accuracy. Every part reads its own line under "Directives" in `venue.md` before applying its defaults. Unknown venue rules are marked "unchecked", never guessed.
+- **8. One notation.** Symbols, terms and units follow `paper-state/notation.md`. SI units unless the venue says otherwise; no mixed unit systems.
+- **9. Disclose AI use.** This skill drafts text. Where the venue asks for it, draft an AI-use statement that reflects what was actually done, for the author to confirm; `parts/submit.md` checks that it is in place.
+- **16. Numbers agree everywhere.** Before handing over any part that states numbers, trace each number in the text, a caption or a table to its source: the data file, the plotting script, the table, or the Results sentence it repeats. The value, unit, rounding and sign are the same everywhere.
+  - When they disagree, the data decide. Correct the text to match the data, or ask the user which is right. Never edit the data to match the text (first principle 2).
+  - `python scripts/audit_tex.py main.tex --checks numbers` lists numbers in the abstract or the conclusion that appear nowhere else in the paper.
+  - The prose and audit parts repeat this for the whole manuscript, together with the check that each figure and table supports its statement.
 
-The order is the order of writing, not the order in the printed paper. Summary parts (conclusion, introduction, abstract, title) come late because they summarize what is already written.
+| # | Short form for drafting | Checked at |
+|---|---|---|
+| 5 | Expand an abbreviation at its first use, separately in the abstract, the main text and the supplement. None for a term used only once or twice | gate 5 |
+| 6 | A number comes with its meaning: against earlier work, as a factor or a difference, or against a physical threshold. No lists of numbers | gates 3 and 4 |
+| 7 | No direct questions in the text, the title or a caption | gate 5 |
+| 10 | Write for the paper: the strongest evidence and what it adds come first. Each limitation stands once, in the Results, and the other parts look forward. The gap is a need, not an absence. Earlier work is a contrast, never a fault. Scope words stay with the claim | gates 3 and 4 |
+| 11 | "We" and an active verb for what this study did, and its authors for earlier work. A finding may be its own subject | gate 5 |
+| 12 | Figures, tables and equations are numbered in the order of first citation, which is the order of the argument | gate 3 |
+| 13 | A paragraph that reports work gives its purpose, then what we did, then what it shows | gates 3 and 4 |
+| 14 | No colons, semicolons or dashes that join clauses. Join with "because", "so", "whereas", "which" or "and" | gate 5 |
+| 15 | Each paragraph serves a statement of the claim chain, and each sentence shows how it follows from the one before. No roadmap paragraph | gates 3 and 4; sentences at gate 5 |
+| 17 | Every result goes on to what it means. The authors decide the claims, and the verb fits the evidence | gates 1, 3 and 4 |
 
-| # | Stage | Part | File | Produces |
-|---|---|---|---|---|
-| 0 | A Foundation | brief | `parts/brief.md` | `paper-state/brief.md`: the claim in five fields, what the authors conclude, its place among earlier work, key numbers with their sources, the evidence map, what was not shown |
-| 1 | A | venue | `parts/venue.md` | `paper-state/venue.md`: limits, section order, styles, required statements |
-| 2 | A | outline | `parts/outline.md` | `paper-state/outline.md`: central claim, claim chain, display-item specifications, budget, holes |
-| 3 | A | notation | `parts/notation.md` | `paper-state/notation.md`: symbols, typefaces, units |
-| 4 | B Body | equations | `parts/equations.md` | Derivation chain, displayed equations, labels and citations |
-| 5 | B | figures | `parts/figures.md` | Figures built at final size from one style table (one message, one colour per meaning), schematics drawn by code, checked by a lint |
-| 6 | B | tables | `parts/tables.md` | Lean tables of exact values in SI units, laid out for the comparison, explanation in the caption; small sets of values go to the text |
-| 7 | B | captions | `parts/captions.md` | Self-contained captions that say what is shown and leave its meaning to the text |
-| 8 | B | methods | `parts/methods.md` | Methods a specialist can repeat, every value from its source, checked against a list for the kind of work; `repro.md` |
-| 9 | B | results | `parts/results.md` | Results in the order of the claim chain, each paragraph from its purpose to its finding and what the finding means, numbers with uncertainty and a reference; the one place where each limitation is stated |
-| 10 | B | discussion | `parts/discussion.md` | The answer, its interpretation against the leading alternative, comparison with earlier work by how it differs, and an outlook on what the work opens next |
-| 11 | B | conclusion | `parts/conclusion.md` | Conclusion in four moves (answer with its scope words, basis, consequence, next step), sharing no sentence with the abstract or introduction |
-| 12 | B | intro | `parts/intro.md` | Introduction in five moves, from broad interest to this work, with a citation table and a gap check |
-| 13 | B | abstract | `parts/abstract.md` | Abstract |
-| 14 | B | title | `parts/title.md` | Title, typeset and plain-text |
-| 15 | C Front and back matter | bibliography | `parts/bibliography.md` | References that exist, match their record and support their sentence, with fair coverage, in venue style; `refcheck.md` |
-| 16 | C | supplement | `parts/supplement.md` | Each item sent to main text, supplement, data package or cut; a supplement no larger than the paper, reached by few, specific callouts, in the paper's style; `suppmap.md` |
-| 17 | D Finish | prose | `parts/prose.md` | Machine tone removed at its cause, readable sentences, with a check that no number, symbol, citation or claim changed |
-| 18 | D | audit | `parts/audit.md` | Whole-manuscript consistency report from every part's script, eleven reading passes and an independent reading, including every number traced to its source and every figure and table checked against its statement; `audit.md` |
-| 19 | D | submit | `parts/submit.md` | Review copy, clean source package, form entries, required statements, cover letter, preprint; `submission.md` |
+## Stages, steps and gates
 
-Dependencies:
+Taken whole, the parts depend on each other in a circle. The discussion answers the gap of the introduction, the methods depend on what goes to the supplement, and the bibliography can change any sentence that cites. So five parts are done in two goes, the decision early and the text or the check later: equations, figures, bibliography, supplement and audit. Each step then needs only what earlier steps have settled. The order is the order of work, not the order of the printed paper.
 
-- Every part needs `brief.md`. Body parts (4 to 14) also need `venue.md`, `outline.md` and `notation.md`.
-- Within stage B, write in table order. Equations come first, because methods, results, captions and the supplement cite them by number. Captions follow figures and tables; results follow methods; discussion, conclusion, introduction, abstract and title follow results.
-- Stage C parts follow the body, because the bibliography checks each citing sentence and the supplement takes what the main text leaves out. The literature search of the bibliography part can run at any time.
-- Stage D needs a complete draft. Audit runs after prose; submit runs after a clean audit.
+Stage 1 starts from one sentence by the user that says what the paper shows. Ask for it when the material does not hold it.
+
+| Step | Part | File, and what of it | Produces |
+|---|---|---|---|
+| **1** | **Claim** | | **what the paper says, with its evidence in hand** |
+| 1.1 | venue | `parts/venue.md` | `venue.md`: limits, section order, styles, required statements |
+| 1.2 | bibliography, search | `parts/bibliography.md`, "Before the text exists" only | `refcheck.md`: search queries, closest earlier works |
+| 1.3 | brief | `parts/brief.md`, Steps 1 to 7 | `brief.md`: claim, author claims, key numbers, evidence map, what was not shown |
+| 1.4 | brief, evidence | `parts/brief.md`, Step 8 | missing results obtained, or the hole accepted by the authors |
+| **2** | **Structure** | | **the order in which the paper says it** |
+| 2.1 | outline | `parts/outline.md` | `outline.md`: gap sentence, claim chain, display items, budget |
+| 2.2 | supplement, allocation | `parts/supplement.md`, Step 1 | `suppmap.md`: each item to main text, supplement, data package or cut |
+| 2.3 | equations, plan | `parts/equations.md`, Step 1 | the derivation chain, one line per step |
+| 2.4 | notation | `parts/notation.md` | `notation.md`: symbols, typefaces, units |
+| **3** | **Evidence** | | **what carries each statement** |
+| 3.1 | equations, text | `parts/equations.md`, Steps 2 and 3 | displayed equations, labels, citations |
+| 3.2 | figures, draft | `parts/figures.md`, Steps 1 to 8 | `figstyle.md`, plain drafts at final size |
+| 3.3 | tables | `parts/tables.md` | lean tables of exact values |
+| 3.4 | methods | `parts/methods.md` | methods a specialist can repeat; `repro.md` |
+| 3.5 | results | `parts/results.md` | findings in the order of the chain, each with its meaning; each limitation, once |
+| 3.6 | figures, final | `parts/figures.md`, Steps 9 to 11 | the panels that the Results use, polished and linted |
+| 3.7 | captions | `parts/captions.md` | captions that say what is shown |
+| 3.8 | supplement, text | `parts/supplement.md`, Steps 2 to 7 | the supplement and its callouts |
+| **4** | **Meaning** | | **what the evidence says, and to whom** |
+| 4.1 | discussion | `parts/discussion.md` | answer, interpretation, comparison, outlook |
+| 4.2 | conclusion | `parts/conclusion.md` | answer, basis, consequence, next step |
+| 4.3 | intro | `parts/intro.md` | introduction, from broad interest to this work |
+| 4.4 | bibliography, check | `parts/bibliography.md`, Steps 1 to 6 | references that exist and support their sentence; `refcheck.md` completed |
+| 4.5 | abstract | `parts/abstract.md` | abstract |
+| 4.6 | title | `parts/title.md`, in one sitting with 4.5 | title, and the terms it sends back to the abstract |
+| **5** | **Wording** | | **how it reads, and the package** |
+| 5.1 | audit, content | `parts/audit.md`, Step 1, passes A to G, Step 3 | `rounds.md`, `audit.md`: claims, numbers, items, symbols and references agree |
+| 5.2 | prose | `parts/prose.md` | readable sentences without machine tone, content unchanged |
+| 5.3 | audit, form | `parts/audit.md`, Step 1 again, passes H to K | `audit.md` completed: front matter, venue, one full reading, house rules |
+| 5.4 | submit | `parts/submit.md` | the package, form entries, cover letter; `submission.md` |
+
+### Steps 5.1 to 5.3 in rounds
+
+A complete draft is not checked against every rule in one reading. Read and correct it in rounds, as [references/rounds.md](references/rounds.md) says. Each round asks one question, from the claim down to the words, and reads the whole text in units that suit the question. Fresh readers find, the main session corrects, and the changed sentences are read once more. `scripts/rounds.py` chooses the round, keeps the place in `paper-state/rounds.md`, measures how much of the text has changed, and refuses to close a round with an unread unit or an open finding. Questions for the author are collected and asked once at the end of each group of rounds.
+
+### Gates
+
+A stage ends at its gate. The next stage opens when the gate has passed, and what the gate settled is not reopened for taste.
+
+| Gate | Passes when | Checked with |
+|---|---|---|
+| 1 | The authors have agreed to RESULT, NOT SHOWN and the author claims, and nothing in the brief is marked `[unconfirmed]` or `[proposed]`. The closest earlier works have been read. Every row of the evidence map is `ready`, or the authors have accepted the hole by name | `brief_check.py` |
+| 2 | The authors have agreed to the gap sentence, the order of the statements and the display items. Every item of the inventory has a place. Every quantity has one symbol, and every symbol one quantity | the checks of outline and notation |
+| 3 | Every statement of the chain has its paragraph, its evidence and its meaning. Every number matches its source. Each limitation stands once, in the Results. Figures, tables and equations are numbered in the order of citation. No script reports an error | `eq_refs.py`, `cite_order.py`, `table_check.py`, `fig_lint.py`, `caption_check.py`, `methods_check.py`, `supp_check.py`, `audit_tex.py --checks xrefs,claims` |
+| 4 | The discussion and the conclusion answer the gap sentence. No citation has the verdict `no`, and none is `unchecked` without the user's decision. Title, abstract and conclusion state one claim, and the Results contain every number they give. The paper is within the venue's length, so that nothing has to be cut after the polish | `ref_check.py --online`, `overlap_check.py`, `abstract_stats.py`, `audit_tex.py --checks numbers,limits,gap,prior` |
+| 5 | Every round is done or skipped with its reason. The content audit has nothing blocking before prose begins. After prose, `--compare` lists no changed number, citation or claim, and the form audit has nothing blocking | `rounds.py status`, `audit.py`, `prose_lint.py --compare` |
+
+At each gate, show the user in a few lines what the stage settled and what is open, and ask once for agreement. Record the date and the answer in `progress.md`. A gate that passes with an exception names it, and everything that rests on the exception stays `provisional`.
+
+### When something settled changes
+
+Later work sometimes shows that an earlier decision was wrong. Change the file that holds the decision first, then go down from there in order, opening only the parts that the change reaches. Do not patch the sentence alone. Collect what a stage turns up and go back once, at its gate.
+
+| What changed | Change first | Then follow up in |
+|---|---|---|
+| The result, an author claim, or a limit of the evidence | `brief.md` | outline, the Results sentence that states it, discussion, conclusion, introduction, abstract, title |
+| A number, because its calculation or measurement was repeated | the data file, then `brief.md` | the figure, table and caption that show it, and every place under "Used in" |
+| The order of the statements, a figure added or dropped | `outline.md` | results, methods, numbering, callouts, discussion |
+| The place of an item: main text, supplement, data package | `suppmap.md` | outline, the Results sentence that used it, callouts |
+| A symbol or a term | `notation.md` | equations, figures, tables, captions, text, supplement |
+| A citation that does not support its sentence | `refcheck.md` | that sentence and its neighbours, and the gap sentence when it rested on the citation |
+| The wording alone | nothing | that paragraph, through `parts/prose.md` with `--compare` |
 
 ## Modes
 
@@ -152,28 +160,28 @@ State lives in the user's project, in a folder named `paper-state/` next to the 
 | `intake.md` | the authors, from [assets/intake.md](assets/intake.md) | every part that needs facts only the authors know: brief, venue, methods, bibliography, submit |
 | `brief.md` | brief (its Record section copied from `intake.md`) | every part |
 | `venue.md` | venue | every part that writes text, plus outline, figures, bibliography, audit, submit |
-| `outline.md` | outline | notation, equations, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title, bibliography, supplement, audit |
+| `outline.md` | outline | supplement, equations, notation, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title, bibliography, audit |
 | `notation.md` | notation | every part that writes text, plus figures, tables, audit |
 | `figstyle.md` | figures | figures, captions, supplement, audit |
-| `refcheck.md` | bibliography | bibliography, discussion, audit, submit |
-| `suppmap.md` | supplement | supplement, outline, methods, audit |
+| `refcheck.md` | bibliography: the search at step 1.2, the check at step 4.4 | brief, outline, discussion, intro, abstract, title, bibliography, audit, submit |
+| `suppmap.md` | supplement: the allocation at step 2.2, the callouts at step 3.8 | outline, methods, results, supplement, audit |
 | `repro.md` | methods | methods, audit, submit |
+| `rounds.md` | `rounds.py`, in steps 5.1 to 5.3; the findings of each round stand in `rounds/` | prose, audit |
 | `audit.md` | audit | submit |
 | `submission.md` | submit | the next round of the paper |
 | `progress.md` | every part | the entry point, at the start of each session |
 
-`progress.md` is one table: part, status (`todo`, `provisional`, `draft`, `revised`, `audited`), last mode, date, open TODO count, notes. Update it after every part. A part written before its inputs existed (for example an abstract written before the results section) is `provisional` and must be revisited.
+`progress.md` holds two tables. One has a row per step: step, status (`todo`, `provisional`, `draft`, `revised`, `audited`), last mode, date, open TODO count, notes. The other has a row per gate: date passed, who agreed, exceptions. Update it after every step. A part written before its inputs existed (for example an abstract written before the results section) is `provisional` and has to be revisited.
 
 When a part needs a state file the user changed by hand, the file wins over anything remembered from earlier in the session.
 
 ## Saved defaults
 
-Facts that repeat from paper to paper are saved once and reused: the user's name as printed, ORCID, email and affiliations, frequent co-authors, funders and grant numbers, standing acknowledgments, declarations wording, the AI-use statement already approved, usual venues and the figure style. They live in `~/.complete-paper/defaults.md`, in the user's home folder, outside every project and outside this skill's folder, so that updating the skill leaves them alone. The form is [assets/defaults.md](assets/defaults.md).
+Facts that repeat from paper to paper (the user's printed name, ORCID, email, affiliations, frequent co-authors, funders and grant numbers, standing acknowledgments, declarations wording, the approved AI-use statement, usual venues, the figure style) live in `~/.complete-paper/defaults.md`, outside every project and outside this skill's folder. The form is [assets/defaults.md](assets/defaults.md).
 
-- **Save only on request.** When the user fills in or confirms such a field in a project's `intake.md`, offer once to save it as a default, and write it on a yes. Never save anything the user did not supply.
-- **Reuse.** At the start of a new paper, if the file exists, copy its fields into the new `intake.md`, each marked "(default)", and ask the user to confirm the block once, because co-authors, affiliations and grants change between papers. A confirmed field loses the mark.
-- **The project wins.** A field the user changes in a project overrides the default for that paper. Ask whether to update the default as well.
-- **Private.** The file holds personal data. It stays on the user's machine and goes into no request to an outside service.
+- **Save only on request.** When the user fills in or confirms such a field in `intake.md`, offer once to save it, and write it on a yes. Never save anything the user did not supply.
+- **Reuse.** At the start of a new paper, copy the fields into the new `intake.md`, each marked "(default)", and ask the user to confirm the block once. A confirmed field loses the mark. A field changed in a project overrides the default for that paper; ask whether to update the default as well.
+- **Private.** The file stays on the user's machine and goes into no request to an outside service.
 
 ## How to start
 
@@ -181,9 +189,10 @@ Facts that repeat from paper to paper are saved once and reused: the user's name
    - **A `.docx` file**: the scripts read LaTeX, so make a reading copy with `python <skill-dir>/scripts/docx_to_tex.py manuscript.docx -o paper-state/manuscript_copy.tex` and run the scripts on the copy. Check each finding against the Word text before reporting it, and make or propose every change in the Word file, never in the copy (`parts/audit.md`, "A Word manuscript").
 2. If `paper-state/intake.md` does not exist, copy [assets/intake.md](assets/intake.md) there, fill in what `~/.complete-paper/defaults.md` covers (see "Saved defaults"), and ask the authors to confirm those fields and fill in the rest. Do not wait for it: continue with what is available, and leave TODO markers wherever a part needs a blank field.
 3. Decide the scope from the request:
-   - **Whole paper** ("write this up as a paper"): run the parts in table order. After each stage, show the user what was produced and ask before starting the next stage.
-   - **One part** ("write the abstract", "check my references"): check the prerequisites below, then open only that part's file.
-   - **Audit or preflight**: open `parts/audit.md`.
+   - **Whole paper** ("write this up as a paper"): take the steps in the order of the table and stop at each gate.
+   - **A draft that exists** ("improve this paper"): settle gates 1 and 2 first, because no reading can replace a claim or an order that the authors have not agreed on. Then take the draft through the rounds of [references/rounds.md](references/rounds.md) from round 1. Rounds 1 to 8 ask what gates 3 and 4 ask. Text that is missing goes back to the part that owns it.
+   - **One part** ("write the abstract", "check my references"): check the prerequisites below, then open only that part's file. A single part does not wait for the gates. Say which earlier gate has not passed and what in the part rests on it.
+   - **Audit or preflight**: open `parts/audit.md` and do both of its goes together, since nothing is edited in between.
 4. Prerequisites for a single part:
    - No `brief.md`: build a **minimal brief** first (the five claim fields, the author claims and the evidence table) by following `parts/brief.md` in its minimal form, then continue.
    - No `venue.md`: run the venue part to fix the venue, article type and stage. If there is no venue and the user cannot be asked, write `venue.md` with every rule at the corresponding part's default and the status "no venue chosen"; every venue check then stays unchecked.
@@ -193,46 +202,14 @@ Facts that repeat from paper to paper are saved once and reused: the user's name
 
 ## The shape of every part file
 
-Each file under `parts/` has the same sections, in this order, so you never need to re-learn the structure:
-
-- **Header line**: stage, what the part reads, what it writes.
-- **Modes**: what Write, Revise and Audit mean for this part.
-- **Inputs**: what to read, in order: state files, then the part's own rules, then only the manuscript sections it needs.
-- **Steps**: what to do.
-- **Checks**: pass/fail conditions. Audit mode reports exactly these.
-- **Report**: what to tell the user at the end.
-
-A part may open with a short statement of its purpose after the header line, and may end with optional sections after Report: relation to other parts, examples, and what not to promise. The evidence behind a part's rules lives in `references/`, not in the part.
+Each part has a header line (its steps in the table above, what it reads, what it writes), then Modes, Inputs, Steps, Checks and Report, in this order. Audit mode reports exactly the Checks. The evidence behind a part's rules lives in `references/`, in the file that the part names.
 
 ## Scripts
 
-Twenty Python 3 scripts live in `scripts/` in this skill's directory, listed with what each checks in [scripts/README.md](scripts/README.md). Each part names the scripts it runs, with the command, so open the list only when you need a script that no part has named.
+Twenty-one Python 3 scripts live in `scripts/` in this skill's directory ([scripts/README.md](scripts/README.md) lists them). Each part names the scripts it runs, with the command.
 
-- **Where to run.** Run every command from the user's project folder, where the manuscript and `paper-state/` are, and call the script by its path in this skill's directory: `python <skill-dir>/scripts/audit.py main.tex --brief paper-state/brief.md`. In the parts, `scripts/...` means that path. `parts/`, `references/`, `assets/` and `examples/` are in this skill's directory as well, and every other path is relative to the project folder.
+- **Where to run.** Run every command from the user's project folder and call the script by its path in this skill's directory: `python <skill-dir>/scripts/audit.py main.tex --brief paper-state/brief.md`. In the parts, `scripts/...` means that path. `parts/`, `references/`, `assets/` and `examples/` are in this skill's directory as well, and every other path is relative to the project folder.
 - Run a script with `--help` before its first use. The scripts find problems; you still read the flagged lines before reporting them.
-
-
-## Background files
-
-Open one only when its part says so.
-
-| File | Used by |
-|---|---|
-| [references/outline-evidence.md](references/outline-evidence.md) | outline |
-| [references/tables-evidence.md](references/tables-evidence.md) | tables |
-| [references/body-evidence.md](references/body-evidence.md) | methods, results, discussion |
-| [references/prose-evidence.md](references/prose-evidence.md) | prose |
-| [references/vocabulary.md](references/vocabulary.md) | every part that writes text, prose |
-| [references/audit-submit-evidence.md](references/audit-submit-evidence.md) | audit, submit |
-| [references/figures-evidence.md](references/figures-evidence.md) | figures |
-| [references/references-evidence.md](references/references-evidence.md) | bibliography |
-| [references/supplement-evidence.md](references/supplement-evidence.md) | supplement |
-| [references/captions-evidence.md](references/captions-evidence.md) | captions |
-| [references/conclusion-evidence.md](references/conclusion-evidence.md) | conclusion |
-| [references/intro-evidence.md](references/intro-evidence.md) | intro |
-| [references/abstract-evidence.md](references/abstract-evidence.md) | abstract |
-| [references/title-evidence.md](references/title-evidence.md) | title |
-| [references/notation-standards.md](references/notation-standards.md) | notation, equations |
 
 ## Report format
 
@@ -241,7 +218,7 @@ At the end of every part, reply in the user's language (the manuscript keeps its
 1. **Done**: what was written or changed, with file and section.
 2. **TODO markers**: how many were added and where.
 3. **Flags**: overclaim risk, unchecked venue rules, claims without evidence, anything the author must confirm.
-4. **Next**: the next part in the order, or the part this one showed needs revisiting.
+4. **Next**: the next step of the table, the gate, or the earlier decision that this step showed to be wrong.
 
 ## Not covered in this version
 

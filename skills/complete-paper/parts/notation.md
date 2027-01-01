@@ -1,6 +1,6 @@
 # Notation and units
 
-Stage A · Reads: `brief.md`, `outline.md`, `venue.md`, existing draft, equations, figure files and plotting code · Writes: `paper-state/notation.md`
+Stage 2 · Step 2.4 · Reads: `brief.md`, `outline.md`, `venue.md`, the planned chain of equations, and any existing draft, figure files and plotting code · Writes: `paper-state/notation.md`
 
 Notation works when a reader can tell from a symbol alone what kind of thing it is and which quantity it names, anywhere in the paper. This part fixes the symbols and units before the body is written and records them in `notation.md`, the table every other part reads.
 
@@ -17,7 +17,7 @@ Three rules carry most of the weight:
 
 ## Inputs
 
-Every place a symbol can occur: the equations, figure axes and legends, tables, captions, the supplement and, for computational work, the variable names in the code. The venue's notation and unit rules come from `venue.md`.
+Every place a symbol can occur: the chain of equations planned at step 2.3, figure axes and legends, tables, captions, the supplement and, for computational work, the variable names in the code. The venue's notation and unit rules come from `venue.md`.
 
 ## Steps
 

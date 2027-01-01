@@ -147,7 +147,8 @@ SECTION_SKIP = re.compile(r"acknowledg|reference|author\s+contrib|data\s+availab
 
 def read_tex(path, depth=0):
     try:
-        raw = open(path, encoding="utf-8", errors="replace").read()
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            raw = fh.read()
     except OSError as exc:
         sys.exit(f"prose_lint: cannot read {path}: {exc.strerror}")
     folder, out = os.path.dirname(os.path.abspath(path)), []

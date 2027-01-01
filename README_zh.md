@@ -85,7 +85,7 @@ npx skills add gyuyoungpark/complete-paper
 
 - **整篇论文只有一份 claim sheet。** `brief.md` 记录结果、研究体系、证据类型，以及论文没有展示的内容。标题、摘要、图注和结论都依据它来写，因此它们不会各说各话，也不会声称多于图所展示的内容。
 - **每条规则都注明来源。** 各部分背后的依据文件区分期刊规定、已发表的研究、构建 skill 时实际测得的内容，以及本 skill 自己的选择。研究结论不一致时，文件会直接说明。本 skill 不承诺更多引用，也不承诺被接收。
-- **规则可以运行。** 20 个脚本检查一切可以检查的内容：用 Crossref 和 arXiv 核对不存在的参考文献、渲染后图中重叠的标签、摘要里有而正文里没有的数字、没有被引用的补充图，以及在“润色”句子时改动了数字的编辑。200 多个植入缺陷的用例检验这些脚本。
+- **规则可以运行。** 21 个脚本检查一切可以检查的内容：用 Crossref 和 arXiv 核对不存在的参考文献、渲染后图中重叠的标签、摘要里有而正文里没有的数字、没有被引用的补充图，以及在“润色”句子时改动了数字的编辑。200 多个植入缺陷的用例检验这些脚本。
 - **对 AI 的使用保持诚实。** prose 部分不是靠替换词语，而是追问每个句子究竟主张了什么，以此去除机器腔调；它不对任何 AI 检测器作出承诺。submit 部分会按期刊要求起草 AI 使用声明，由作者确认。
 
 ## 原则
@@ -102,18 +102,21 @@ npx skills add gyuyoungpark/complete-paper
 
 skill 由一个入口文件和 20 个部分组成，每次只读取其中一个。
 
-| 阶段 | 部分 |
-|---|---|
-| A. 基础 | brief, venue, outline, notation |
-| B. 正文 | equations, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title |
-| C. 前后附属内容 | bibliography, supplement |
-| D. 收尾 | prose, audit, submit |
+| 阶段 | 依次进行的部分 | 进入下一阶段的条件 |
+| --- | --- | --- |
+| 1. 主张 | venue, bibliography（检索）, brief, 补齐缺少的证据 | 作者认可各项主张，且每项主张都有证据 |
+| 2. 结构 | outline, supplement（分配）, equations（计划）, notation | 论点顺序、gap 句和符号已确定 |
+| 3. 证据 | equations, figures（草图）, tables, methods, results, figures（定稿）, captions, supplement（正文） | 每个数字都与来源一致，每个结果都写明了意义 |
+| 4. 解释 | discussion, conclusion, intro, bibliography（核对）, abstract, title | 结论回答了 gap，每条引用都支持所在的句子 |
+| 5. 文字 | audit（内容）, prose, audit（形式）, submit | 没有妨碍投稿的问题 |
 
-顺序就是写作的顺序：起总结作用的部分（结论、引言、摘要、标题）排在它们所总结的部分之后。`SKILL.md` 中有完整的表格，列出每个部分的状态文件和脚本。
+顺序就是工作的顺序。有五个部分分两次完成：先做决定，之后再写正文或核对，因此每一步只需要前面已经确定的内容。完整的表格、各阶段之间的通过条件，以及已确定的内容发生变化时需要跟着修改的地方，都在 `SKILL.md` 中。
+
+初稿完成后，分多轮阅读和修改，每一轮只问一个问题。先看主张、段落的依据、数字、图、符号和引用，再看段落顺序、句子之间的衔接和用词。查找由第一次读到稿件的代理完成，修改由主会话以最小的改动完成。脚本记录进度，并测量新改动文字的比例，到达设定的上限就停止修改。各轮的清单和做法见 `skills/complete-paper/references/rounds.md`。在 Claude Code 中要让各轮连续进行，可以这样提出：`/loop Continue the reading rounds of complete-paper, one round at a time, and stop at the end of a group to ask me.`
 
 ## 脚本
 
-全部位于 `skills/complete-paper/scripts/`，清单见其中的 `README.md`。用于文本的 17 个脚本只依赖标准库；用于绘图的 3 个脚本需要 matplotlib 和 numpy。
+全部位于 `skills/complete-paper/scripts/`，清单见其中的 `README.md`。用于文本的 18 个脚本只依赖标准库；用于绘图的 3 个脚本需要 matplotlib 和 numpy。
 
 | 脚本 | 检查内容 |
 |---|---|
@@ -126,6 +129,7 @@ skill 由一个入口文件和 20 个部分组成，每次只读取其中一个�
 | `abstract_stats.py`, `overlap_check.py` | 摘要是否超出限制；结论是否与摘要、引言重复 |
 | `prose_lint.py` | 句子概况、机器腔调模式、罕用词与缺失的报告动词，以及编辑守卫 |
 | `audit_tex.py`, `reverse_outline.py` | 写作规则（Results 以外的局限陈述、语态、标点、作为需求的 gap、以差异描述的前人工作、没有说明含义的结果、编号顺序），以及每段的第一句 |
+| `rounds.py` | 各轮的进度、每轮改动的内容，以及新文字占比与上限的比较 |
 | `audit.py` | 在最终文件上运行以上全部检查，外加交叉核对，汇成一份报告 |
 | `submit_check.py` | 缺失与多余的文件、注释、行号、匿名性、arXiv 规则；生成干净的副本 |
 

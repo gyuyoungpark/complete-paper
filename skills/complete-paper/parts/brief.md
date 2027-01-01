@@ -1,6 +1,6 @@
 # Brief
 
-Stage A · Reads: the user's results, notes, figures, data and any draft, `intake.md`, `venue.md` if it exists · Writes: `paper-state/brief.md`, `paper-state/progress.md`
+Stage 1 · Steps 1.3 and 1.4 (evidence) · Reads: the user's results, notes, figures, data and any draft, `intake.md`, `venue.md`, the closest earlier works in `refcheck.md` · Writes: `paper-state/brief.md`, `paper-state/progress.md`
 
 The brief is the one file that says what the paper claims, what the claim rests on, and what the paper does not show. Every other part starts from it: the title, the abstract, the outline, the introduction, the conclusion, the choice of references and the supplement all read the same five lines. A paper whose parts were written from five different readings of the result contradicts itself; a paper written from one brief cannot.
 
@@ -21,8 +21,8 @@ Rule for every line: **write down what exists, not what is hoped for.** A result
 ## Inputs
 
 1. Everything that exists: figures and their scripts, data folders, notes, slides, an old draft, an abstract written for a conference.
-2. `venue.md`, if the venue is already chosen: its criteria decide how MATTERS is worded.
-3. The closest earlier papers, if the user names them.
+2. `venue.md`: its criteria decide how MATTERS is worded.
+3. `refcheck.md`, "Closest earlier work": what the search of step 1.2 found, and any paper the user names.
 4. `paper-state/intake.md`: what the authors have already recorded about contributors, funding, data and history (Step 5).
 
 List what was read at the top of the report. If only a spoken description exists, work from it and say so.
@@ -66,7 +66,7 @@ List what was read at the top of the report. If only a spoken description exists
 | DIFFERENCE | What this paper adds to them, in one clause |
 | MATTERS | Who needs the answer, and what it lets them do or decide |
 
-These four feed the gap and the importance of the introduction (`parts/intro.md`), which states the gap as a need rather than an absence (ground rule 10), and the choice of references (`parts/bibliography.md`). If the user cannot name PRIOR, the literature search of the bibliography part comes before the brief is closed.
+These four feed the gap and the importance of the introduction (`parts/intro.md`), which states the gap as a need rather than an absence (ground rule 10), and the choice of references (`parts/bibliography.md`). PRIOR comes from the search of step 1.2 ("Before the text exists" in `parts/bibliography.md`), which has read these works. In a minimal brief without that search, mark PRIOR `[unconfirmed]`.
 
 ### Step 3. Record the key numbers
 
@@ -94,7 +94,7 @@ For every statement that RESULT needs, name the item that supports it and its st
 | 3 | The threshold follows the model | simulation and theory | Fig. 3, Eq. (1) | partial: three angles missing |
 ```
 
-Status is `ready`, `partial` or `missing`. Rows that are not `ready` are the holes that `parts/outline.md` carries forward. A content word of RESULT with no row is removed from RESULT.
+Status is `ready`, `partial` or `missing`. Rows that are not `ready` are holes. Step 8 closes them before the outline is made. A content word of RESULT with no row is removed from RESULT.
 
 Below the table, list the **inventory**: every figure, data set and derivation that exists, with its path, whether or not the paper will use it. The outline chooses from this list and sends the rest to the supplement, the data package or nowhere.
 
@@ -177,7 +177,19 @@ History: <preprint, earlier submission>
 
 Check it: `python scripts/brief_check.py paper-state/brief.md` reports missing or unfilled fields, a missing table of author claims or a claim that names no result, a RESULT that is too long or carries words of praise, an evidence kind outside the list, key numbers without unit or source, one quantity with two values, numbers in RESULT that are not in the table, and evidence rows that are not ready. With `--tex main.tex` it also lists the key numbers whose value does not occur in the manuscript.
 
-### Step 8. Update
+### Step 8. Close the evidence
+
+A result that arrives after the Results are written changes the brief, and with it the title, the abstract, the introduction and the conclusion. It is the most expensive change a paper can have, so it is made now. For each row of the evidence map that is not `ready`, put three choices to the user:
+
+1. **Obtain it.** The calculation or the measurement is done now. The row is `ready` when its data and the script exist.
+2. **Narrow the claim.** The word of RESULT that the row carries is removed, and the row with it.
+3. **Go on with the hole.** The authors accept it by name. It goes under `## Open`, the statement keeps a TODO marker in the manuscript, and every part that rests on it stays `provisional`.
+
+A trial outline (`parts/outline.md`, Steps 1 to 3) made at this point takes minutes and often shows a statement that has no evidence yet. Add its rows to the map.
+
+Then show the user the brief as gate 1 (`SKILL.md`): RESULT, NOT SHOWN, the author claims and any accepted hole.
+
+### Step 9. Update
 
 When a result changes, the brief changes first.
 
@@ -198,7 +210,7 @@ What the evidence supports comes first, then the user's statement of the result,
 5. **Boundary**: NOT SHOWN has at least two entries, each a fact, and includes the objection a referee would raise first.
 6. **Placed**: QUESTION, PRIOR, DIFFERENCE and MATTERS are filled; PRIOR names real, checked works.
 7. **Numbers**: every number of the title, abstract and conclusion is in the table with unit, uncertainty and source; no quantity has two values.
-8. **Holes**: every evidence row that is not `ready` is listed for the outline.
+8. **Holes**: every evidence row is `ready`, or the authors accepted the hole by name and it stands under `## Open`.
 9. **Record**: contributors, funding, data, competing interests and AI tools are filled or marked "none"; AI tools names this skill where it drafted text.
 10. **No praise**: no "novel", "first", "unprecedented", "remarkable" in any field.
 11. **Author claims**: three to five, in the authors' words or confirmed by them, each with the result that carries it and its strength.
@@ -232,10 +244,10 @@ A first draft of RESULT read "We demonstrate ultrafast, robust and field-free sw
 
 ## Relation to other parts
 
-- **Venue** (`parts/venue.md`) is chosen with the brief: MATTERS is worded for that venue's criteria.
+- **Venue** (`parts/venue.md`) is chosen before the brief: MATTERS is worded for that venue's criteria.
 - **Outline** (`parts/outline.md`) turns RESULT into the central claim and the evidence table into the claim chain; it never widens the brief.
 - **Title, abstract, introduction, conclusion** read the five claim fields and use the same terms for the result, each in a sentence of its own (`parts/conclusion.md`).
-- **Bibliography** (`parts/bibliography.md`) verifies PRIOR and searches from QUESTION.
+- **Bibliography** (`parts/bibliography.md`) finds and reads the works of PRIOR before the brief is written, and checks every citation once the text exists.
 - **Submit** (`parts/submit.md`) takes the Record section, through `intake.md`.
 - **Audit** (`parts/audit.md`) checks every claim sentence and every key number of the finished manuscript against this file.
 

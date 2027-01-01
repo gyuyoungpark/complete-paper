@@ -1,6 +1,6 @@
 # Figures
 
-Stage B · Reads: `outline.md`, `venue.md`, `notation.md`, `figstyle.md` if it exists, the other figures of the paper, the data files and any plotting script · Writes: `figstyle.md`, one plotting script per figure, the figure files, and the list of what each caption must define
+Stage 3 · Steps 3.2 (draft) and 3.6 (final) · Reads: `outline.md`, `venue.md`, `notation.md`, `figstyle.md` if it exists, the other figures of the paper, the data files and any plotting script · Writes: `figstyle.md`, one plotting script per figure, the figure files, and the list of what each caption must define
 
 A figure is the evidence for one statement of the paper, arranged so that the eye makes the comparison. Readers often go to the figures before the text, so each figure, with its caption, has to carry its statement alone.
 
@@ -18,7 +18,10 @@ Who decides what. `parts/outline.md` decides which figures exist, what each must
 - **Revise**: a figure or its script exists; fix what fails the checks and leave the data untouched.
 - **Audit**: report pass/fail per check and the smallest fix; change nothing.
 
-Order of work: the paper's style table first; then each figure as a plain draft at final size; then the checks. Polish only after the Results text exists, because panels move while the text is written.
+Write has two goes, because panels move while the text is written:
+
+- **Draft** (step 3.2): the paper's style table, then each figure as a plain draft at final size (Steps 1 to 8). Run the lint once and fix its errors, and leave its warnings for the second go.
+- **Final** (step 3.6): after the Results exist. Keep the panels that the Results use, then check, polish and export (Steps 9 to 11). The captions are written after this.
 
 The scripts assume matplotlib. For figures made with other tools the rules and checks are the same, and the check is done by eye on the exported image at final size.
 

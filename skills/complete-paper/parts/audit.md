@@ -1,6 +1,6 @@
 # Audit
 
-Stage D · Reads: the final manuscript and supplement, the figure scripts, the bibliography, the compile log, all state files · Writes: `paper-state/audit.md` (no edits to the manuscript)
+Stage 5 · Steps 5.1 (content) and 5.3 (form) · Reads: the final manuscript and supplement, the figure scripts, the bibliography, the compile log, all state files · Writes: `paper-state/audit.md` (no edits to the manuscript)
 
 The audit reads the finished manuscript as one object and checks that its parts agree: with each other, with the brief, and with the venue. Every part tested its own section while it was written. The errors that remain live between sections: a number in the abstract that the body does not contain, a symbol that changed its meaning on page four, a figure that nothing cites, a claim that grew between the Results and the Conclusion.
 
@@ -13,11 +13,15 @@ Rule: **the audit changes nothing.** It reports each failure with its place, the
 
 ## Modes
 
-- **Audit** (full): before submission. Scripts, reading passes, independent reading.
+- **Audit** (content): step 5.1, before prose. Scripts, reading passes A to G, independent reading (Step 3). Its findings send text back to other parts, so it comes before any polish. Findings of wording are left for prose.
+- **Audit** (form): step 5.3, after prose. The scripts again, passes H to K, and pass C once more for every number that prose touched.
+- **Audit** (full): both in one go, for a manuscript that comes in for a check or a preflight and is not edited in between.
 - **Audit** (quick): the scripts only, after any change to a section.
 - **Audit** (referee): the independent reading alone (Step 3).
 
 Write and Revise do not apply: the audit changes nothing.
+
+When the findings are to be corrected as well, run the content and form audits in rounds (`references/rounds.md`). Each round takes one or two of the passes below, and its corrections are made and checked before the next round begins. The passes here say what each round looks for.
 
 ## Inputs
 
@@ -25,7 +29,7 @@ Write and Revise do not apply: the audit changes nothing.
 2. The final sources of the main text and the supplement, the figure scripts, the bibliography.
 3. The compiled PDF and its log, built from a clean folder.
 
-Audit the files that will be sent, not an earlier copy.
+Audit the files that will be sent, not an earlier copy. For the house rules, read `references/writing-rules.md`.
 
 ## Steps
 
@@ -94,7 +98,7 @@ A check that was skipped is named in the report with the reason. The word count 
 
 ### Step 2. Read what no script can read
 
-Eleven passes, each with one question. Do them in this order; write one line per finding.
+Eleven passes, each with one question. Do them in this order; write one line per finding. A to G ask whether the content agrees and belong to the content audit. H to K ask about the form and belong to the form audit.
 
 | Pass | Question | How |
 |---|---|---|
@@ -150,7 +154,7 @@ Claim as read: <their sentence>      RESULT: <the brief's sentence>
 ## Not checked, and why
 ```
 
-Run the audit again after the fixes, until nothing is blocking. Keep the last report with the record of the submission.
+Run the audit again after the fixes, until nothing is blocking. Prose begins only then, and after prose the form audit completes the same file. Keep the last report with the record of the submission.
 
 ### When rules pull in different directions
 
@@ -161,7 +165,7 @@ Accuracy first, then the venue's requirements, then consistency, then polish. An
 1. **Final files**: the audit ran on the files that will be sent, built from a clean folder.
 2. **All scripts**: every part check ran, or its absence is explained; `--online` was used for the references.
 3. **No blocking item** remains.
-4. **Reading passes**: all eleven were done, each with its findings recorded.
+4. **Reading passes**: all eleven were done, A to G before prose and H to K after it, each with its findings recorded.
 5. **Independent reading**: done, with the reader's claim sentence compared with RESULT; or stated as not done.
 6. **Fixes in the owning part**: every change was made through the part that owns the rule, and the state files were updated first where the change touches them.
 7. **Limits re-verified** on the venue's page, on the day.

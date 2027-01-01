@@ -1,6 +1,6 @@
 # Discussion
 
-Stage B · Reads: `brief.md`, `outline.md`, `venue.md`, `refcheck.md`, the results section, the gap sentence of the introduction · Writes: the discussion section (or the interpretation that follows each result, when the venue merges the two)
+Stage 4 · Step 4.1 · Reads: `brief.md`, `outline.md`, `venue.md`, `refcheck.md`, the results section · Writes: the discussion section (or the interpretation that follows each result, when the venue merges the two)
 
 The discussion says what the results mean: the answer they give to the paper's question, why that answer should be believed over the alternatives, how it sits beside earlier work, and what it opens next.
 
@@ -21,8 +21,8 @@ It is the section where a paper most often says more than it showed. The results
 
 1. `brief.md`: QUESTION, RESULT, the author claims, PRIOR, DIFFERENCE, NOT SHOWN.
 2. `outline.md`: the claim chain and the plan for this section.
-3. The Results as written, and the gap sentence of the introduction or of the outline's plan for it.
-4. `refcheck.md` and the reference list: what the closest works reported, with numbers.
+3. The Results as written, and the gap sentence of `outline.md`. The introduction is written later and builds up to the same sentence.
+4. `refcheck.md`, "Closest earlier work": what these works reported, with numbers and conditions.
 5. `venue.md`: whether the Discussion is separate, merged with the Results, or the last paragraphs of a letter; whether a Conclusion follows.
 
 Write it after the Results and before the Conclusion.

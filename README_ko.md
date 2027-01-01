@@ -85,7 +85,7 @@ Audit 모드에서는 보고만 하고 원고를 고치지 않으며, 어떤 항
 
 - **논문 전체에 claim sheet가 하나입니다.** `brief.md`에 결과, 시스템, 증거의 종류, 논문이 보이지 않은 것을 적어 둡니다. 제목, 초록, caption, 결론이 모두 이것을 보고 쓰이므로 서로 다른 주장을 할 수 없고, 그림이 보인 것보다 많이 주장할 수도 없습니다.
 - **모든 규칙에 출처가 있습니다.** 부분별 근거 파일에서 저널 규정, 발표된 연구, skill을 만들며 직접 측정한 것, skill 자체의 선택을 구분합니다. 연구 결과가 서로 엇갈리면 그렇다고 적습니다. 인용 수 증가나 게재를 약속하지 않습니다.
-- **규칙이 실행됩니다.** Script 20개가 점검할 수 있는 것을 점검합니다. Crossref와 arXiv로 존재하지 않는 참고문헌을 찾고, 그려진 그림 안의 겹친 라벨, 초록에는 있지만 본문에는 없는 숫자, 아무도 인용하지 않는 보충 그림, 문장을 "다듬다가" 숫자를 바꾼 편집을 찾습니다. 결함을 심은 사례 200여 개로 이 script들을 시험합니다.
+- **규칙이 실행됩니다.** Script 21개가 점검할 수 있는 것을 점검합니다. Crossref와 arXiv로 존재하지 않는 참고문헌을 찾고, 그려진 그림 안의 겹친 라벨, 초록에는 있지만 본문에는 없는 숫자, 아무도 인용하지 않는 보충 그림, 문장을 "다듬다가" 숫자를 바꾼 편집을 찾습니다. 결함을 심은 사례 200여 개로 이 script들을 시험합니다.
 - **AI 사용에 정직합니다.** Prose 부분은 단어를 바꾸는 대신 문장마다 무엇을 주장하는지 물어서 기계 문체를 없애고, AI 탐지기에 대해서는 아무것도 약속하지 않습니다. Submit 부분은 저널이 요구하는 AI 사용 고지의 초안을 만들고, 저자가 확인합니다.
 
 ## 원칙
@@ -102,18 +102,21 @@ Audit 모드에서는 보고만 하고 원고를 고치지 않으며, 어떤 항
 
 Skill은 진입 파일 하나와 부분 20개로 되어 있고, 한 번에 한 부분만 읽습니다.
 
-| 단계 | 부분 |
-|---|---|
-| A. 기반 | brief, venue, outline, notation |
-| B. 본문 | equations, figures, tables, captions, methods, results, discussion, conclusion, intro, abstract, title |
-| C. 앞뒤 부속 | bibliography, supplement |
-| D. 마무리 | prose, audit, submit |
+| 단계 | 순서대로 쓰는 부분 | 다음으로 넘어가는 조건 |
+| --- | --- | --- |
+| 1. 주장 | venue, bibliography(검색), brief, 빠진 근거 보완 | 저자가 주장에 동의하고 주장마다 근거가 있음 |
+| 2. 구조 | outline, supplement(배분), equations(계획), notation | 주장의 순서, gap 문장, 기호가 정해짐 |
+| 3. 근거 | equations, figures(초안), tables, methods, results, figures(최종), captions, supplement(본문) | 모든 숫자가 출처와 같고 결과마다 의미가 적힘 |
+| 4. 해석 | discussion, conclusion, intro, bibliography(대조), abstract, title | 결론이 gap에 답하고 모든 인용이 그 문장을 뒷받침함 |
+| 5. 문장 | audit(내용), prose, audit(형식), submit | 투고를 막는 문제가 없음 |
 
-순서는 쓰는 순서입니다. 요약하는 부분(결론, 서론, 초록, 제목)은 그것이 요약하는 부분 뒤에 옵니다. 부분마다의 state 파일과 script를 담은 전체 표는 `SKILL.md`에 있습니다.
+순서는 작업하는 순서입니다. 다섯 부분은 두 번에 나누어 합니다. 결정은 일찍 하고 글쓰기나 대조는 나중에 하므로, 각 단계는 앞에서 정해진 것만 필요로 합니다. 전체 표와 단계 사이의 통과 조건, 이미 정한 것이 바뀌었을 때 따라 고칠 곳은 `SKILL.md`에 있습니다.
+
+초안이 완성되면 여러 회차로 나누어 읽고 고칩니다. 한 회차에는 질문을 하나만 둡니다. 주장, 문단의 근거, 숫자, 그림, 기호, 인용을 먼저 보고, 그다음에 문단 순서, 문장의 연결, 단어를 봅니다. 찾는 일은 원고를 처음 보는 에이전트가 맡고, 고치는 일은 본 세션이 가장 작은 수정으로 합니다. Script가 진행 위치를 기억하고 새로 바뀐 글의 비율을 재므로, 정해 둔 한도에서 수정이 멈춥니다. 회차의 목록과 방법은 `skills/complete-paper/references/rounds.md`에 있습니다. Claude Code에서 회차가 이어서 돌게 하려면 다음과 같이 요청합니다. `/loop Continue the reading rounds of complete-paper, one round at a time, and stop at the end of a group to ask me.`
 
 ## Script
 
-모두 `skills/complete-paper/scripts/`에 있고, 목록은 그 폴더의 `README.md`에 있습니다. 문서용 17개는 표준 라이브러리만 쓰고, 그림용 3개는 matplotlib과 numpy가 필요합니다.
+모두 `skills/complete-paper/scripts/`에 있고, 목록은 그 폴더의 `README.md`에 있습니다. 문서용 18개는 표준 라이브러리만 쓰고, 그림용 3개는 matplotlib과 numpy가 필요합니다.
 
 | Script | 점검하는 것 |
 |---|---|
@@ -126,6 +129,7 @@ Skill은 진입 파일 하나와 부분 20개로 되어 있고, 한 번에 한 �
 | `abstract_stats.py`, `overlap_check.py` | 초록의 분량 한도, 결론과 초록·서론의 중복 |
 | `prose_lint.py` | 문장 분포, 기계 문체 유형, 드문 단어와 빠진 보고 동사, 편집 감시 |
 | `audit_tex.py`, `reverse_outline.py` | 글쓰기 규칙(Results 밖의 한계 문장, 태, 문장 부호, 필요로 쓴 gap, 차이로 쓴 선행 연구, 의미를 말하지 않은 결과, 번호 순서)과 모든 문단의 첫 문장 |
+| `rounds.py` | 회차의 진행 위치, 회차마다 바뀐 내용, 한도 대비 새 글의 비율 |
 | `audit.py` | 최종 파일에 위의 모든 점검과 교차 점검을 돌려 보고서 하나로 묶음 |
 | `submit_check.py` | 빠진 파일과 남는 파일, 주석, 줄 번호, 익명성, arXiv 규칙. 깨끗한 사본을 만듦 |
 

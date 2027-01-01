@@ -1,6 +1,6 @@
 # Abstract
 
-Stage B · Reads: `brief.md`, `venue.md`, `notation.md`, results, discussion, conclusion, the title's search queries and abstract patch · Writes: the abstract (typeset and plain-text versions)
+Stage 4 · Step 4.5 · Reads: `brief.md`, `venue.md`, `notation.md`, results, discussion, conclusion, the search queries in `refcheck.md` · Writes: the abstract (typeset and plain-text versions)
 
 An abstract states the paper's claim, the evidence for it and its scope, so that a reader who sees nothing else knows what was found, in which system, and on what grounds.
 
@@ -23,15 +23,16 @@ Read in this order, and stop to ask if the first item cannot be built:
 1. `brief.md` (the claim sheet): RESULT, SYSTEM, METHOD, EVIDENCE, NOT SHOWN. If it does not exist, build it first from the Results, the Conclusion and the main figure captions. With only the user's description, work from that and say so. Do not infer results that are not written down.
 2. `venue.md`: the abstract's length cap (words or characters), whether it is structured, whether citations are allowed, any required items.
 3. `notation.md`: the names and symbols the paper uses. The abstract uses the same ones.
-4. The manuscript's Results and Conclusion, the title if there is one, and the title part's "abstract patch" (terms that did not fit the title).
+4. The manuscript's Results and Conclusion.
+5. `refcheck.md`: the search queries, for the terms that readers search by.
 
-Write the abstract after Results, Discussion and Conclusion exist and before the title. An abstract written first promises results the paper may not deliver.
+Write the abstract after Results, Discussion, Conclusion and Introduction exist and the citations have been checked. An abstract written first promises results the paper may not deliver. Abstract and title are one sitting: draft the abstract, write the title (`parts/title.md`), then put the title's abstract patch (terms that did not fit the title) into the abstract before leaving the step.
 
 ## Steps
 
 ### Step 1. Reuse the search queries
 
-Take the 3-4 queries written for the title, or write them now: what someone looking for this result (not this paper) would type. Every key term of every query must appear in the title or the abstract, and the main ones in the abstract's first two sentences. Where a neighbouring community uses a different word, give the synonym once, inside a sentence. Do not append keyword lists.
+Take the 3-4 queries of the literature search from `refcheck.md`, or write them now: what someone looking for this result (not this paper) would type. Every key term of every query must appear in the title or the abstract, and the main ones in the abstract's first two sentences. Where a neighbouring community uses a different word, give the synonym once, inside a sentence. Do not append keyword lists.
 
 ### Step 2. Build it from five moves
 

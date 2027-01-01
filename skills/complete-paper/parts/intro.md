@@ -1,6 +1,6 @@
 # Introduction
 
-Stage B · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, the user's sources, the Results and Discussion drafts · Writes: the introduction
+Stage 4 · Step 4.3 · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, `refcheck.md` (closest earlier work), the user's sources, the Results, Discussion and Conclusion drafts · Writes: the introduction
 
 An introduction takes a reader who does not know the work from something they already care about to the one question this paper answers, and tells them the answer is coming. It argues for the question; the Results argue for the answer.
 
@@ -34,7 +34,7 @@ Write the introduction after Results, Discussion and Conclusion, and before the 
 Answer two questions in one line each before writing:
 
 - **Who is the reader?** Take the venue's own description. A letters journal for a whole discipline, or a multidisciplinary journal, expects the opening to be understood by scientists outside the subfield; a specialist journal allows a faster start.
-- **What is the gap?** State it as a fact about current knowledge, in one sentence. It must be the gap that the central claim closes, and the same gap the abstract names, in the same terms.
+- **What is the gap?** Take the gap sentence of `outline.md`, which the Discussion and the Conclusion have already answered. It states a fact about current knowledge, in one sentence. The abstract names the same gap in the same terms. If it no longer fits what the paper shows, change it in the outline first and then check both answers.
 
 A gap is one of: something unknown; an obstacle or limitation of existing methods; two results that disagree; a prediction not yet tested; a missing tool. If the paper seems to need two gaps, return to the outline. Whatever its kind, write it as a need that has arisen and that a concrete idea can now meet, not as an absence (ground rule 10 in `SKILL.md`).
 
@@ -73,7 +73,7 @@ The introduction is where invented or misremembered references do the most damag
 
 - **Every statement about the field, about earlier results, and about the gap carries a citation.** Move 1 may open without one; nothing after it may.
 - **Cite only what has been read.** A work may be cited if its abstract or text was read in this session and supports the sentence, whether the user supplied it or a search found it. An entry in the user's bibliography does not show what the work says. Where such a work cannot be opened, keep a citation the authors placed, and list it as unread in the report. Never cite from memory. When a needed source is not in hand, write a visible placeholder, `[CITE: what is needed]`, and list it in the report.
-- **Check the gap.** A claim that something is unknown or unsolved needs a literature check: search for the closest work, record the queries and the date, and cite what comes nearest. If no check was possible, flag the gap as unverified.
+- **Check the gap.** A claim that something is unknown or unsolved needs a literature check: the search of step 1.2 in `refcheck.md`, with its queries and date. Cite what came nearest. Search again when the gap sentence has changed or the search is months old. If no check was possible, flag the gap as unverified.
 - **Cite the closest and the competing work**, including papers that partly close the gap. State the difference as fact, without disparaging the earlier work. A referee will know those papers.
 - **Primary sources for specific results; a review for a broad statement.** Include the recent work that shows the gap is still open.
 - **Say what the cited work did.** A string of fifteen references behind one general sentence tells the reader nothing; cite fewer, or split the sentence by what each group established.

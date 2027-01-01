@@ -1,6 +1,6 @@
 # Conclusion
 
-Stage B · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, the introduction's gap sentence, the Results and Discussion drafts, the abstract and introduction if they exist · Writes: the conclusion section or closing paragraph
+Stage 4 · Step 4.2 · Reads: `brief.md`, `outline.md`, `venue.md`, `notation.md`, the Results and Discussion drafts, the abstract and introduction if they exist · Writes: the conclusion section or closing paragraph
 
 A conclusion tells a reader who now has the evidence what to take away: the answer to the question the introduction posed, how far that answer reaches, and what it changes.
 
@@ -26,7 +26,7 @@ Read before writing:
 
 1. `brief.md`: RESULT, SYSTEM, EVIDENCE, NOT SHOWN.
 2. `outline.md`: the central claim and the claim chain.
-3. The gap sentence of the introduction, or of the outline's plan for it: the conclusion answers that question.
+3. The gap sentence of `outline.md`: the conclusion answers that question.
 4. The Results and Discussion drafts.
 5. `venue.md`: whether a concluding section is required, optional or unwanted, and its heading.
 6. `notation.md`.

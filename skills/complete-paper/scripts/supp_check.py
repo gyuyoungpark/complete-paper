@@ -16,7 +16,8 @@ A file given with --supp that the main file also \\inputs is read as the supplem
     --per-paragraph N        most callout sentences in one paragraph (default 1)
     --sm-key KEY [KEY ...]   citation keys that stand for the supplement (found by itself in a typed reference list)
     --pages MAIN SUPP        page counts when known (read from main.pdf and the supplement's PDF if pdfinfo is installed)
-    --ledger FILE            write the item and callout tables to FILE (suppmap.md); --force overwrites it
+    --ledger FILE            write the item and callout tables to FILE (suppmap.md), below the allocation if it is
+                             there; --force writes the tables anew
 
 What is checked:
   callouts   every sentence of the main text that sends the reader to the supplement: how many (text
@@ -872,9 +873,20 @@ def show(result, main, supp):
     return errors
 
 
+def ledger_head(path):
+    """(text above this script's tables in an existing ledger, whether the tables are there).
+    The allocation of the items is written there by hand before the text exists."""
+    if not os.path.exists(path):
+        return "# Supplement map", False
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    cut = re.search(r"(?m)^(?:Written by supp_check\.py|## (?:Budget|Items)\b)", text)
+    return (text[:cut.start()] if cut else text).strip() or "# Supplement map", bool(cut)
+
+
 def ledger(result, main, supp, path):
     size, out = result["size"], []
-    out.append("# Supplement map\n")
+    out.append(ledger_head(path)[0] + "\n")
     out.append(f"Written by supp_check.py on {datetime.date.today().isoformat()}. Main text: {', '.join(main.files())}. "
                f"Supplement: {', '.join(supp.files()) if supp is not None else 'none'}.")
     out.append("Fill in the last two columns of Items and act on every row whose decision is not `keep`. "
@@ -920,7 +932,7 @@ def main():
     ap.add_argument("--sm-key", nargs="+", dest="sm_key", help="citation key(s) that stand for the supplement")
     ap.add_argument("--pages", nargs=2, type=int, metavar=("MAIN", "SUPP"), help="page counts of main text and supplement")
     ap.add_argument("--ledger", help="write the tables to this file (suppmap.md)")
-    ap.add_argument("--force", action="store_true", help="overwrite an existing ledger")
+    ap.add_argument("--force", action="store_true", help="write the tables of an existing ledger anew; what stands above them is kept")
     opts = ap.parse_args()
     missing = [p for p in opts.main + (opts.supp or []) if not os.path.isfile(p)]
     if missing:
@@ -958,8 +970,8 @@ def main():
     if not opts.supp and supp_doc is not None:
         print(f"(the supplement was taken to start at {split_at}; --split REGEX sets another place)")
     if opts.ledger:
-        if os.path.exists(opts.ledger) and not opts.force:
-            print(f"\n{opts.ledger} exists and was left alone; use --force to overwrite it")
+        if ledger_head(opts.ledger)[1] and not opts.force:
+            print(f"\n{opts.ledger} exists and holds the tables, and was left alone; use --force to write them anew")
         else:
             ledger(result, main_doc, supp_doc, opts.ledger)
             print(f"\nwrote {opts.ledger}")

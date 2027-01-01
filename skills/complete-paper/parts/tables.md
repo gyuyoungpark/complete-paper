@@ -1,6 +1,6 @@
 # Tables
 
-Stage B · Reads: `outline.md`, `brief.md`, `venue.md`, `notation.md`, the data files, the paragraph that first cites each table · Writes: the tables in the manuscript or supplement, the list of what each caption must define, the values moved to the text
+Stage 3 · Step 3.3 · Reads: `outline.md`, `brief.md`, `venue.md`, `notation.md`, the data files · Writes: the tables in the manuscript or supplement, the list of what each caption must define, the values moved to the text
 
 A table is for looking up exact values and comparing them. A figure shows a pattern; a table gives the numbers that a reader will copy, check or set beside their own.
 

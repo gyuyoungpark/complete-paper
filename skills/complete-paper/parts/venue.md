@@ -1,6 +1,6 @@
 # Venue
 
-Stage A · Reads: `brief.md`, the venue's author guidelines, the publisher's style guide and policies, the official template, recent articles of the same type · Writes: `paper-state/venue.md`
+Stage 1 · Step 1.1 · Reads: the user's one-sentence result (or `brief.md` if it exists), the venue's author guidelines, the publisher's style guide and policies, the official template, recent articles of the same type · Writes: `paper-state/venue.md`
 
 Every other part has rules that the target journal or conference can override: how long the abstract may be, how equations are cited, which statements are mandatory, what files are submitted. This part finds those rules for the venue the user names, records them in `venue.md` with their sources, and tells each part what changes.
 

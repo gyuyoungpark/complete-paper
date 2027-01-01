@@ -1,6 +1,6 @@
 # Bibliography
 
-Stage C · Reads: `venue.md`, every citing sentence and `[CITE: ...]` placeholder in the manuscript, the `.bib` files or the `thebibliography` block, `brief.md`, `outline.md`, the sources the user supplied · Writes: the verified reference list, `paper-state/refcheck.md`
+Stages 1 and 4 · Steps 1.2 (search) and 4.4 (check) · Reads: for the search, the user's one-sentence result and `venue.md`; for the check, `venue.md`, every citing sentence and `[CITE: ...]` placeholder in the manuscript, the `.bib` files or the `thebibliography` block, `brief.md`, `outline.md`, the sources the user supplied · Writes: the verified reference list, `paper-state/refcheck.md`
 
 A reference list does two jobs. It lets a reader find and check the source behind every statement that is not the authors' own, and it places the paper among the work of others. Both jobs fail in the same three ways: a reference that does not exist, a reference that does not match its record, and a reference that does not say what the sentence says it does. Language models produce all three. Human authors, copying references they have not read, produce the last two. Peer review does not reliably catch any of them.
 
@@ -19,9 +19,30 @@ A fifth question concerns the list as a whole: **coverage** (Step 4).
 
 ## Modes
 
-- **Write** (build): sentences carry `[CITE: ...]` placeholders, or the list is incomplete. Find the works, verify them, add them.
+- **Write** (search): step 1.2. No text exists yet. Do "Before the text exists" and stop.
+- **Write** (build): step 4.4, after the introduction and before the abstract, because a citation that does not hold changes its sentence. Sentences carry `[CITE: ...]` placeholders, or the list is incomplete. Find the works, verify them, add them.
 - **Revise** (retarget): the checks have passed; reformat the list for another venue.
 - **Audit** (verify): a list exists. Run every check and report pass/fail with the smallest fix; change nothing.
+
+## Before the text exists: find the closest earlier work
+
+The claim of a paper depends on what was known before it. So the search comes before the brief, and needs only the user's one sentence on what the paper shows.
+
+1. **Write 3 to 4 queries** that someone looking for this result (not this paper) would type, in the field's words. The abstract and the title use them again.
+2. **Search**, and keep the one to three works closest to the result, plus any that disagree with it. Papers that the user names come first.
+3. **Check and read each one**: it exists and the entry matches its record (Step 2), and the full text was read, because the brief will state what it left open. When the full text cannot be opened, ask the user for it, and enter `abstract` under Read until it has been read.
+4. **Write `refcheck.md`** in `paper-state/` with what was found. Step 1 of the later check adds its tables below it.
+
+```
+# Reference check
+
+## Closest earlier work
+Queries: <query 1>; <query 2>; <query 3>   Searched: <where>, <date>
+| Key | Identifier | What it reports, with numbers | Conditions | Read | How this paper differs |
+|---|---|---|---|---|---|
+```
+
+If a work already shows the result, tell the user before anything else is written.
 
 ## Inputs
 
@@ -44,7 +65,7 @@ python scripts/ref_check.py main.tex --bib refs.bib --online --ledger paper-stat
 
 - Offline, it reports citations without an entry, entries never cited, duplicate keys and duplicate works, leftover placeholders, incomplete or malformed entries, citations naming more than four works, the spread of publication years and the authors who appear most often.
 - With `--online`, it resolves every DOI and arXiv number, compares title, authors, journal, volume, first page and year with the record, reports retractions, corrections and published versions of preprints, and searches Crossref for entries that have no identifier.
-- `--ledger` writes the working file of Step 6. `--authors "Family, G."` adds the share of the authors' own work. `--mailto` sends an address to Crossref in exchange for higher rate limits: use the user's address only if the user agrees.
+- `--ledger` adds the working tables of Step 6 below "Closest earlier work". `--authors "Family, G."` adds the share of the authors' own work. `--mailto` sends an address to Crossref in exchange for higher rate limits: use the user's address only if the user agrees.
 - If the shell cannot reach the network, run it without `--online` and do checks 1 and 2 by opening `https://doi.org/<DOI>` or the arXiv page with the web tools available. If no route exists, mark the references `unchecked` and give the user the command.
 
 A flag from the script is a lead, not a verdict. It cannot do check 3 at all.
@@ -137,7 +158,7 @@ Audit each claim of the claim chain and each paragraph of the Introduction and D
 5. **Tools and data.** Software, datasets and published parameter values are cited in the form their authors ask for.
 6. **Concentration.** The script lists the authors who appear most often and the share of the authors' own work. A list that leans on one group, or on the authors, needs a reason.
 
-Find candidates by searching each line of work, starting from the search queries already written for the title and abstract. Each candidate must answer one question: **which sentence does it support, and is that sentence weaker or less fair without it?** If the only answer is that its authors might notice the paper, leave it out.
+Find candidates by searching each line of work, starting from the queries under "Closest earlier work" in `refcheck.md`. Each candidate must answer one question: **which sentence does it support, and is that sentence weaker or less fair without it?** If the only answer is that its authors might notice the paper, leave it out.
 
 Limits that keep the argument strong:
 
@@ -184,10 +205,14 @@ A list typed by hand as `\bibitem` entries is checked by the script as well. Mov
 
 ### Step 6. Write `refcheck.md`
 
-`--ledger` writes the frame and fills the first table; the rest is filled by hand. The script does not overwrite an existing file unless `--force` is given, so the hand-filled columns are safe.
+`--ledger` adds the frame and fills the first table; the rest is filled by hand. What the search wrote above it stays. Tables from an earlier run are not overwritten unless `--force` is given, so the hand-filled columns are safe.
 
 ```
 # Reference check
+
+## Closest earlier work
+<from the search at step 1.2>
+
 Written by ref_check.py on <date>; comparison with the record: run | not run.
 
 ## References

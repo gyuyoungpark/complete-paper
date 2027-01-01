@@ -1,6 +1,6 @@
 # Prose
 
-Stage D · Reads: the complete draft, `notation.md`, `venue.md`, `brief.md` · Writes: an edited copy beside the original, wording only
+Stage 5 · Step 5.2 · Reads: the complete draft, `notation.md`, `venue.md`, `brief.md` · Writes: an edited copy beside the original, wording only
 
 Prose is the last pass over the sentences of a finished draft. It changes how things are said. It never changes what is said.
 
@@ -29,7 +29,7 @@ Rule for every edit: **an edit for style changes no number, no symbol, no citati
 4. `brief.md`: the kind of EVIDENCE, which sets the verbs, and NOT SHOWN.
 5. The sentence rules of the part that wrote each section: the abstract and the conclusion have stricter limits than the body.
 
-Run this part after the sections are complete. Polishing a paragraph that will be rewritten is wasted, and it hides the changes that matter.
+Run this part once, after the content audit (step 5.1) has nothing blocking. In a complete draft it is done in rounds 9 to 12 of `references/rounds.md`, which take Steps 2 to 6 below one at a time. Polishing a paragraph that will be rewritten is wasted, and it hides the changes that matter. Read `references/writing-rules.md` first: this is the step that applies ground rules 5, 7, 11, 14 and 15 in full.
 
 ## Steps
 

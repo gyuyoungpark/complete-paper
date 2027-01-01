@@ -1,6 +1,6 @@
 # Supplement
 
-Stage C · Reads: `venue.md`, `outline.md`, `brief.md`, the main text and its preamble, `notation.md`, `figstyle.md`, `suppmap.md` if it exists · Writes: the supplement, its callouts in the main text, `paper-state/suppmap.md`, the README of the data package
+Stages 2 and 3 · Steps 2.2 (allocation) and 3.8 (text) · Reads: `venue.md`, `outline.md`, `brief.md`; for the text also the main text and its preamble, `notation.md`, `figstyle.md`, `suppmap.md` · Writes: the supplement, its callouts in the main text, `paper-state/suppmap.md`, the README of the data package
 
 A supplement holds what a reader needs in order to check or repeat the work, and does not need in order to understand or believe it.
 
@@ -21,24 +21,35 @@ Terms used here. A **callout** is a sentence of the main text that sends the rea
 
 ## Modes
 
-- **Write**: first plan, before drafting: send every candidate item to its place (Step 1) and write `suppmap.md`. Then draft: write the sections and the callouts.
+- **Write** (allocation): step 2.2, before any text exists. Send every candidate item to its place (Step 1) and write `suppmap.md`. Stop there.
+- **Write** (text): step 3.8, after the Results and the captions and before the discussion, because callouts and moved items change the Results. Steps 2 to 7.
 - **Revise**: a supplement exists. Run the check, fill in `suppmap.md`, cut in the order of Step 2, then rewrite the callouts.
 - **Audit**: report pass/fail per check and the smallest fix; change nothing.
 
 ## Inputs
 
-Read before writing:
+The allocation needs items 1 to 3. The text needs all six.
 
 1. `venue.md`: the official name ("Supplemental Material", "Supplementary Information", "Supporting Information"); the numbering prefix; how the main text cites it; whether every item must be cited in the main text; limits on supplementary items; the middle tier on offer; whether references cited only in the supplement must appear in the main list; file formats; the data policy.
 2. `outline.md`: the claim chain and the `## Supplement` table.
-3. `brief.md`: EVIDENCE and NOT SHOWN.
+3. `brief.md`: EVIDENCE, NOT SHOWN and the inventory.
 4. The main text: every statement made without evidence on the page ("not shown", "as expected", "we checked that").
 5. `notation.md`, `figstyle.md` and the preamble of the main text. The supplement inherits all three (Step 5).
-6. `suppmap.md`, if it exists.
+6. `suppmap.md`: the allocation.
 
 ## Steps
 
 ### Step 1. Send each item to one of four places
+
+Go through the inventory of `brief.md`, the display items of `outline.md` and the derivations. Every one gets a row in `suppmap.md`, so that methods and results can be written knowing what the reader finds elsewhere:
+
+```
+# Supplement map
+
+## Allocation
+| Item | Supports statement # | Place (main, middle tier, supplement, data, cut) | Reason |
+|---|---|---|---|
+```
 
 Ask in this order, and stop at the first yes:
 
@@ -54,7 +65,7 @@ Ask in this order, and stop at the first yes:
 - **Cut**: a result outside the claim chain ("we also measured"); material kept in case a referee asks, which belongs in the reply to referees; text moved out of the main text only to meet a length limit.
 - "Not shown" does not survive this step. The sentence gets a place in the supplement or in the data package, or it goes.
 - A supplement is not a way around a length limit. If text that the main text needs does not fit, use the middle tier, a longer article type or a companion paper.
-- Record every decision in `suppmap.md`: one row per item with the statement it supports and the decision; one row per item that moved out, with where it went.
+- When the text is written and an item moves after all, change its row first, then the outline, then the text.
 
 ### Step 2. Keep it no larger than the main text
 
@@ -148,7 +159,7 @@ It reads the LaTeX sources and reports errors, warnings and notes:
 | Data | notes on candidates for the data package: a table of more than 25 rows, a figure of nine or more images, a run of figures with nearly the same caption, a caption that says "raw" or "all samples", a listing |
 | Style | Warning: macros defined differently in the two files; "Fig." against "Figure"; a missing prefix; a float without caption. Note: a section whose first paragraph does not name what it supports; a supplement without the paper's title; works cited only in the supplement; a data availability statement that is missing or offers data on request only |
 
-Errors must be fixed. Warnings are fixed or answered in `suppmap.md`. Notes are for judgment. `--ledger paper-state/suppmap.md` writes the tables of items and callouts for Step 1; an existing file is left alone unless `--force` is given. The script lists what to judge; whether a control is needed, and whether a callout is worth its interruption, it cannot say.
+Errors must be fixed. Warnings are fixed or answered in `suppmap.md`. Notes are for judgment. `--ledger paper-state/suppmap.md` adds the tables of items and callouts below the allocation. Tables that an earlier run wrote are left alone unless `--force` is given; then they are written anew and the allocation stays. The script lists what to judge; whether a control is needed, and whether a callout is worth its interruption, it cannot say.
 
 Then run the checks of Step 5 over both files, and do the reading test: open the supplement at the target of each callout, as a reader would. Does the first paragraph say what is answered, and can you return to the main text after it?
 
@@ -212,6 +223,7 @@ Allocation: the derivation of Eq. (1), the robustness test and the effect of tem
 
 ## Relation to other parts
 
+- **Methods and results** (`parts/methods.md`, `parts/results.md`) are written between the two goes of this part. They rely on the allocation and place the callouts that it calls for.
 - **Outline** (`parts/outline.md`) allocates whole items by the deletion test. This part decides between supplement, data package and cut, and reports every move back.
 - **Figures** (`parts/figures.md`) moves panels by the same test; supplementary figures are drawn from the same `figstyle.md` and linted in the same run.
 - **Captions, equations, notation** apply unchanged; `eq_refs.py` resolves references between the two files through the `xr` prefixes.

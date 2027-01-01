@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### Changed
+- **The order of work.** The 20 parts are applied in five stages (claim, structure, evidence, meaning, wording) instead of in table order from A to D. In the old order the parts depended on each other in a circle, so that later parts kept sending the text back. Equations, figures, bibliography, supplement and audit are now done in two goes. The decision comes early (the search for the closest earlier work, the derivation chain, the place of each item, the draft figures, the audit of the content), and the text, the polish or the check later.
+- **Gates.** Each stage ends at a gate with conditions, the scripts that test them and one question to the user. `progress.md` records them. A table says what to change first, and what to follow up, when something already settled changes. An existing draft is taken in at the first gate that it does not pass.
+- The brief is closed only when every row of its evidence map is ready or the authors have accepted the hole by name. The outline fixes the gap sentence, which the discussion, the conclusion, the introduction and the abstract then share.
+- The abstract follows the check of the citations, and abstract and title are one sitting. The content audit comes before the prose pass and the form audit after it.
+- `SKILL.md` is shorter. Ground rules 1 to 4, 8, 9 and 16 stand there in full. The ten rules about sentences and paragraphs have a short form for drafting, and their full text moved to `references/writing-rules.md`. The numbers of the rules are unchanged.
+- `ref_check.py --ledger` and `supp_check.py --ledger` add their tables below what an earlier step wrote into the file, and `--force` renews only those tables.
+
+### Added
+- **Reading in rounds.** `references/rounds.md`: a complete draft is read and corrected one question at a time, in 14 rounds and a recheck, from the claim down to the words. Whole-paper questions are read over the whole paper, close questions section by section, figure by figure or ten references at a time. Fresh readers find, the main session corrects with the smallest change, and the changed sentences are read once more. Questions for the author are asked once at the end of each group. Steps 5.1 to 5.3 and the improvement of an existing draft run this way, by themselves with `/loop` in Claude Code.
+- `rounds.py` keeps the place (`paper-state/rounds.md`). It gives the next question with its rules, scripts and units, lists what the corrections of a round changed, marks sentences changed for a second time, and measures the share of new words since the start. It refuses to close a round with an unread unit, an open finding, more new words than the limit, or, in the rounds about wording, a changed number, citation or formula.
+- `tests/test_rounds.py`.
+- `tests/test_order.py` checks that the table of steps, the header lines of the parts, the files they name and the rule numbers they cite agree, and that no step reads a state file that only a later step writes.
+
 ## [0.3.3] - 2026-12-30
 
 ### Added
