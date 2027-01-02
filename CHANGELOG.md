@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
 ### Changed
 - **The order of work.** The 20 parts are applied in five stages (claim, structure, evidence, meaning, wording) instead of in table order from A to D. In the old order the parts depended on each other in a circle, so that later parts kept sending the text back. Equations, figures, bibliography, supplement and audit are now done in two goes. The decision comes early (the search for the closest earlier work, the derivation chain, the place of each item, the draft figures, the audit of the content), and the text, the polish or the check later.
 - **Gates.** Each stage ends at a gate with conditions, the scripts that test them and one question to the user. `progress.md` records them. A table says what to change first, and what to follow up, when something already settled changes. An existing draft is taken in at the first gate that it does not pass.

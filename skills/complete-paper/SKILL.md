@@ -3,7 +3,7 @@ name: complete-paper
 description: "Turn research results into a complete, internally consistent manuscript, or write, revise or audit any single part of one: claim brief, venue rules, outline, notation and units, equations, figures, tables, captions, methods, results, discussion, conclusion, introduction, abstract, title, bibliography with existence checks, supplement, prose pass, consistency audit and submission package. Use when the user wants to write up results as a paper, draft or fix one section (for example 'write the abstract' or 'check my references'), or preflight a manuscript before submission. Never invents data or citations: anything missing becomes a visible TODO marker. (논문화, 논문 작성, 초록·제목·캡션·참고문헌 작성과 점검)"
 license: MIT
 metadata:
-  version: "0.3.3"
+  version: "0.4.0"
   author: "Gyuyoung Park"
 ---
 
